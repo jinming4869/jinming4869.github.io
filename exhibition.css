@@ -1,0 +1,77 @@
+.cinema {
+  border-block: 1px solid var(--line);
+  background: var(--panel);
+  padding-block: clamp(3.5rem, 7vw, 6.15rem);
+}
+.cinema-heading { margin-bottom: clamp(1.6rem, 4vw, 2.75rem); }
+.cinema-heading h2, .gallery-ticket h2 {
+  font: 400 clamp(2.4rem, 5.4vw, 4.6rem)/.95 var(--display);
+  letter-spacing: -.025em;
+}
+.cinema-heading p, .gallery-ticket p { margin-top: .85rem; color: var(--muted); }
+.cinema-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.3rem, 4.6vw, 3.2rem); }
+.screen { display: block; }
+.poster-window {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 5 / 4;
+  border: 1px solid var(--line);
+  background: #1e211f;
+}
+.poster {
+  position: absolute;
+  inset: 0;
+  background: url('./cinema-posters.webp') left 36% / 200% auto no-repeat;
+  transition: transform 650ms ease;
+}
+.screen-rebel .poster { background-position: right 42%; }
+.screen:hover .poster, .screen:focus-visible .poster { transform: scale(1.045); }
+.screen-label { padding-top: 1rem; }
+.screen-label h3 {
+  display: flex;
+  justify-content: space-between;
+  gap: .6rem;
+  align-items: baseline;
+  font: 400 clamp(1.65rem, 3.2vw, 2.53rem)/1.08 var(--display);
+}
+.screen-label h3 span { font: .95rem var(--reading); color: var(--muted); }
+.screen-label p { margin-top: .48rem; color: var(--muted); font-size: .88rem; line-height: 1.55; }
+.screen:hover .screen-label h3 { text-decoration: underline; text-underline-offset: .16em; text-decoration-thickness: 1px; }
+
+.gallery-entry { padding-block: clamp(3.5rem, 7vw, 6rem); scroll-margin-top: 1.5rem; }
+.gallery-ticket { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.6rem 2.5rem; }
+.gallery-ticket p { max-width: 29rem; }
+.gallery-enter { display: inline-flex; align-items: center; gap: .65rem; min-height: 2.75rem; border-bottom: 1px solid var(--line); font-size: .87rem; white-space: nowrap; }
+.gallery-enter:hover { border-color: var(--text); }
+@media (min-width: 681px) and (max-width: 950px) {
+  .profile .profile-nav { gap: .85rem; }
+}
+@media (max-width: 680px) {
+  .cinema-grid { grid-template-columns: 1fr; gap: 2.3rem; }
+  .poster-window { aspect-ratio: 5 / 3.6; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .poster { transition: none; }
+  .screen:hover .poster, .screen:focus-visible .poster { transform: none; }
+}
+
+/* A Constitution for Three AIs */
+.statute { padding-block: clamp(3.5rem, 7vw, 6.15rem); border-bottom: 1px solid var(--line); scroll-margin-top: 1.5rem; }
+.statute-heading p { max-width: 40rem; }
+.statute-feature { display: block; overflow: hidden; border: 1px solid var(--line); background: #0e0e0e; }
+.statute img { display: block; width: 100%; height: auto; }
+.statute-feature img { transition: transform 650ms ease; }
+.statute-feature:hover img, .statute-feature:focus-visible img { transform: scale(1.02); }
+.statute-plates { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 3vw, 2rem); margin-top: clamp(1rem, 3vw, 2rem); }
+.statute-plates figure { margin: 0; }
+.statute-plates img { border: 1px solid var(--line); background: #0e0e0e; }
+.statute-plates figcaption { margin-top: .6rem; color: var(--muted); font-size: .85rem; }
+.statute-links { display: flex; flex-wrap: wrap; gap: .5rem 2rem; margin-top: clamp(1.4rem, 3.5vw, 2.4rem); }
+@media (max-width: 680px) {
+  .statute-plates { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .statute-feature img { transition: none; }
+  .statute-feature:hover img, .statute-feature:focus-visible img { transform: none; }
+}

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050505">
+  <meta name="description" content="A pilot dataset of families and their members in the Philippines and Vietnam, built from public records.">
+  <title>Southeast Asian Family Research · JinMing He</title>
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <script src="../../theme.js"></script>
+  <link rel="stylesheet" href="../../site.css">
+  <link rel="stylesheet" href="../../reading/reading.css">
+  <link rel="stylesheet" href="../data-work.css">
+</head>
+<body class="reading-page">
+  <a class="skip-link" href="#project">Skip to the project</a>
+  <button class="theme-toggle" id="theme-toggle" type="button" hidden><span class="theme-label">Light mode</span></button>
+  <header class="profile-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../../" lang="en">JinMing He</a>
+      <nav aria-label="Site navigation">
+        <ul class="profile-nav">
+          <li><a href="../../">Home</a></li>
+          <li><a href="../../methods/">The Craft of Discovery</a></li>
+          <li><a href="../../reading/">Reading Notes</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main class="reading-wrap note-article" id="project">
+    <a class="note-back" href="../../methods/#studies"><span aria-hidden="true">←</span> Studies Portfolio</a>
+    <header class="article-heading data-heading">
+      <p class="project-kind">Data study · Public records</p>
+      <h1>Southeast Asian Family Research</h1>
+      <p class="project-intro">A pilot dataset that organizes public information from the Philippines and Vietnam into separate tables for families and their members. It records sources of influence, regions of activity, individual roles, and ties across generations. Entries retain their sources and flag details that still need verification.</p>
+      <div class="data-actions">
+        <a href="./coverage.csv" download>Download coverage statistics (CSV)</a>
+      </div>
+    </header>
+    <section class="data-section" aria-labelledby="family-workflow">
+      <h2 id="family-workflow">From public sources to structured records</h2>
+      <dl class="data-steps">
+        <div><dt>Gather sources</dt><dd>Collect academic research, investigative reporting, business information, and records of public office. Organize sources by region and subject.</dd></div>
+        <div><dt>Separate families and individuals</dt><dd>The family table records sources of influence and areas of activity. The member table records public roles and evidence of ties across generations. Both link back to their sources.</dd></div>
+        <div><dt>Flag uncertain ties</dt><dd>Mark relationships with thin evidence or that need corroboration, so later checks can establish which patterns are measurable.</dd></div>
+      </dl>
+    </section>
+    <section class="data-section" aria-labelledby="family-coverage">
+      <h2 id="family-coverage">Coverage in workbook v3</h2>
+      <div class="table-scroll">
+        <table class="data-table" aria-label="Workbook coverage by country">
+          <thead><tr><th scope="col">Country</th><th scope="col">Family records</th><th scope="col">Member records</th><th scope="col">Families with member records</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Philippines</th><td>69</td><td>78</td><td>31</td></tr>
+            <tr><th scope="row">Vietnam</th><td>12</td><td>33</td><td>12</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Counts reflect the rows in workbook v3 as of June 20, 2026. Read each country's counts separately because inclusion criteria and levels of public disclosure differ.</p>
+    </section>
+    <section class="data-section" aria-labelledby="family-sources">
+      <h2 id="family-sources">What public sources can tell us</h2>
+      <p>Sources for the Philippines include academic research, investigative reporting, and business information. Sources for Vietnam rely more heavily on records of public office and media accounts, and some ties across generations still need corroboration. This difference affects which measures can be defined consistently across both countries.</p>
+    </section>
+  </main>
+  <footer class="reading-wrap footer">
+    <span lang="en">JinMing He</span>
+    <a href="../../methods/#studies">Back to Studies Portfolio</a>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,1592 @@
+<?xml version="1.0" encoding="utf-8"?>
+<model version="NetLogo 7.0.3" snapToGrid="true">
+  <code><![CDATA[; =========================================================
+; 政党极化 ABM 模型 (demo)
+; ---------------------------------------------------------
+; 研究设定：
+; 1. 二维意识形态空间
+;    x 轴：经济左 - 右
+;    y 轴：文化保守 - 自由
+;
+; 2. 三类主体
+;    - voters   : 普通选民
+;    - leaders  : 政党领袖
+;    - activists: 本党中“距离对手最远”的一部分选民，即一党的极端分子，一般在党派初选中也掌握权力。
+;
+; 3. 核心机制
+;    - 选民永远投给意识形态距离最近的政党领袖
+;    - 领袖在“选票最大化”和“初选压力”之间平衡移动，party activists决定该党领袖能否通过初选，而通过初选后，政党领袖倾向于获取更广泛的选民支持。
+;    - 长期支持同一政党的选民会缓慢向该党领袖靠拢
+; 4.三个输出指标
+;    - leader-polarization 政党领袖之间的平均距离，表示精英层极化
+;    - within-party-dispersion 每个选民到其所属政党选民中心的平均距离，表示党内平均离散度
+;    - cluster-polarization 党间中心距离 / 党内平均离散度，表示不同党派阵营是否形成清晰分离
+; =========================================================
+
+
+; =========================================================
+; 1. 主体类型
+; =========================================================
+
+breed [voters voter]
+breed [leaders leader]
+
+
+; =========================================================
+; 2. 全局变量
+; =========================================================
+
+globals [
+  leader-polarization
+  within-party-dispersion
+  cluster-polarization
+  
+  party-colors              ; 各政党的颜色表
+  initial-leader-positions  ; 初始领袖坐标
+]
+
+
+; =========================================================
+; 3. 主体变量
+; =========================================================
+
+voters-own [
+  party              ; 当前支持的政党，0 表示无
+  support-time       ; 连续支持当前政党的轮数
+  is-activist?       ; 是否为本党积极分子
+  opponent-distance  ; 到对手政党领袖的平均距离，用于筛选积极分子
+]
+
+leaders-own [
+  leader-party       ; 该领袖所属的政党编号
+]
+
+
+; =========================================================
+; 4. 初始化
+; =========================================================
+
+to setup
+  clear-all
+
+  ; ---- 先设定世界 ----
+  resize-world -15 15 -15 15
+  set-patch-size 15
+
+  setup-globals
+  setup-background
+  setup-voters
+  setup-leaders
+
+  ; ---- 初始化后先进行一次投票 ----
+  vote
+  update-activists
+  update-visuals
+  calculate-polarization
+
+  reset-ticks
+end
+
+
+to setup-globals
+  set party-colors (list red blue  yellow green orange)
+
+  ; 5 个政党的候选初始位置
+  set initial-leader-positions
+    (list
+      (list -10  0)
+      (list  10  0)
+      (list   0 10)
+      (list   0 -10)
+      (list   0  0))
+end
+
+
+to setup-background
+  ask patches [
+    set pcolor white
+  ]
+end
+
+
+to setup-voters
+  create-voters 2000 [
+    setxy random-xcor random-ycor
+    set party 0
+    set support-time 0
+    set is-activist? false
+    set opponent-distance 0
+
+    ; 初始外观
+    set color gray
+    set size 0.8
+    set shape "circle"
+  ]
+end
+
+
+to setup-leaders
+  ; 根据 num-parties 创建 2-5 个领袖
+  foreach (n-values num-parties [ i -> i ]) [
+    i ->
+    let pos item i initial-leader-positions
+    create-leaders 1 [
+      set leader-party (i + 1)
+      setxy (item 0 pos) (item 1 pos)
+
+      ; 领袖外观
+      set color party-color leader-party
+      set size 2.5
+      set shape "square"
+      set label leader-party
+      set label-color white
+    ]
+  ]
+end
+
+
+; =========================================================
+; 5. 主循环
+; =========================================================
+
+to go
+  if ticks >= max-ticks [ stop ]
+
+  move-leaders
+  vote
+  update-activists
+  socialize-voters
+  update-visuals
+  calculate-polarization
+
+  tick
+end
+
+
+; =========================================================
+; 6. 功能模块 A：投票
+; =========================================================
+; 规则：
+; 每个选民永远支持与自己意识形态距离最近的领袖
+; =========================================================
+
+to vote
+  ask voters [
+    let nearest-leader min-one-of leaders [ distance myself ]
+    let new-party [leader-party] of nearest-leader
+
+    ifelse new-party = party
+    [
+      set support-time support-time + 1
+    ]
+    [
+      set party new-party
+      set support-time 1
+    ]
+  ]
+end
+
+
+; =========================================================
+; 7. 功能模块 B：领袖移动
+; =========================================================
+; 平衡两种力量：
+; 1. 选票最大化：向本党所有选民的中心靠拢
+; 2. 初选压力：向本党积极分子的中心靠拢
+;
+; primary-pressure 越大，越偏向积极分子
+; =========================================================
+
+to move-leaders
+  ask leaders [
+    let my-party leader-party
+    let my-voters voters with [ party = my-party ]
+
+    if any? my-voters [
+      ; ---- 本党所有选民的中心 ----
+      let voter-center-x mean [xcor] of my-voters
+      let voter-center-y mean [ycor] of my-voters
+
+      ; ---- 本党积极分子的中心 ----
+      ; 如果当前没有积极分子，则退回到普通选民中心
+      let my-activists my-voters with [ is-activist? ]
+      let activist-center-x voter-center-x
+      let activist-center-y voter-center-y
+
+      if any? my-activists [
+        set activist-center-x mean [xcor] of my-activists
+        set activist-center-y mean [ycor] of my-activists
+      ]
+
+      ; ---- 目标位置：在两种压力之间加权平均 ----
+      let target-x ((1 - primary-pressure) * voter-center-x
+                    + primary-pressure * activist-center-x)
+
+      let target-y ((1 - primary-pressure) * voter-center-y
+                    + primary-pressure * activist-center-y)
+
+      ; ---- 每轮只移动一小步，避免跳跃 ----
+      let step-size 0.1
+      setxy
+        (xcor + (target-x - xcor) * step-size)
+        (ycor + (target-y - ycor) * step-size)
+    ]
+  ]
+end
+
+
+; =========================================================
+; 8. 功能模块 C：识别积极分子
+; =========================================================
+; 规则：
+; 对每个政党，挑选“距离对手领袖平均距离最大”的一部分本党选民
+; 作为积极分子
+; =========================================================
+
+to update-activists
+  ; ---- 先清空上一轮的积极分子身份 ----
+  ask voters [
+    set is-activist? false
+    set opponent-distance 0
+  ]
+
+  ask leaders [
+    let my-party leader-party
+    let my-voters voters with [ party = my-party ]
+    let opponents leaders with [ leader-party != my-party ]
+
+    if any? my-voters and any? opponents [
+      ; ---- 先给每个本党选民算一个“对手距离” ----
+      ask my-voters [
+        set opponent-distance mean [ distance myself ] of opponents
+      ]
+
+      ; ---- 按 opponent-distance 取最远的一部分 ----
+      let activist-count max list 1 floor (count my-voters * activist-share)
+
+      ask max-n-of activist-count my-voters [ opponent-distance ] [
+        set is-activist? true
+      ]
+    ]
+  ]
+end
+
+
+; =========================================================
+; 9. 功能模块 D：选民社会化
+; =========================================================
+; 规则：
+; 若连续支持同一政党超过 5 轮，则逐渐向该党领袖位置靠拢
+; 同时保留少量随机扰动
+; =========================================================
+
+to socialize-voters
+  ask voters [
+    if party != 0 and support-time > 5 [
+      let my-leader one-of leaders with [ leader-party = [party] of myself ]
+
+      if my-leader != nobody [
+        let step socialization-strength * 0.01
+        
+        setxy
+          (xcor + ([xcor] of my-leader - xcor) * step)
+          (ycor + ([ycor] of my-leader - ycor) * step)
+      ]
+    ]
+
+    ; ---- 加一点自然随机波动 ----
+    setxy
+      (xcor + random-normal 0 0.1)
+      (ycor + random-normal 0 0.1)
+  ]
+end
+
+
+; =========================================================
+; 10. 功能模块 E：更新可视化
+; =========================================================
+; 选民：
+;   - 按政党着色
+;   - 积极分子用更大的星形显示
+;
+; 领袖：
+;   - 按政党着色
+;   - 用较大的方块显示
+; =========================================================
+
+to update-visuals
+  ask voters [
+    ifelse party = 0
+    [
+      set color gray
+    ]
+    [
+      set color party-color party
+    ]
+
+    ifelse is-activist?
+    [
+      set size 1.6
+      set shape "star"
+    ]
+    [
+      set size 0.8
+      set shape "circle"
+    ]
+    
+      set label ""
+  ]
+
+  ask leaders [
+    set color party-color leader-party
+    set size 2.5
+    set shape "square"
+    set label leader-party
+    set label-color white
+  ]
+end
+
+
+; =========================================================
+; 11. 功能模块 F：计算极化程度
+; =========================================================
+
+to calculate-polarization
+  calculate-leader-polarization
+  calculate-within-party-dispersion
+  calculate-cluster-polarization
+end
+
+; 领袖极化：所有政党领袖之间的两两平均欧氏距离
+to calculate-leader-polarization
+  let leader-list sort leaders
+
+  if length leader-list < 2 [
+    set leader-polarization 0
+    stop
+  ]
+
+  let total-dist 0
+  let pair-count 0
+
+  foreach leader-list [
+    a ->
+    foreach leader-list [
+      b ->
+      if [who] of a < [who] of b [
+        set total-dist total-dist + [distance b] of a
+        set pair-count pair-count + 1
+      ]
+    ]
+  ]
+
+  ifelse pair-count > 0
+  [
+    set leader-polarization total-dist / pair-count
+  ]
+  [
+    set leader-polarization 0
+  ]
+end
+
+; 党内平均离散度：每个选民到其所属政党选民中心的平均距离。
+to calculate-within-party-dispersion
+  let valid-parties remove-duplicates [party] of voters with [party != 0]
+
+  if empty? valid-parties [
+    set within-party-dispersion 0
+    stop
+  ]
+
+  set within-party-dispersion total-within-party-distance valid-parties
+end
+
+;阵营分离度 / 聚类极化: 分子是各党选民中心之间的平均距离，分母时每个选民到本党选民中心的平均距离。值越大，党间距离越大，党内越集中，阵营越清晰。
+to calculate-cluster-polarization
+  let valid-parties remove-duplicates [party] of voters with [party != 0]
+
+  if length valid-parties < 2 [
+    set cluster-polarization 0
+    stop
+  ]
+
+  ; ---- 计算党派中心之间的平均距离 ----
+  let between-dist total-between-party-distance valid-parties
+
+  ; ---- 计算党内平均离散度 ----
+  let within-dist within-party-dispersion
+
+  ifelse within-dist > 0
+  [
+    set cluster-polarization between-dist / within-dist
+  ]
+  [
+    ; 如果党内离散度为 0，说明每党内部完全重合。
+    ; 为避免除以 0，这里把它设为 999。
+    set cluster-polarization 999
+  ]
+end
+
+; =========================================================
+; 12A. 工具：计算党派中心之间的平均距离
+; =========================================================
+
+to-report total-between-party-distance [party-list]
+  let centers []
+
+  foreach party-list [
+    p ->
+    let party-voters voters with [party = p]
+
+    if any? party-voters [
+      let cx mean [xcor] of party-voters
+      let cy mean [ycor] of party-voters
+      set centers lput (list p cx cy) centers
+    ]
+  ]
+
+  if length centers < 2 [
+    report 0
+  ]
+
+  let total-dist 0
+  let pair-count 0
+
+  foreach centers [
+    a ->
+    foreach centers [
+      b ->
+      if item 0 a < item 0 b [
+        let delta-x (item 1 a) - (item 1 b)
+        let delta-y (item 2 a) - (item 2 b)
+        set total-dist total-dist + sqrt (delta-x * delta-x + delta-y * delta-y)
+        set pair-count pair-count + 1
+      ]
+    ]
+  ]
+
+  ifelse pair-count > 0
+  [
+    report total-dist / pair-count
+  ]
+  [
+    report 0
+  ]
+end
+
+
+; =========================================================
+; 12B. 工具：计算党内平均离散度
+; =========================================================
+
+to-report total-within-party-distance [party-list]
+  let total-dist 0
+  let total-voters 0
+
+  foreach party-list [
+    p ->
+    let party-voters voters with [party = p]
+
+    if any? party-voters [
+      let cx mean [xcor] of party-voters
+      let cy mean [ycor] of party-voters
+
+      ask party-voters [
+        let delta-x xcor - cx
+        let delta-y ycor - cy
+
+        set total-dist total-dist + sqrt (delta-x * delta-x + delta-y * delta-y)
+        set total-voters total-voters + 1
+      ]
+    ]
+  ]
+
+  ifelse total-voters > 0
+  [
+    report total-dist / total-voters
+  ]
+  [
+    report 0
+  ]
+end
+
+
+; =========================================================
+; 13. 工具：政党颜色
+; =========================================================
+
+to-report party-color [party-id]
+  report item (party-id - 1) party-colors
+end]]></code>
+  <widgets>
+    <view x="370" wrappingAllowedX="true" y="15" frameRate="30.0" minPycor="-15" height="469" showTickCounter="true" patchSize="15.0" fontSize="10" wrappingAllowedY="true" width="469" tickCounterLabel="ticks" maxPycor="15" updateMode="1" maxPxcor="15" minPxcor="-15"></view>
+    <slider x="165" step="1" y="15" max="1000" width="185" display="max-ticks" height="50" min="0" direction="Horizontal" default="1000.0" variable="max-ticks"></slider>
+    <slider x="70" step="0.1" y="80" max="0.5" width="250" display="activist-share" height="50" min="0" direction="Horizontal" default="0.1" variable="activist-share"></slider>
+    <slider x="70" step="1" y="135" max="5" width="250" display="num-parties" height="50" min="2" direction="Horizontal" default="3.0" variable="num-parties"></slider>
+    <plot x="5" autoPlotX="true" yMax="17.0" autoPlotY="true" yAxis="polarization" y="390" xMin="0.0" height="195" legend="true" xMax="10.0" yMin="7.0" width="360" xAxis="time (ticks)" display="Polarization Index">
+      <setup></setup>
+      <update></update>
+      <pen interval="1.0" mode="0" display="voters" color="-2674135" legend="true">
+        <setup></setup>
+        <update>plot within-party-dispersion</update>
+      </pen>
+      <pen interval="1.0" mode="0" display="leader" color="-13345367" legend="true">
+        <setup></setup>
+        <update>plotxy ticks leader-polarization</update>
+      </pen>
+    </plot>
+    <monitor x="855" precision="17" y="425" height="60" fontSize="11" width="100" display="activist num">count voters with [is-activist?]</monitor>
+    <button x="15" y="20" height="40" disableUntilTicks="false" forever="false" kind="Observer" width="55">setup</button>
+    <button x="85" y="20" height="40" disableUntilTicks="false" forever="true" kind="Observer" width="55">go</button>
+    <monitor x="870" precision="10" y="30" height="105" fontSize="15" width="180">cluster-polarization</monitor>
+    <plot x="870" autoPlotX="true" yMax="5.0" autoPlotY="true" yAxis="polarization" y="145" xMin="0.0" height="250" legend="false" xMax="10.0" yMin="0.0" width="310" xAxis="times (ticks)" display="cluster-polarization">
+      <setup></setup>
+      <update></update>
+      <pen interval="1.0" mode="0" display="default" color="-16777216" legend="true">
+        <setup></setup>
+        <update>plot cluster-polarization</update>
+      </pen>
+    </plot>
+    <monitor x="380" precision="5" y="560" height="60" fontSize="12" width="260">within-party-dispersion</monitor>
+    <monitor x="380" precision="5" y="495" height="60" fontSize="12" width="260" sizeVersion="0">leader-polarization</monitor>
+    <note x="805" y="495" backgroundDark="0" fontSize="9" width="420" markdown="true" height="156" textColorDark="-1" textColorLight="-16777216" backgroundLight="0">模型模拟的政党极化过程包含三个部分：
+1.精英极化 = 党与党之间的领袖距离变远；
+2.党内同质化 = 每个党内部投票者越来越集中；
+3.阵营化 = 党间距离变远，同时党内距离变近。小
+分别以leader polarization, within party voter dispersion, cluster polarization三个变量来测量。
+
+primary-pressure ➡️  政党领袖受积极但也更极端的投票者牵引 ➡ ️leader-polarization ↑ ➡️ 投票者久期参与政党 ➡ ️socialization-strength ➡ ️ within-party-dispersion ↓  ➡️ cluster polarization ↑</note>
+    <slider x="50" step="0.1" y="240" max="1" width="285" display="primary-pressure" height="50" min="0" direction="Horizontal" default="0.3" variable="primary-pressure"></slider>
+    <slider x="50" step="0.1" y="300" max="1" width="285" display="socialization-strength" height="50" min="0" direction="Horizontal" default="0.3" variable="socialization-strength"></slider>
+    <note x="190" y="305" backgroundDark="0" fontSize="12" width="35" markdown="false" height="20" textColorDark="-1" textColorLight="-16777216" backgroundLight="-65797">IV2</note>
+    <note x="190" y="245" backgroundDark="0" fontSize="12" width="35" markdown="false" height="18" textColorDark="-1" textColorLight="-16777216" backgroundLight="-66310">IV1</note>
+    <note x="655" y="575" backgroundDark="0" fontSize="8" width="130" markdown="false" height="35" textColorDark="-1" textColorLight="-66565" backgroundLight="-2674135">W = (1 / N) × Σ distance(voter_i, centroid_party(i))</note>
+    <note x="655" y="490" backgroundDark="0" fontSize="8" width="130" markdown="true" height="70" textColorDark="-1" textColorLight="-66565" backgroundLight="-2674135"><![CDATA[P-leader = [2 / (K × (K - 1))] × Σ distance(leader_i, leader_j), for all i < j]]></note>
+    <note x="1065" y="30" backgroundDark="0" fontSize="8" width="175" markdown="true" height="100" textColorDark="-1" textColorLight="-66565" backgroundLight="-2674135"><![CDATA[P-cluster = between-party-distance / W
+
+between-party-distance = [2 / (K × (K - 1))] × Σ distance(centroid_party_i, centroid_party_j), for all i < j]]></note>
+  </widgets>
+  <info><![CDATA[## WHAT IS IT?
+This model is an agent-based model of party polarization in a two-dimensional ideological space, designed to show how party polarization may emerge from the interaction of two mechanisms often discussed in political science.
+First, party leaders may face pressure from party activists. In the model, activists are defined as voters within a party who are located farthest from rival party leaders. They represent the more ideologically committed part of a party coalition. When primary-pressure is high, party leaders are pulled toward these activists rather than toward the average voter in their party.
+Second, voters may be socially influenced by repeated partisan support. In the model, voters who continue to support the same party for several rounds gradually move toward that party’s leader. When socialization-strength is high, voters become more ideologically aligned with the party they repeatedly support.
+So,this model is a theoretical simulation designed to clarify a possible mechanism: activist pressure can pull leaders apart, while voter socialization can make party supporters more internally homogeneous. In the end, according to these two mechanisms, party polarization takes place.
+
+## HOW IT WORKS
+
+The model contains two types of moving agents:
+    1.    Voters
+Voters are ordinary citizens located in a two-dimensional ideological space. Each voter supports the party leader closest to them in ideological distance.
+    2.    Party leaders
+Party leaders represent political parties. Each party has one leader. Leaders move over time in response to two forces: the average position of all their party’s voters and the average position of their party activists.
+   The model also identifies a subset of voters as party activists. Activists are not a separate breed of turtle. They are voters who are selected each round from within each party. A voter is more likely to become an activist if they are far from rival party leaders. In visual terms, activists are shown as larger star-shaped agents.
+
+Each tick follows this sequence:
+    1.    Party leaders move.
+Each leader moves toward a weighted average of two positions:
+    •    the centroid of all voters currently supporting that party;
+    •    the centroid of that party’s activists.
+The parameter primary-pressure determines the weight of activist pressure.
+    2.    Voters vote.
+Each voter supports the closest party leader.
+    3.    Activists are updated.
+Within each party, the model selects the voters farthest from rival leaders as activists.
+    4.    Voters are socialized.
+If a voter has supported the same party for more than several rounds, the voter moves slightly toward that party’s leader. The parameter socialization-strength controls the speed of this movement.
+    5.    Polarization indicators are updated.
+
+The model calculates three outcome variables:
+    leader-polarization
+This measures elite-level polarization.
+Formula:
+leader-polarization = [2 / (K × (K - 1))] × Σ distance(leader_i, leader_j), for all i < j
+where K is the number of parties.
+In a two-party model:
+leader-polarization = distance(leader_1, leader_2)
+    within-party-dispersion
+This measures how internally dispersed each party’s voters are.
+Formula:
+within-party-dispersion = (1 / N) × Σ distance(voter_i, centroid_party(voter_i))
+where N is the total number of voters, and centroid_party(voter_i) is the ideological center of voter_i’s current party.
+A lower value means that voters within each party are more internally cohesive.
+    cluster-polarization
+This measures whether parties form clearly separated and internally cohesive blocs.
+Formula:
+cluster-polarization = between-party-distance / within-party-dispersion
+where:
+between-party-distance = [2 / (K × (K - 1))] × Σ distance(centroid_party_i, centroid_party_j), for all i < j
+A higher value means that party blocs are farther apart from each other and more internally cohesive.
+
+
+## HOW TO USE IT
+
+Click setup to initialize the model.
+
+This creates voters, places party leaders in initial ideological positions, assigns voters to the nearest party, identifies activists, and calculates the initial polarization indicators.
+
+Click go to run the model.
+
+The go button should be set as a forever button. Pressing it once starts the simulation; pressing it again stops the simulation.
+
+Interface controls:
+
+num-parties
+    Sets the number of parties in the model. The model currently supports 2 to 5 parties.
+
+primary-pressure
+Controls how strongly party leaders respond to activists.
+    When primary-pressure = 0, leaders move toward the center of all their party’s voters.
+    When primary-pressure = 1, leaders move toward the center of their party activists.
+    Intermediate values represent mixed incentives.
+
+socialization-strength
+Controls how strongly long-term party supporters move toward their party leader.
+    When socialization-strength = 0, voters are not socially pulled toward party leaders.
+    Higher values make voters more quickly align with their party leader.
+
+activist-share
+    Sets the share of each party’s voters classified as activists. For example, if activist-share = 0.1, then the most activist-like 10 percent of each party’s voters are marked as activists.
+
+max-ticks
+    Sets the maximum number of ticks before the model stops automatically.
+
+## THINGS TO NOTICE
+
+Notice whether party leaders move apart before voters become internally cohesive. In many runs, elite polarization rises quickly, while within-party dispersion declines more gradually.
+
+Notice that leader-polarization and cluster-polarization are not the same thing. A system may have polarized leaders without highly cohesive party blocs. Conversely, high cluster polarization requires both large party separation and low within-party dispersion.
+
+Notice what happens when primary-pressure is high. Party leaders are pulled toward activists. This can increase elite polarization.
+
+Notice what happens when socialization-strength is high. Voters who repeatedly support the same party move closer to that party’s leader. This can reduce within-party dispersion.
+
+Notice that a decline in within-party-dispersion does not mean depolarization. It may mean that each party’s voters are becoming more internally homogeneous.
+
+Notice the relationship among the three indicators:
+leader-polarization ↑ within-party-dispersion ↓ cluster-polarization ↑
+This pattern indicates that leaders are diverging, voters within each party are becoming more cohesive, and parties are forming more clearly separated blocs.
+
+## THINGS TO TRY
+
+Try setting primary-pressure low and socialization-strength low. This should produce a more moderate system in which leaders are less strongly pulled by activists and voters are less strongly socialized.
+
+Try setting primary-pressure high and socialization-strength low. This may produce elite polarization without equally strong mass alignment. Leaders may move away from the center, but voters may remain more dispersed.
+
+Try setting primary-pressure low and socialization-strength high. This may produce internally cohesive but less polarized parties, depending on where leaders are located.
+
+Try setting both primary-pressure and socialization-strength high. This is the strongest feedback condition. Activists pull leaders outward, and voters are then pulled toward their party leaders.
+
+Try increasing activist-share. This changes the size of the activist subset. A larger activist share may make activist pressure less extreme if the selected activists include more moderate voters.
+
+Try running the model with 2, 3, 4, and 5 parties. Multi-party systems may generate different spatial configurations from two-party systems.
+
+then, we get a THEORETICAL TYPOLOGY
+
+The model can be interpreted through a two-by-two typology:
+
+|                              | Voter Socialization Low | Voter Socialization High |
+|------------------------------|--------------------------|---------------------------|
+| Primary Pressure Low         | I. Moderate Competition  | II. Cohesive Moderation   |
+| Primary Pressure High        | III. Elite-Mass Disconnection | IV. Partisan Bloc Polarization |
+
+Type I. Moderate Competition
+Primary pressure: low
+Voter socialization: low
+Leaders seek broad support and remain close to the center of their party’s voters. Voters are only weakly socialized, so they remain relatively dispersed.
+Expected pattern:
+    •    leader-polarization: low
+    •    within-party-dispersion: high or medium
+    •    cluster-polarization: low
+
+Type II. Cohesive Moderation
+Primary pressure: low
+Voter socialization: high
+Leaders remain relatively moderate because they mainly respond to the full party electorate. Voters, however, gradually move toward their party leader, so parties become internally more cohesive without strong elite divergence.
+Expected pattern:
+    •    leader-polarization: low
+    •    within-party-dispersion: low
+    •    cluster-polarization: medium
+
+Type III. Elite-Mass Disconnection
+Primary pressure: high
+Voter socialization: low
+Leaders move toward activists, but ordinary voters do not fully follow. This produces elite polarization without equally strong mass alignment.
+Expected pattern:
+    •    leader-polarization: high
+    •    within-party-dispersion: high or medium
+    •    cluster-polarization: medium
+
+Type IV. Partisan Bloc Polarization
+Primary pressure: high
+Voter socialization: high
+Activists pull leaders outward, and long-term supporters are socialized toward their party leaders. This produces a feedback process in which elite divergence is converted into internally cohesive and externally separated party blocs.
+Expected pattern:
+    •    leader-polarization: high
+    •    within-party-dispersion: low
+    •    cluster-polarization: high
+
+
+This model therefore separates three processes that are often combined under the general label of polarization:
+    1.    Elite divergence: Party leaders move away from one another.
+    2.    Within-party homogenization: Voters within each party become more similar to one another.
+    3.    Bloc formation: Parties become both internally cohesive and externally separated.
+
+
+## Response to Possible Discussions
+
+1.Why are activists defined as voters farthest from rival party leaders?
+
+The model treats activists as voters with stronger partisan and ideological commitment. They are not assumed to be merely more active versions of the median voter. Instead, they are modeled as voters who are located farther from rival party leaders in the ideological space. This captures the idea that activists are more strongly attached to their party’s distinct position and less willing to compromise with opposing parties. Activists act as guardians of partisan boundaries.
+
+2.Why do party leaders respond to activists?
+
+Party leaders in the model face two different electoral incentives. In the general electorate, they benefit from moving toward a broader voter base. In the party nomination stage, however, they must first survive intra-party selection. Activists matter because they are more likely to participate in nomination politics, provide campaign labor, donate, mobilize voters, and punish candidates who move too close to the opposing party.
+
+The parameter primary-pressure represents the strength of this intra-party constraint. When primary-pressure is low, leaders mainly follow the centroid of all party voters. When primary-pressure is high, leaders give more weight to activists, because failing to satisfy them may threaten nomination, organizational support, or campaign mobilization. Then, when nomination politics gives activists disproportionate influence, party leaders may have incentives to move away from the general-electorate center. Whether this mechanism dominates in real cases depends on electoral institutions, party organization, media environments, and district competitiveness.
+
+3.THEORETICAL MOTIVATION?
+
+The model combines two mechanisms that are central to many explanations of party polarization.
+
+The first mechanism is activist pressure. Party activists are assumed to be more ideologically committed than ordinary voters and more resistant to convergence toward rival parties. In the model, this is operationalized by selecting, within each party, the voters farthest from rival party leaders. These voters are treated as activists because they most strongly mark the ideological boundary between their own party and its competitors.
+
+The second mechanism is voter socialization. Voters are not treated as fixed points in ideological space. If they repeatedly support the same party, they gradually move toward that party’s leader. This represents a process through which partisan attachment, elite cues, political communication, and repeated identification with a party can reshape voter positions over time.
+
+The model therefore captures a feedback process. Activists pull leaders away from the center. Leaders then shape long-term supporters. As supporters become more internally cohesive, party blocs become more clearly separated. The model separates three outcomes: elite polarization, within-party homogenization, and cluster polarization.
+
+]]></info>
+  <turtleShapes>
+    <shape name="default" rotatable="true" editableColorIndex="0">
+      <polygon color="-1920102913" filled="true" marked="true">
+        <point x="150" y="5"></point>
+        <point x="40" y="250"></point>
+        <point x="150" y="205"></point>
+        <point x="260" y="250"></point>
+      </polygon>
+    </shape>
+    <shape name="airplane" rotatable="true" editableColorIndex="0">
+      <polygon color="-1920102913" filled="true" marked="true">
+        <point x="150" y="0"></point>
+        <point x="135" y="15"></point>
+        <point x="120" y="60"></point>
+        <point x="120" y="105"></point>
+        <point x="15" y="165"></point>
+        <point x="15" y="195"></point>
+        <point x="120" y="180"></point>
+        <point x="135" y="240"></point>
+        <point x="105" y="270"></point>
+        <point x="120" y="285"></point>
+        <point x="150" y="270"></point>
+        <point x="180" y="285"></point>
+        <point x="210" y="270"></point>
+        <point x="165" y="240"></point>
+        <point x="180" y="180"></point>
+        <point x="285" y="195"></point>
+        <point x="285" y="165"></point>
+        <point x="180" y="105"></point>
+        <point x="180" y="60"></point>
+        <point x="165" y="15"></point>
+      </polygon>
+    </shape>
+    <shape name="arrow" rotatable="true" editableColorIndex="0">
+      <polygon color="-1920102913" filled="true" marked="true">
+        <point x="150" y="0"></point>
+        <point x="0" y="150"></point>
+        <point x="105" y="150"></point>
+        <point x="105" y="293"></point>
+        <point x="195" y="293"></point>
+        <point x="195" y="150"></point>
+        <point x="300" y="150"></point>
+      </polygon>
+    </shape>
+    <shape name="box" rotatable="false" editableColorIndex="0">
+      <polygon color="-1920102913" filled="true" marked="true">
+        <point x="150" y="285"></point>
+        <point x="285" y="225"></point>
+        <point x="285" y="75"></point>
+        <point x="150" y="135"></point>
+      </polygon>
+      <polygon color="-1920102913" filled="true" marked="true">
+        <point x="150" y="135"></point>
+        <point x="15" y="75"></point>
+        <point x="150" y="15"></point>
+        <point x="285" y="75"></point>
+      </polygon>
+      <polygon color="-1920102913" filled="true" marked="true">
+        <point x="15" y="75"></point>
+        <point x="15" y="225"></point>
+        <point x="150" y="285"></point>
+        <point x="150" y="135"></point>
+      </polygon>
+      <line endX="150" startY="285" marked="false" color="255" endY="135" startX="150"></line>
+      <line endX="15" startY="135" marked="false" color="255" endY="75" startX="150"></line>
+      <line endX="285" startY="135" marked="false" color="255" endY="75" startX="150"></line>
+    </shape>
+    <shape name="bug" rotatable="true" editableColorIndex="0">
+      <circle x="96" y="182" marked="true" color="-1920102913" diameter="108" filled="true"></circle>
+      <circle x="110" y="127" marked="true" color="-1920102913" diameter="80" filled="true"></circle>
+      <circle x="110" y="75" marked="true" color="-1920102913" diameter="80" filled="true"></circle>
+      <line endX="80" startY="100" marked="true" color="-1920102913" endY="30" startX="150"></line>
+      <line endX="220" startY="100" marked="true" color="-1920102913" endY="30" startX="150"></line>
+    </shape>
+    <shape name="butterfly" rotatable="true" editableColorIndex="0">
+      <polygon color="-1920102913" filled="true" marked="true">
+        <point x="150" y="165"></point>
+        <point x="209" y="199"></point>
+        <point x="225" y="225"></point>
+        <point x="225" y="255"></point>
+        <point x="195" y="270"></point>
+        <point x="165" y="255"></point>
+        <point x="150" y="240"></point>
+      </polygon>
+      <polygon color="-1920102913" filled="true" marked="true">
+        <point x="150" y="165"></point>
+        <point x="89" y="198"></point>
+        <point x="75" y="225"></point>
+        <point x="75" y="255"></point>
+        <point x="105" y="270"></point>
+        <point x="135" y="255"></point>
+        <point x="150" y="240"></point>
+      </polygon>
+      <polygon color="-1920102913" filled="true" marked="true">
+        <point x="139" y="148"></point>
+        <point x="100" y="105"></point>
+        <point x="55" y="90"></point>
+        <point x="25" y="90"></point>
+        <point x="10" y="105"></point>
+        <point x="10" y="135"></point>
+        <point x="25" y="180"></point>
+        <point x="40" y="195"></point>
+        <point x="85" y="194"></point>
+        <point x="139" y="163"></point>
+      </polygon>
+      <polygon color="-1920102913" filled="true" marked="true">
+        <point x="162" y="150"></point>
+        <point x="200" y="105"></point>
+        <point x="245" y="90"></point>
+        <point x="275" y="90"></point>
+        <point x="290" y="105"></point>
+        <point x="290" y="135"></point>
+        <point x="275" y="180"></point>
+        <point x="260" y="195"></point>
+        <point x="215" y="195"></point>
+        <point x="162" y="165"></point>
+      </polygon>
+      <polygon color="255" filled="true" marked="false">
+        <point x="150" y="255"></point>
+        <point x="135" y="225"></point>
+        <point x="120" y="150"></point>
+        <point x="135" y="120"></point>
+        <point x="150" y="105"></point>
+        <point x="165" y="120"></point>
+        <point x="180" y="150"></point>
+        <point x="165" y="225"></point>
+      </polygon>
+      <circle x="135" y="90" marked="false" color="255" diameter="30" filled="true"></circle>
+      <line endX="195" startY="105" marked="false" color="255" endY="60" startX="150"></line>
+      <line endX="105" startY="105" marked="false" color="255" endY="60" startX="150"></line>
+    </shape>
+    <shape name="car" rotatable="false" editableColorIndex="0">
+      <polygon color="-1920102913" filled="true" marked="true">
+        <point x="300" y="180"></point>
+        <point x="279" y="164"></point>
+        <point x="261" y="144"></point>
+        <point x="240" y="135"></point>
+        <point x="226" y="132"></point>
+        <point x="213" y="106"></point>
+        <point x="203" y="84"></point>
+        <point x="185" y="63"></point>
+        <point x="159" y="50"></point>
+        <point x="135" y="50"></point>
+        <point x="75" y="60"></point>
+        <point x="0" y="150"></point>
+        <point x="0" y="165"></point>
+        <point x="0" y="225"></point>
+        <point x="300" y="225"></point>
+        <point x="300" y="180"></point>
+      </polygon>
+      <circle x="180" y="180" marked="false" color="255" diameter="90" filled="true"></circle>
+      <circle x="30" y="180" marked="false" color="255" diameter="90" filled="true"></circle>
+      <polygon color="255" filled="true" marked="false">
+        <point x="162" y="80"></point>
+        <point x="132" y="78"></point>
+        <point x="134" y="135"></point>
+        <point x="209" y="135"></point>
+        <point x="194" y="105"></point>
+        <point x="189" y="96"></point>
+        <point x="180" y="89"></point>
+      </polygon>
+      <circle x="47" y="195" marked="true" color="-1920102913" diameter="58" filled="true"></circle>
+      <circle x="195" y="195" marked="true" color="-1920102913" diameter="58" filled="true"></circle>
+    </shape>
+    <shape name="circle" rotatable="false" editableColorIndex="0">
+      <circle x="0" y="0" marked="true" color="-1920102913" diameter="300" filled="true"></circle>
+    </shape>
+    <shape name="circle 2" rotatable="false" editableColorIndex="0">
+      <circle x="0" y="0" marked="true" color="-1920102913" diameter="300" filled="true"></circle>
+      <circle x="30" y="30" marked="false" color="255" diameter="240" filled="true"></circle>
+    </shape>
+    <shape name="cow" rotatable="false" editableColorIndex="0">
+      <polygon color="-1920102913" filled="true" marked="true">
+        <point x="200" y="193"></point>
+        <point x="197" y="249"></point>
+        <point x="179" y="249"></point>
+        <point x="177" y="196"></point>
+        <point x="166" y="187"></point>
+        <point x="140" y="189"></point>
+        <point x="93" y="191"></point>
+        <point x="78" y="179"></point>
+        <point x="72" y="211"></point>
+        <point x="49" y="209"></point>
+        <point x="48" y="181"></point>
+        <point x="37" y="149"></point>
+        <point x="25" y="120"></point>
+        <point x="25" y="89"></point>
+        <point x="45" y="72"></point>
+        <point x="103" y="84"></point>
+        <point x="179" y="75"></point>
+        <point x="198" y="76"></point>
+        <point x="252" y="64"></point>
+        <point x="272" y="81"></point>
+        <point x="293" y="103"></point>
+        <point x="285" y="121"></point>
+        <point x="255" y="121"></point>
+        <point x="242" y="118"></point>
+        <point x="224" y="167"></point>
+      </polygon>
+      <polygon color="-1920102913" filled="true" marked="true">
+        <point x="73" y="210"></point>
+        <point x="86" y="251"></point>
+        <point x="62" y="249"></point>
+        <point x="48" y="208"></point>
+      </polygon>
+      <polygon color="-1920102913" filled="true" marked="true">
+        <point x="25" y="114"></point>
+        <point x="16" y="195"></point>
+        <point x="9" y="204"></point>
+        <point x="23" y="213"></point>
+        <point x="25" y="200"></point>
+        <point x="39" y="123"></point>
+      </polygon>
+    </shape>
+    <shape name="cylinder" rotatable="false" editableColorIndex="0">
+      <circle x="0" y="0" marked="true" color="-1920102913" diameter="300" filled="true"></circle>
+    </shape>
+    <shape name="dot" rotatable="false" editableColorIndex="0">
+      <circle x="90" y="90" marked="true" color="-1920102913" diameter="120" filled="true"></circle>
+    </shape>
+    <shape name="face happy" rotatable="false" editableColorIndex="0">
+      <circle x="8" y="8" marked="true" color="-1920102913" diameter="285" filled="true"></circle>
+      <circle x="60" y="75" marked="false" color="255" diameter="60" filled="true"></circle>
+      <circle x="180" y="75" marked="false" color="255" diameter="60" filled="true"></circle>
+      <polygon color="255" filled="true" marked="false">
+        <point x="150" y="255"></point>
+        <point x="90" y="239"></point>
+        <point x="62" y="213"></point>
+        <point x="47" y="191"></point>
+        <point x="67" y="179"></point>
+        <point x="90" y="203"></point>
+        <point x="109" y="218"></point>
+        <point x="150" y="225"></point>
+        <point x="192" y="218"></point>
+        <point x="210" y="203"></point>
+        <point x="227" y="181"></point>
+        <point x="251" y="194"></point>
+        <point x="236" y="217"></point>
+        <point x="212" y="240"></point>
+      </polygon>
+    </shape>
+    <shape name="face neutral" rotatable="false" editableColorIndex="0">
+      <circle x="8" y="7" marked="true" color="-1920102913" diameter="285" filled="true"></circle>
+      <circle x="60" y="75" marked="false" color="255" diameter="60" filled="true"></circle>
+      <circle x="180" y="75" marked="false" color="255" diameter="60" filled="true"></circle>
+      <rectangle endX="240" startY="195" marked="false" color="255" endY="225" startX="60" filled="true"></rectangle>
+    </shape>
+    <shape name="face sad" rotatable="false" editableColorIndex="0">
+      <circle x="8" y="8" marked="true" color="-1920102913" diameter="285" filled="true"></circle>
+      <circle x="60" y="75" marked="false" color="255" diameter="60" filled="true"></circle>
+      <circle x="180" y="75" marked="false" color="255" diameter="60" filled="true"></circle>
+      <polygon color="255" filled="true" marked="false">
+        <point x="150" y="168"></point>
+        <point x="90" y="184"></point>
+        <point x="62" y="210"></point>
+        <point x="47" y="232"></point>
+        <point x="67" y="244"></point>
+        <point x="90" y="220"></point>
+        <point x="109" y="205"></point>
+        <point x="150" y="198"></point>
+        <point x="192" y="205"></point>
+        <point x="210" y="220"></point>
+        <point x="227" y="242"></point>
+        <point x="251" y="229"></point>
+        <point x="236" y="206"></point>
+        <point x="212" y="183"></point>
+      </polygon>
+    </shape>
+    <shape name="fish" rotatable="false" editableColorIndex="0">
+      <polygon color="-1" filled="true" marked="false">
+        <point x="44" y="131"></point>
+        <point x="21" y="87"></point>
+        <point x="15" y="86"></point>
+        <point x="0" y="120"></point>
+        <point x="15" y="150"></point>
+        <point x="0" y="180"></point>
+        <point x="13" y="214"></point>
+        <point x="20" y="212"></point>
+        <point x="45" y="166"></point>
+      </polygon>
+      <polygon color="-1" filled="true" marked="false">
+        <point x="135" y="195"></point>
+        <point x="119" y="235"></point>
+        <point x="95" y="218"></point>
+        <point x="76" y="210"></point>
+        <point x="46" y="204"></point>
+        <point x="60" y="165"></point>
+      </polygon>
+      <polygon color="-1" filled="true" marked="false">
+        <point x="75" y="45"></point>
+        <point x="83" y="77"></point>
+        <point x="71" y="103"></point>
+        <point x="86" y="114"></point>
+        <point x="166" y="78"></point>
+        <point x="135" y="60"></point>
+      </polygon>
+      <polygon color="-1920102913" filled="true" marked="true">
+        <point x="30" y="136"></point>
+        <point x="151" y="77"></point>
+        <point x="226" y="81"></point>
+        <point x="280" y="119"></point>
+        <point x="292" y="146"></point>
+        <point x="292" y="160"></point>
+        <point x="287" y="170"></point>
+        <point x="270" y="195"></point>
+        <point x="195" y="210"></point>
+        <point x="151" y="212"></point>
+        <point x="30" y="166"></point>
+      </polygon>
+      <circle x="215" y="106" marked="false" color="255" diameter="30" filled="true"></circle>
+    </shape>
+    <shape name="flag" rotatable="false" editableColorIndex="0">
+      <rectangle endX="75" startY="15" marked="true" color="-1920102913" endY="300" startX="60" filled="true"></rectangle>
+      <polygon color="-1920102913" filled="true" marked="true">
+        <point x="90" y="150"></point>
+        <point x="270" y="90"></point>
+        <point x="90" y="30"></point>
+      </polygon>
+      <line endX="90" startY="135" marked="true" color="-1920102913" endY="135" startX="75"></line>
+      <line endX="90" startY="45" marked="true" color="-1920102913" endY="45" startX="75"></line>
+    </shape>
+    <shape name="flower" rotatable="false" editableColorIndex="0">
+      <polygon color="1504722175" filled="true" marked="false">
+        <point x="135" y="120"></point>
+        <point x="165" y="165"></point>
+        <point x="180" y="210"></point>
+        <point x="180" y="240"></point>
+        <point x="150" y="300"></point>
+        <point x="165" y="300"></point>
+        <point x="195" y="240"></point>
+        <point x="195" y="195"></point>
+        <point x="165" y="135"></point>
+      </polygon>
+      <circle x="85" y="132" marked="true" color="-1920102913" diameter="38" filled="true"></circle>
+      <circle x="130" y="147" marked="true" color="-1920102913" diameter="38" filled="true"></circle>
+      <circle x="192" y="85" marked="true" color="-1920102913" diameter="38" filled="true"></circle>
+      <circle x="85" y="40" marked="true" color="-1920102913" diameter="38" filled="true"></circle>
+      <circle x="177" y="40" marked="true" color="-1920102913" diameter="38" filled="true"></circle>
+      <circle x="177" y="132" marked="true" color="-1920102913" diameter="38" filled="true"></circle>
+      <circle x="70" y="85" marked="true" color="-1920102913" diameter="38" filled="true"></circle>
+      <circle x="130" y="25" marked="true" color="-1920102913" diameter="38" filled="true"></circle>
+      <circle x="96" y="51" marked="true" color="-1920102913" diameter="108" filled="true"></circle>
+      <circle x="113" y="68" marked="false" color="255" diameter="74" filled="true"></circle>
+      <polygon color="1504722175" filled="true" marked="false">
+        <point x="189" y="233"></point>
+        <point x="219" y="188"></point>
+        <point x="249" y="173"></point>
+        <point x="279" y="188"></point>
+        <point x="234" y="218"></point>
+      </polygon>
+      <polygon color="1504722175" filled="true" marked="false">
+        <point x="180" y="255"></point>
+        <point x="150" y="210"></point>
+        <point x="105" y="210"></point>
+        <point x="75" y="240"></point>
+        <point x="135" y="240"></point>
+      </polygon>
+    </shape>
+    <shape name="house" rotatable="false" editableColorIndex="0">
+      <rectangle endX="255" startY="120" marked="true" color="-1920102913" endY="285" startX="45" filled="true"></rectangle>
+      <rectangle endX="180" startY="210" marked="false" color="255" endY="285" startX="120" filled="true"></rectangle>
+      <polygon color="-1920102913" filled="true" marked="true">
+        <point x="15" y="120"></point>
+        <point x="150" y="15"></point>
+        <point x="285" y="120"></point>
+      </polygon>
+      <line endX="270" startY="120" marked="false" color="255" endY="120" startX="30"></line>
+    </shape>
+    <shape name="leaf" rotatable="false" editableColorIndex="0">
+      <polygon color="-1920102913" filled="true" marked="true">
+        <point x="150" y="210"></point>
+        <point x="135" y="195"></point>
+        <point x="120" y="210"></point>
+        <point x="60" y="210"></point>
+        <point x="30" y="195"></point>
+        <point x="60" y="180"></point>
+        <point x="60" y="165"></point>
+        <point x="15" y="135"></point>
+        <point x="30" y="120"></point>
+        <point x="15" y="105"></point>
+        <point x="40" y="104"></point>
+        <point x="45" y="90"></point>
+        <point x="60" y="90"></point>
+        <point x="90" y="105"></point>
+        <point x="105" y="120"></point>
+        <point x="120" y="120"></point>
+        <point x="105" y="60"></point>
+        <point x="120" y="60"></point>
+        <point x="135" y="30"></point>
+        <point x="150" y="15"></point>
+        <point x="165" y="30"></point>
+        <point x="180" y="60"></point>
+        <point x="195" y="60"></point>
+        <point x="180" y="120"></point>
+        <point x="195" y="120"></point>
+        <point x="210" y="105"></point>
+        <point x="240" y="90"></point>
+        <point x="255" y="90"></point>
+        <point x="263" y="104"></point>
+        <point x="285" y="105"></point>
+        <point x="270" y="120"></point>
+        <point x="285" y="135"></point>
+        <point x="240" y="165"></point>
+        <point x="240" y="180"></point>
+        <point x="270" y="195"></point>
+        <point x="240" y="210"></point>
+        <point x="180" y="210"></point>
+        <point x="165" y="195"></point>
+      </polygon>
+      <polygon color="-1920102913" filled="true" marked="true">
+        <point x="135" y="195"></point>
+        <point x="135" y="240"></point>
+        <point x="120" y="255"></point>
+        <point x="105" y="255"></point>
+        <point x="105" y="285"></point>
+        <point x="135" y="285"></point>
+        <point x="165" y="240"></point>
+        <point x="165" y="195"></point>
+      </polygon>
+    </shape>
+    <shape name="line" rotatable="true" editableColorIndex="0">
+      <line endX="150" startY="0" marked="true" color="-1920102913" endY="300" startX="150"></line>
+    </shape>
+    <shape name="line half" rotatable="true" editableColorIndex="0">
+      <line endX="150" startY="0" marked="true" color="-1920102913" endY="150" startX="150"></line>
+    </shape>
+    <shape name="pentagon" rotatable="false" editableColorIndex="0">
+      <polygon color="-1920102913" filled="true" marked="true">
+        <point x="150" y="15"></point>
+        <point x="15" y="120"></point>
+        <point x="60" y="285"></point>
+        <point x="240" y="285"></point>
+        <point x="285" y="120"></point>
+      </polygon>
+    </shape>
+    <shape name="person" rotatable="false" editableColorIndex="0">
+      <circle x="110" y="5" marked="true" color="-1920102913" diameter="80" filled="true"></circle>
+      <polygon color="-1920102913" filled="true" marked="true">
+        <point x="105" y="90"></point>
+        <point x="120" y="195"></point>
+        <point x="90" y="285"></point>
+        <point x="105" y="300"></point>
+        <point x="135" y="300"></point>
+        <point x="150" y="225"></point>
+        <point x="165" y="300"></point>
+        <point x="195" y="300"></point>
+        <point x="210" y="285"></point>
+        <point x="180" y="195"></point>
+        <point x="195" y="90"></point>
+      </polygon>
+      <rectangle endX="172" startY="79" marked="true" color="-1920102913" endY="94" startX="127" filled="true"></rectangle>
+      <polygon color="-1920102913" filled="true" marked="true">
+        <point x="195" y="90"></point>
+        <point x="240" y="150"></point>
+        <point x="225" y="180"></point>
+        <point x="165" y="105"></point>
+      </polygon>
+      <polygon color="-1920102913" filled="true" marked="true">
+        <point x="105" y="90"></point>
+        <point x="60" y="150"></point>
+        <point x="75" y="180"></point>
+        <point x="135" y="105"></point>
+      </polygon>
+    </shape>
+    <shape name="plant" rotatable="false" editableColorIndex="0">
+      <rectangle endX="165" startY="90" marked="true" color="-1920102913" endY="300" startX="135" filled="true"></rectangle>
+      <polygon color="-1920102913" filled="true" marked="true">
+        <point x="135" y="255"></point>
+        <point x="90" y="210"></point>
+        <point x="45" y="195"></point>
+        <point x="75" y="255"></point>
+        <point x="135" y="285"></point>
+      </polygon>
+      <polygon color="-1920102913" filled="true" marked="true">
+        <point x="165" y="255"></point>
+        <point x="210" y="210"></point>
+        <point x="255" y="195"></point>
+        <point x="225" y="255"></point>
+        <point x="165" y="285"></point>
+      </polygon>
+      <polygon color="-1920102913" filled="true" marked="true">
+        <point x="135" y="180"></point>
+        <point x="90" y="135"></point>
+        <point x="45" y="120"></point>
+        <point x="75" y="180"></point>
+        <point x="135" y="210"></point>
+      </polygon>
+      <polygon color="-1920102913" filled="true" marked="true">
+        <point x="165" y="180"></point>
+        <point x="165" y="210"></point>
+        <point x="225" y="180"></point>
+        <point x="255" y="120"></point>
+        <point x="210" y="135"></point>
+      </polygon>
+      <polygon color="-1920102913" filled="true" marked="true">
+        <point x="135" y="105"></point>
+        <point x="90" y="60"></point>
+        <point x="45" y="45"></point>
+        <point x="75" y="105"></point>
+        <point x="135" y="135"></point>
+      </polygon>
+      <polygon color="-1920102913" filled="true" marked="true">
+        <point x="165" y="105"></point>
+        <point x="165" y="135"></point>
+        <point x="225" y="105"></point>
+        <point x="255" y="45"></point>
+        <point x="210" y="60"></point>
+      </polygon>
+      <polygon color="-1920102913" filled="true" marked="true">
+        <point x="135" y="90"></point>
+        <point x="120" y="45"></point>
+        <point x="150" y="15"></point>
+        <point x="180" y="45"></point>
+        <point x="165" y="90"></point>
+      </polygon>
+    </shape>
+    <shape name="sheep" rotatable="false" editableColorIndex="15">
+      <circle x="203" y="65" marked="true" color="-1" diameter="88" filled="true"></circle>
+      <circle x="70" y="65" marked="true" color="-1" diameter="162" filled="true"></circle>
+      <circle x="150" y="105" marked="true" color="-1" diameter="120" filled="true"></circle>
+      <polygon color="-1920102913" filled="true" marked="false">
+        <point x="218" y="120"></point>
+        <point x="240" y="165"></point>
+        <point x="255" y="165"></point>
+        <point x="278" y="120"></point>
+      </polygon>
+      <circle x="214" y="72" marked="false" color="-1920102913" diameter="67" filled="true"></circle>
+      <rectangle endX="179" startY="223" marked="true" color="-1" endY="298" startX="164" filled="true"></rectangle>
+      <polygon color="-1" filled="true" marked="true">
+        <point x="45" y="285"></point>
+        <point x="30" y="285"></point>
+        <point x="30" y="240"></point>
+        <point x="15" y="195"></point>
+        <point x="45" y="210"></point>
+      </polygon>
+      <circle x="3" y="83" marked="true" color="-1" diameter="150" filled="true"></circle>
+      <rectangle endX="80" startY="221" marked="true" color="-1" endY="296" startX="65" filled="true"></rectangle>
+      <polygon color="-1" filled="true" marked="true">
+        <point x="195" y="285"></point>
+        <point x="210" y="285"></point>
+        <point x="210" y="240"></point>
+        <point x="240" y="210"></point>
+        <point x="195" y="210"></point>
+      </polygon>
+      <polygon color="-1920102913" filled="true" marked="false">
+        <point x="276" y="85"></point>
+        <point x="285" y="105"></point>
+        <point x="302" y="99"></point>
+        <point x="294" y="83"></point>
+      </polygon>
+      <polygon color="-1920102913" filled="true" marked="false">
+        <point x="219" y="85"></point>
+        <point x="210" y="105"></point>
+        <point x="193" y="99"></point>
+        <point x="201" y="83"></point>
+      </polygon>
+    </shape>
+    <shape name="square" rotatable="false" editableColorIndex="0">
+      <rectangle endX="270" startY="30" marked="true" color="-1920102913" endY="270" startX="30" filled="true"></rectangle>
+    </shape>
+    <shape name="square 2" rotatable="false" editableColorIndex="0">
+      <rectangle endX="270" startY="30" marked="true" color="-1920102913" endY="270" startX="30" filled="true"></rectangle>
+      <rectangle endX="240" startY="60" marked="false" color="255" endY="240" startX="60" filled="true"></rectangle>
+    </shape>
+    <shape name="star" rotatable="false" editableColorIndex="0">
+      <polygon color="-1920102913" filled="true" marked="true">
+        <point x="151" y="1"></point>
+        <point x="185" y="108"></point>
+        <point x="298" y="108"></point>
+        <point x="207" y="175"></point>
+        <point x="242" y="282"></point>
+        <point x="151" y="216"></point>
+        <point x="59" y="282"></point>
+        <point x="94" y="175"></point>
+        <point x="3" y="108"></point>
+        <point x="116" y="108"></point>
+      </polygon>
+    </shape>
+    <shape name="target" rotatable="false" editableColorIndex="0">
+      <circle x="0" y="0" marked="true" color="-1920102913" diameter="300" filled="true"></circle>
+      <circle x="30" y="30" marked="false" color="255" diameter="240" filled="true"></circle>
+      <circle x="60" y="60" marked="true" color="-1920102913" diameter="180" filled="true"></circle>
+      <circle x="90" y="90" marked="false" color="255" diameter="120" filled="true"></circle>
+      <circle x="120" y="120" marked="true" color="-1920102913" diameter="60" filled="true"></circle>
+    </shape>
+    <shape name="tree" rotatable="false" editableColorIndex="0">
+      <circle x="118" y="3" marked="true" color="-1920102913" diameter="94" filled="true"></circle>
+      <rectangle endX="180" startY="195" marked="false" color="-1653716737" endY="300" startX="120" filled="true"></rectangle>
+      <circle x="65" y="21" marked="true" color="-1920102913" diameter="108" filled="true"></circle>
+      <circle x="116" y="41" marked="true" color="-1920102913" diameter="127" filled="true"></circle>
+      <circle x="45" y="90" marked="true" color="-1920102913" diameter="120" filled="true"></circle>
+      <circle x="104" y="74" marked="true" color="-1920102913" diameter="152" filled="true"></circle>
+    </shape>
+    <shape name="triangle" rotatable="false" editableColorIndex="0">
+      <polygon color="-1920102913" filled="true" marked="true">
+        <point x="150" y="30"></point>
+        <point x="15" y="255"></point>
+        <point x="285" y="255"></point>
+      </polygon>
+    </shape>
+    <shape name="triangle 2" rotatable="false" editableColorIndex="0">
+      <polygon color="-1920102913" filled="true" marked="true">
+        <point x="150" y="30"></point>
+        <point x="15" y="255"></point>
+        <point x="285" y="255"></point>
+      </polygon>
+      <polygon color="255" filled="true" marked="false">
+        <point x="151" y="99"></point>
+        <point x="225" y="223"></point>
+        <point x="75" y="224"></point>
+      </polygon>
+    </shape>
+    <shape name="truck" rotatable="false" editableColorIndex="0">
+      <rectangle endX="195" startY="45" marked="true" color="-1920102913" endY="187" startX="4" filled="true"></rectangle>
+      <polygon color="-1920102913" filled="true" marked="true">
+        <point x="296" y="193"></point>
+        <point x="296" y="150"></point>
+        <point x="259" y="134"></point>
+        <point x="244" y="104"></point>
+        <point x="208" y="104"></point>
+        <point x="207" y="194"></point>
+      </polygon>
+      <rectangle endX="195" startY="60" marked="false" color="-1" endY="105" startX="195" filled="true"></rectangle>
+      <polygon color="255" filled="true" marked="false">
+        <point x="238" y="112"></point>
+        <point x="252" y="141"></point>
+        <point x="219" y="141"></point>
+        <point x="218" y="112"></point>
+      </polygon>
+      <circle x="234" y="174" marked="false" color="255" diameter="42" filled="true"></circle>
+      <rectangle endX="214" startY="185" marked="true" color="-1920102913" endY="194" startX="181" filled="true"></rectangle>
+      <circle x="144" y="174" marked="false" color="255" diameter="42" filled="true"></circle>
+      <circle x="24" y="174" marked="false" color="255" diameter="42" filled="true"></circle>
+      <circle x="24" y="174" marked="true" color="-1920102913" diameter="42" filled="false"></circle>
+      <circle x="144" y="174" marked="true" color="-1920102913" diameter="42" filled="false"></circle>
+      <circle x="234" y="174" marked="true" color="-1920102913" diameter="42" filled="false"></circle>
+    </shape>
+    <shape name="turtle" rotatable="true" editableColorIndex="0">
+      <polygon color="1504722175" filled="true" marked="false">
+        <point x="215" y="204"></point>
+        <point x="240" y="233"></point>
+        <point x="246" y="254"></point>
+        <point x="228" y="266"></point>
+        <point x="215" y="252"></point>
+        <point x="193" y="210"></point>
+      </polygon>
+      <polygon color="1504722175" filled="true" marked="false">
+        <point x="195" y="90"></point>
+        <point x="225" y="75"></point>
+        <point x="245" y="75"></point>
+        <point x="260" y="89"></point>
+        <point x="269" y="108"></point>
+        <point x="261" y="124"></point>
+        <point x="240" y="105"></point>
+        <point x="225" y="105"></point>
+        <point x="210" y="105"></point>
+      </polygon>
+      <polygon color="1504722175" filled="true" marked="false">
+        <point x="105" y="90"></point>
+        <point x="75" y="75"></point>
+        <point x="55" y="75"></point>
+        <point x="40" y="89"></point>
+        <point x="31" y="108"></point>
+        <point x="39" y="124"></point>
+        <point x="60" y="105"></point>
+        <point x="75" y="105"></point>
+        <point x="90" y="105"></point>
+      </polygon>
+      <polygon color="1504722175" filled="true" marked="false">
+        <point x="132" y="85"></point>
+        <point x="134" y="64"></point>
+        <point x="107" y="51"></point>
+        <point x="108" y="17"></point>
+        <point x="150" y="2"></point>
+        <point x="192" y="18"></point>
+        <point x="192" y="52"></point>
+        <point x="169" y="65"></point>
+        <point x="172" y="87"></point>
+      </polygon>
+      <polygon color="1504722175" filled="true" marked="false">
+        <point x="85" y="204"></point>
+        <point x="60" y="233"></point>
+        <point x="54" y="254"></point>
+        <point x="72" y="266"></point>
+        <point x="85" y="252"></point>
+        <point x="107" y="210"></point>
+      </polygon>
+      <polygon color="-1920102913" filled="true" marked="true">
+        <point x="119" y="75"></point>
+        <point x="179" y="75"></point>
+        <point x="209" y="101"></point>
+        <point x="224" y="135"></point>
+        <point x="220" y="225"></point>
+        <point x="175" y="261"></point>
+        <point x="128" y="261"></point>
+        <point x="81" y="224"></point>
+        <point x="74" y="135"></point>
+        <point x="88" y="99"></point>
+      </polygon>
+    </shape>
+    <shape name="wheel" rotatable="false" editableColorIndex="0">
+      <circle x="3" y="3" marked="true" color="-1920102913" diameter="294" filled="true"></circle>
+      <circle x="30" y="30" marked="false" color="255" diameter="240" filled="true"></circle>
+      <line endX="150" startY="285" marked="true" color="-1920102913" endY="15" startX="150"></line>
+      <line endX="285" startY="150" marked="true" color="-1920102913" endY="150" startX="15"></line>
+      <circle x="120" y="120" marked="true" color="-1920102913" diameter="60" filled="true"></circle>
+      <line endX="79" startY="40" marked="true" color="-1920102913" endY="269" startX="216"></line>
+      <line endX="269" startY="84" marked="true" color="-1920102913" endY="221" startX="40"></line>
+      <line endX="269" startY="216" marked="true" color="-1920102913" endY="79" startX="40"></line>
+      <line endX="221" startY="40" marked="true" color="-1920102913" endY="269" startX="84"></line>
+    </shape>
+    <shape name="wolf" rotatable="false" editableColorIndex="0">
+      <polygon color="255" filled="true" marked="false">
+        <point x="253" y="133"></point>
+        <point x="245" y="131"></point>
+        <point x="245" y="133"></point>
+      </polygon>
+      <polygon color="-1920102913" filled="true" marked="true">
+        <point x="2" y="194"></point>
+        <point x="13" y="197"></point>
+        <point x="30" y="191"></point>
+        <point x="38" y="193"></point>
+        <point x="38" y="205"></point>
+        <point x="20" y="226"></point>
+        <point x="20" y="257"></point>
+        <point x="27" y="265"></point>
+        <point x="38" y="266"></point>
+        <point x="40" y="260"></point>
+        <point x="31" y="253"></point>
+        <point x="31" y="230"></point>
+        <point x="60" y="206"></point>
+        <point x="68" y="198"></point>
+        <point x="75" y="209"></point>
+        <point x="66" y="228"></point>
+        <point x="65" y="243"></point>
+        <point x="82" y="261"></point>
+        <point x="84" y="268"></point>
+        <point x="100" y="267"></point>
+        <point x="103" y="261"></point>
+        <point x="77" y="239"></point>
+        <point x="79" y="231"></point>
+        <point x="100" y="207"></point>
+        <point x="98" y="196"></point>
+        <point x="119" y="201"></point>
+        <point x="143" y="202"></point>
+        <point x="160" y="195"></point>
+        <point x="166" y="210"></point>
+        <point x="172" y="213"></point>
+        <point x="173" y="238"></point>
+        <point x="167" y="251"></point>
+        <point x="160" y="248"></point>
+        <point x="154" y="265"></point>
+        <point x="169" y="264"></point>
+        <point x="178" y="247"></point>
+        <point x="186" y="240"></point>
+        <point x="198" y="260"></point>
+        <point x="200" y="271"></point>
+        <point x="217" y="271"></point>
+        <point x="219" y="262"></point>
+        <point x="207" y="258"></point>
+        <point x="195" y="230"></point>
+        <point x="192" y="198"></point>
+        <point x="210" y="184"></point>
+        <point x="227" y="164"></point>
+        <point x="242" y="144"></point>
+        <point x="259" y="145"></point>
+        <point x="284" y="151"></point>
+        <point x="277" y="141"></point>
+        <point x="293" y="140"></point>
+        <point x="299" y="134"></point>
+        <point x="297" y="127"></point>
+        <point x="273" y="119"></point>
+        <point x="270" y="105"></point>
+      </polygon>
+      <polygon color="-1920102913" filled="true" marked="true">
+        <point x="-1" y="195"></point>
+        <point x="14" y="180"></point>
+        <point x="36" y="166"></point>
+        <point x="40" y="153"></point>
+        <point x="53" y="140"></point>
+        <point x="82" y="131"></point>
+        <point x="134" y="133"></point>
+        <point x="159" y="126"></point>
+        <point x="188" y="115"></point>
+        <point x="227" y="108"></point>
+        <point x="236" y="102"></point>
+        <point x="238" y="98"></point>
+        <point x="268" y="86"></point>
+        <point x="269" y="92"></point>
+        <point x="281" y="87"></point>
+        <point x="269" y="103"></point>
+        <point x="269" y="113"></point>
+      </polygon>
+    </shape>
+    <shape name="x" rotatable="false" editableColorIndex="0">
+      <polygon color="-1920102913" filled="true" marked="true">
+        <point x="270" y="75"></point>
+        <point x="225" y="30"></point>
+        <point x="30" y="225"></point>
+        <point x="75" y="270"></point>
+      </polygon>
+      <polygon color="-1920102913" filled="true" marked="true">
+        <point x="30" y="75"></point>
+        <point x="75" y="30"></point>
+        <point x="270" y="225"></point>
+        <point x="225" y="270"></point>
+      </polygon>
+    </shape>
+  </turtleShapes>
+  <linkShapes>
+    <shape name="default" curviness="0.0">
+      <lines>
+        <line x="-0.2" visible="false">
+          <dash value="0.0"></dash>
+          <dash value="1.0"></dash>
+        </line>
+        <line x="0.0" visible="true">
+          <dash value="1.0"></dash>
+          <dash value="0.0"></dash>
+        </line>
+        <line x="0.2" visible="false">
+          <dash value="0.0"></dash>
+          <dash value="1.0"></dash>
+        </line>
+      </lines>
+      <indicator>
+        <shape name="link direction" rotatable="true" editableColorIndex="0">
+          <line endX="90" startY="150" marked="true" color="-1920102913" endY="180" startX="150"></line>
+          <line endX="210" startY="150" marked="true" color="-1920102913" endY="180" startX="150"></line>
+        </shape>
+      </indicator>
+    </shape>
+  </linkShapes>
+  <previewCommands>setup repeat 75 [ go ]</previewCommands>
+</model>

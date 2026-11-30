@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050505">
+  <meta name="description" content="A NetLogo simulation of how primary pressure and voter socialization can shape partisan blocs.">
+  <title>An Agent-Based Model of Party Polarization · JinMing He</title>
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <script src="../../theme.js"></script>
+  <link rel="stylesheet" href="../../site.css">
+  <link rel="stylesheet" href="../../reading/reading.css">
+  <link rel="stylesheet" href="./model.css">
+</head>
+<body class="reading-page">
+  <a class="skip-link" href="#model">Skip to the model</a>
+  <button class="theme-toggle" id="theme-toggle" type="button" hidden><span class="theme-label">Light mode</span></button>
+  <header class="profile-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../../" lang="en">JinMing He</a>
+      <nav aria-label="Site navigation">
+        <ul class="profile-nav">
+          <li><a href="../../">Home</a></li>
+          <li><a href="../../methods/">The Craft of Discovery</a></li>
+          <li><a href="../../reading/">Reading Notes</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="reading-wrap note-article model-page" id="model">
+    <a class="note-back" href="../../methods/#studies"><span aria-hidden="true">←</span> Studies Portfolio</a>
+    <header class="article-heading">
+      <p class="model-type">Modeling study <span aria-hidden="true">·</span> NetLogo 7.0.3</p>
+      <h1>An Agent-Based Model of Party Polarization</h1>
+      <p class="model-intro">Party leaders seek support from ordinary voters while responding to activists within their parties. Voters who consistently support a party gradually move closer to its leader's positions. This model simulates 2,000 voters in a two-dimensional ideological space to explore how these mechanisms shape party competition and the formation of partisan blocs.</p>
+      <div class="model-actions">
+        <a class="model-download" href="./party-polarization.nlogox" download>Download the NetLogo model <span aria-hidden="true">↓</span></a>
+        <a href="./model-brief.pdf" type="application/pdf">Read the model brief <span aria-hidden="true">↗</span></a>
+        <a href="https://netlogoweb.org/launch">Open NetLogo Web <span aria-hidden="true">↗</span></a>
+      </div>
+    </header>
+
+    <section class="model-section" aria-labelledby="parameters">
+      <h2 id="parameters">Parameters you can adjust</h2>
+      <dl class="model-parameters">
+        <div><dt>Primary pressure</dt><dd>Changes how much weight party leaders give activists when updating their positions. The default is 0.3.</dd></div>
+        <div><dt>Voter socialization</dt><dd>Changes how quickly long-term supporters move toward their party leader's position. The default is 0.3.</dd></div>
+        <div><dt>Parties and activist share</dt><dd>The model can run with two to five parties. It defaults to three parties and a 10% activist share.</dd></div>
+      </dl>
+    </section>
+
+    <section class="model-section model-guide" aria-labelledby="run-model">
+      <h2 id="run-model">Run the model</h2>
+      <p>Download the file and open it in NetLogo Web using <kbd>Upload a Model</kbd>, or use NetLogo 7.0.3 on desktop. Select <kbd>setup</kbd> to initialize the model, then <kbd>go</kbd> to run it.</p>
+      <p>Change a parameter and initialize the model again to compare the distance between party leaders, variation within parties, and separation between partisan blocs.</p>
+      <p>This is a theoretical demonstration. The brief documents the mechanism and preliminary observations. A systematic parameter sweep remains to be done.</p>
+    </section>
+  </main>
+  <footer class="reading-wrap footer">
+    <span lang="en">JinMing He</span>
+    <a href="../../methods/#studies">Back to Studies Portfolio</a>
+  </footer>
+</body>
+</html>

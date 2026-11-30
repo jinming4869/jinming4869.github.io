@@ -1,0 +1,31 @@
+.data-heading .project-kind { margin: 0 0 .7rem; color: var(--accent); font-weight: 650; font-size: .82rem; }
+.data-heading .project-intro { max-width: 42rem; font-size: 1.03rem; line-height: 1.82; color: var(--text); }
+.data-actions { display: flex; flex-wrap: wrap; column-gap: 1.4rem; row-gap: .25rem; margin-top: 1.2rem; }
+.data-actions a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--accent); font-size: .9rem; text-decoration: underline; text-underline-offset: .2em; }
+.data-section + .data-section { margin-top: 2.5rem; }
+.data-section h2 { margin-bottom: .75rem; font-size: 1.23rem; }
+.data-section p { color: var(--muted); line-height: 1.8; }
+.data-section p + p { margin-top: .6rem; }
+.data-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: .1rem 0 2.4rem; border-block: 1px solid var(--line); }
+.data-stats div { padding-block: 1rem; padding-inline-start: clamp(.4rem, 2vw, 1rem); }
+.data-stats div + div { border-inline-start: 1px solid var(--line); }
+.data-stats dt { color: var(--muted); font-size: .86rem; }
+.data-stats dd { margin: 0; color: var(--text); font: 650 clamp(1.6rem, 4.5vw, 2.45rem)/1.35 var(--reading); font-variant-numeric: tabular-nums; }
+.data-steps { margin: 0; }
+.data-steps > div { display: grid; grid-template-columns: minmax(6.5rem, 1fr) minmax(0, 4fr); gap: .8rem; padding: .82rem 0; border-bottom: 1px solid var(--line); }
+.data-steps dt { font-size: .94rem; font-weight: 650; }
+.data-steps dd { margin: 0; color: var(--muted); font-size: .95rem; line-height: 1.63; }
+.table-scroll { overflow-x: auto; }
+.data-table { width: 100%; border-collapse: collapse; font-size: .94rem; }
+.data-table th { font-weight: 650; }
+.data-table th, .data-table td { vertical-align: top; text-align: start; padding: .7rem .7rem .7rem 0; border-bottom: 1px solid var(--line); }
+.data-table td { color: var(--muted); font-variant-numeric: tabular-nums; }
+.data-table tbody tr:last-child > * { border-bottom: 0; }
+.data-figure { margin: 1.2rem 0; }
+.data-figure img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); }
+.data-figure figcaption { margin-top: .65rem; font-size: .84rem; color: var(--muted); }
+
+@media (max-width: 480px) {
+  .data-steps > div { grid-template-columns: 1fr; gap: .24rem; }
+  .data-table th, .data-table td { padding-inline-end: .4rem; }
+}

@@ -1,0 +1,5 @@
+field,matching_count,reviewed_count
+issue_label,5,5
+sentiment_label,3,5
+boundary_type,1,5
+risk_level,4,5

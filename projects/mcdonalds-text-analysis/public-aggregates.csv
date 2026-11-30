@@ -1,0 +1,6 @@
+issue_label,n,positive_n,neutral_n,negative_n,mixed_n,risk_0_n,risk_1_n,risk_2_n,risk_3_n
+food_safety,4,1,0,1,2,1,1,2,0
+public_welfare_environment,5,5,0,0,0,5,0,0,0
+employment,3,2,1,0,0,3,0,0,0
+long_term_investment,4,2,0,0,2,3,1,0,0
+other,1,0,0,1,0,0,0,1,0

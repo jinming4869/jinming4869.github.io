@@ -1,0 +1,48 @@
+[data-twitter-replication] {
+  --replication-accent: #d6c8a2;
+  --replication-ink: #181813;
+  --replication-wash: #1a1b17;
+  --replication-rule: #817c6c;
+  --replication-line: color-mix(in srgb, var(--replication-rule) 54%, transparent);
+  min-width: 0;
+  padding: clamp(.9rem, 3vw, 1.55rem);
+  margin-top: .85rem;
+  border: 1px solid var(--replication-line);
+  background: var(--replication-wash);
+  color: var(--text);
+}
+
+[data-theme="light"] [data-twitter-replication] {
+  --replication-accent: #685326;
+  --replication-ink: #fffaf0;
+  --replication-wash: #f4f0e6;
+  --replication-rule: #918365;
+}
+
+[data-twitter-replication] [hidden] { display: none; }
+[data-twitter-replication] :focus-visible { outline: 2px solid var(--replication-accent); outline-offset: 3px; }
+[data-twitter-replication] h4 { font: 400 clamp(1.9rem, 4vw, 2.65rem)/1 var(--display, Georgia, serif); margin: 0; text-wrap: balance; }
+[data-twitter-replication] h4:focus { outline: none; }
+[data-twitter-replication] p { color: var(--muted); margin: .46rem 0 0; font-size: .88rem; line-height: 1.55; }
+
+.twitter-party-options { display: flex; flex-wrap: wrap; gap: .4rem; }
+.twitter-party-options .replication-choice { border: 1px solid var(--replication-line); padding-inline: .65rem .8rem; }
+.twitter-party-options .replication-choice:has(:checked) { border-color: var(--replication-accent); }
+
+.twitter-results { margin-top: .85rem; border-top: 1px solid var(--replication-line); }
+.twitter-estimates { margin: .65rem 0 0; }
+.twitter-estimates figcaption { color: var(--muted); font-size: .75rem; line-height: 1.4; }
+.twitter-estimate { margin-top: .65rem; }
+.twitter-estimate-label { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .14rem .45rem; align-items: baseline; font-size: .81rem; }
+.twitter-estimate-label span { font-variant-numeric: tabular-nums; }
+.twitter-estimate-label small { color: var(--muted); font-size: .75rem; }
+.twitter-track { position: relative; height: 1.3rem; margin-top: .2rem; }
+.twitter-track::before, .twitter-track::after { content: ""; position: absolute; }
+.twitter-track::before { left: 0; right: 0; top: 50%; border-top: 1px solid var(--replication-line); }
+.twitter-track::after { left: 50%; top: 0; bottom: 0; border-left: 1px dashed var(--replication-rule); }
+.twitter-range, .twitter-dot { position: absolute; z-index: 1; top: 50%; display: block; color: var(--replication-accent); }
+.twitter-range { left: var(--low); width: calc(var(--high) - var(--low)); height: .48rem; transform: translateY(-50%); border-left: 1px solid currentColor; border-right: 1px solid currentColor; }
+.twitter-range::before { content: ""; position: absolute; top: 50%; inset-inline: 0; border-top: 2px solid currentColor; transform: translateY(-50%); }
+.twitter-dot { left: var(--point); width: .52rem; height: .52rem; transform: translate(-50%, -50%); border-radius: 50%; background: currentColor; }
+.twitter-axis { display: grid; grid-template-columns: 1fr auto 1fr; gap: .35rem; color: var(--muted); font-size: .69rem; line-height: 1.3; }
+.twitter-axis span:last-child { text-align: right; }

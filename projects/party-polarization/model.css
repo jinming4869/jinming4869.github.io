@@ -1,0 +1,16 @@
+.model-page .model-type { margin: 0 0 .8rem; font-size: .8rem; font-weight: 600; color: var(--accent); }
+.model-page .model-subtitle { margin-top: .55rem; font-size: 1.08rem; }
+.model-page .model-intro { max-width: 41rem; margin-top: 1.55rem; color: var(--text); font-size: 1.03rem; line-height: 1.85; }
+.model-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem 1.1rem; margin-top: 1.65rem; }
+.model-actions a { display: inline-flex; align-items: center; gap: .55rem; min-height: 2.75rem; color: var(--accent); font-size: .9rem; }
+.model-actions a:hover { text-decoration: underline; text-underline-offset: .2em; }
+.model-download { padding-inline: .8rem; border: 1px solid var(--accent); border-radius: .25rem; }
+.model-section + .model-section { margin-top: 2.5rem; }
+.model-section h2 { margin-bottom: .65rem; font-size: 1.2rem; }
+.model-parameters { margin: 0; }
+.model-parameters > div { padding-block: .95rem; border-bottom: 1px solid var(--line); }
+.model-parameters dt { font-weight: 600; }
+.model-parameters dt span { margin-inline-start: .4rem; color: var(--muted); font-size: .81rem; font-weight: 400; }
+.model-parameters dd { margin: .25rem 0 0; color: var(--muted); }
+.model-guide p { margin-top: .8rem; color: var(--muted); line-height: 1.85; }
+.model-guide kbd { padding: .08rem .26rem; border: 1px solid var(--line); border-radius: .2em; color: var(--text); }

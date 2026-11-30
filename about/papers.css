@@ -1,0 +1,68 @@
+.paper-folio {
+  --folio-serif: "Songti SC", "Noto Serif CJK SC", SimSun, serif;
+  padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(3.5rem, 7vw, 5.5rem);
+  scroll-margin-top: 1.5rem;
+}
+
+.folio-header {
+  display: grid;
+  grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+  align-items: center;
+  gap: clamp(1.5rem, 6vw, 4.6rem);
+  margin-bottom: clamp(2.4rem, 6vw, 4rem);
+}
+
+.folio-heading h3 {
+  font: 400 clamp(2.2rem, 5.1vw, 4.15rem)/1.15 var(--folio-serif);
+  letter-spacing: .025em;
+}
+
+.folio-header figure { margin: 0; }
+.folio-header img { display: block; width: 100%; height: auto; background: var(--panel); }
+.folio-header figcaption { margin-top: .5rem; color: var(--muted); font: .83rem/1.5 var(--folio-serif); }
+
+.folio-readings { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.folio-readings li {
+  display: grid;
+  grid-template-columns: 6.3rem minmax(0, 1fr);
+  align-items: start;
+  gap: .66rem clamp(1.75rem, 5vw, 4.4rem);
+  padding-block: clamp(1.45rem, 3.5vw, 2.3rem);
+  border-bottom: 1px solid var(--line);
+}
+
+.folio-index {
+  display: grid;
+  grid-template-columns: 1.15rem minmax(0, 1fr);
+  grid-row: span 2;
+  align-items: start;
+  gap: .65rem;
+  color: var(--muted);
+  font-size: .72rem;
+  font-variant-numeric: tabular-nums;
+}
+.folio-index span { padding-top: .18rem; }
+.folio-index img { display: block; width: 100%; height: auto; background: var(--panel); }
+.folio-citation h4 { max-width: 33em; margin: 0; font: 600 1.27rem/1.45 var(--folio-serif); }
+.folio-citation p { margin-top: .3rem; color: var(--muted); font-size: .75rem; }
+.folio-note > p { max-width: 40em; color: var(--muted); font: 1rem/1.88 var(--folio-serif); }
+.folio-links { display: flex; flex-wrap: wrap; gap: .36rem 1rem; margin-top: .7rem; }
+.folio-links a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: .26em;
+  font-size: .76rem;
+}
+.folio-links a:hover { text-decoration-color: currentColor; }
+
+@media (max-width: 640px) {
+  .folio-header { grid-template-columns: minmax(0, 1fr); }
+  .folio-readings li { grid-template-columns: 3.55rem minmax(0, 1fr); column-gap: .8rem; }
+  .folio-index { grid-row: auto; grid-template-columns: .85rem minmax(0, 1fr); gap: .42rem; font-size: .65rem; }
+  .folio-note { grid-column: 1 / -1; }
+}
+
+@media (max-width: 420px) {
+  .folio-citation h4 { font-size: 1.15rem; }
+}

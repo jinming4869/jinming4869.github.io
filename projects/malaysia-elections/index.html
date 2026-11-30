@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050505">
+  <meta name="description" content="A dataset of Malaysian state elections from 2013 to 2025, with traceable results, party and coalition labels, and constituency boundaries.">
+  <title>Malaysia State Elections · JinMing He</title>
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <script src="../../theme.js"></script>
+  <link rel="stylesheet" href="../../site.css">
+  <link rel="stylesheet" href="../../reading/reading.css">
+  <link rel="stylesheet" href="../data-work.css">
+</head>
+<body class="reading-page">
+  <a class="skip-link" href="#project">Skip to the project</a>
+  <button class="theme-toggle" id="theme-toggle" type="button" hidden><span class="theme-label">Light mode</span></button>
+  <header class="profile-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../../" lang="en">JinMing He</a>
+      <nav aria-label="Site navigation">
+        <ul class="profile-nav">
+          <li><a href="../../">Home</a></li>
+          <li><a href="../../methods/">The Craft of Discovery</a></li>
+          <li><a href="../../reading/">Reading Notes</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main class="reading-wrap note-article" id="project">
+    <a class="note-back" href="../../methods/#studies"><span aria-hidden="true">←</span> Studies Portfolio</a>
+    <header class="article-heading data-heading">
+      <p class="project-kind">Data study · Elections and geography</p>
+      <h1>Malaysia State Elections</h1>
+      <p class="project-intro">A dataset of Malaysian state elections from 2013 to 2025. It brings together election results, party and coalition labels, and state assembly constituency boundaries, with sources that can be traced back to the original records.</p>
+    </header>
+    <dl class="data-stats" aria-label="Dataset coverage">
+      <div><dt>Verified election events</dt><dd>63</dd></div>
+      <div><dt>Source records</dt><dd>164</dd></div>
+      <div><dt>Historical boundary versions</dt><dd>6</dd></div>
+    </dl>
+    <section class="data-section" aria-labelledby="malaysia-workflow">
+      <h2 id="malaysia-workflow">How each result can be traced</h2>
+      <dl class="data-steps">
+        <div><dt>Source records</dt><dd>The dataset prioritizes published results from the Election Commission of Malaysia (SPR) and official gazettes. Each record keeps a source ID, and each original snapshot has a checksum.</dd></div>
+        <div><dt>Constituency checks</dt><dd>ElectionData.MY / MECo helps verify constituency vote totals, recover constituency names missing from the 2013 records, and identify member parties where official results give only a coalition.</dd></div>
+        <div><dt>Polling dates</dt><dd>SPR results confirm all 63 events. Official sources directly confirm 53 polling dates. Two independent sources corroborate the dates of the other 10, all from earlier elections.</dd></div>
+        <div><dt>Boundary versions</dt><dd>The records distinguish the legal basis for redistricting from the source of the digital geometry. The six historical boundary versions use MECo's secondary digitization.</dd></div>
+      </dl>
+    </section>
+    <section class="data-section" aria-labelledby="malaysia-example">
+      <h2 id="malaysia-example">Resolving a discrepancy</h2>
+      <p>The published results for N.72 Lambir in the 2021 Sarawak state election contained a transcription error. The dataset corrects the entry using the official results gazette and retains its source ID.</p>
+    </section>
+    <section class="data-section" aria-labelledby="malaysia-delivery">
+      <h2 id="malaysia-delivery">Project materials</h2>
+      <p>The project includes election tables, state assembly (DUN) boundary files, and an interactive dashboard. This page documents the source checks and preparation workflow. The dashboard preview is pending.</p>
+    </section>
+  </main>
+  <footer class="reading-wrap footer">
+    <span lang="en">JinMing He</span>
+    <a href="../../methods/#studies">Back to Studies Portfolio</a>
+  </footer>
+</body>
+</html>

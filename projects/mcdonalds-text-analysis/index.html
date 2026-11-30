@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050505">
+  <meta name="description" content="A pilot text corpus on McDonald's China, with a manual review of automated coding.">
+  <title>McDonald’s China in Chinese Online Media · JinMing He</title>
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <script src="../../theme.js"></script>
+  <link rel="stylesheet" href="../../site.css">
+  <link rel="stylesheet" href="../../reading/reading.css">
+  <link rel="stylesheet" href="../data-work.css">
+</head>
+<body class="reading-page">
+  <a class="skip-link" href="#project">Skip to the project</a>
+  <button class="theme-toggle" id="theme-toggle" type="button" hidden><span class="theme-label">Light mode</span></button>
+  <header class="profile-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../../" lang="en">JinMing He</a>
+      <nav aria-label="Site navigation">
+        <ul class="profile-nav">
+          <li><a href="../../">Home</a></li>
+          <li><a href="../../methods/">The Craft of Discovery</a></li>
+          <li><a href="../../reading/">Reading Notes</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main class="reading-wrap note-article" id="project">
+    <a class="note-back" href="../../methods/#studies"><span aria-hidden="true">←</span> Studies Portfolio</a>
+    <header class="article-heading data-heading">
+      <p class="project-kind">Data study · Text analysis</p>
+      <h1>McDonald’s China in Chinese Online Media</h1>
+      <p class="project-intro">A pilot corpus built from a hand-picked set of Chinese news articles, institutional and brand releases, and public social media posts. A manual review identifies which categories the automated coding handles well and which need clearer rules.</p>
+      <div class="data-actions">
+        <a href="./project-brief.pdf">Read the project brief (PDF)</a>
+        <a href="./public-aggregates.csv" download>Download topic totals (CSV)</a>
+        <a href="./human-review.csv" download>Download the manual review (CSV)</a>
+      </div>
+    </header>
+    <dl class="data-stats" aria-label="Record counts before and after cleaning">
+      <div><dt>Original records</dt><dd>23</dd></div>
+      <div><dt>After deduplication</dt><dd>21</dd></div>
+      <div><dt>Included in analysis</dt><dd>17</dd></div>
+    </dl>
+    <section class="data-section" aria-labelledby="text-workflow">
+      <h2 id="text-workflow">From web pages to a corpus</h2>
+      <dl class="data-steps">
+        <div><dt>Collection and extraction</dt><dd>Start with a manually curated list of URLs. Use Python to extract the text, source, date, and other fields.</dd></div>
+        <div><dt>Cleaning and deduplication</dt><dd>Identify duplicates by URL, title and source, and text hash. Check text length and date fields. The final sample contains 10 news articles, six institutional or brand releases, and one public social media post.</dd></div>
+        <div><dt>Coding and review</dt><dd>Give a language model a fixed set of fields and labels. Compare its output with five manually coded records, and report agreement separately for each dimension.</dd></div>
+      </dl>
+    </section>
+    <section class="data-section" aria-labelledby="text-review">
+      <h2 id="text-review">What the manual review found</h2>
+      <div class="table-scroll">
+        <table class="data-table" aria-label="Agreement between manual and automated coding">
+          <thead><tr><th scope="col">Topic</th><th scope="col">Sentiment</th><th scope="col">Boundary type</th><th scope="col">Risk level</th></tr></thead>
+          <tbody><tr><td>5 / 5</td><td>3 / 5</td><td>1 / 5</td><td>4 / 5</td></tr></tbody>
+        </table>
+      </div>
+      <p>Agreement was lowest for boundary type. The next round should clarify those labels and expand the manual review. The cleaning step checks whether dates can be parsed. Sampling within a fixed period would also require excluding records outside that period.</p>
+    </section>
+    <section class="data-section" aria-labelledby="text-charts">
+      <h2 id="text-charts">Topics in the sample</h2>
+      <div class="table-scroll">
+        <table class="data-table" aria-labelledby="text-charts">
+          <thead><tr><th scope="col">Topic</th><th scope="col">Records</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Public welfare and the environment</th><td>5</td></tr>
+            <tr><th scope="row">Food safety</th><td>4</td></tr>
+            <tr><th scope="row">Long-term investment</th><td>4</td></tr>
+            <tr><th scope="row">Employment</th><td>3</td></tr>
+            <tr><th scope="row">Other</th><td>1</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>These 17 records demonstrate the preparation and coding workflow. The sample has limited representativeness.</p>
+    </section>
+  </main>
+  <footer class="reading-wrap footer">
+    <span lang="en">JinMing He</span>
+    <a href="../../methods/#studies">Back to Studies Portfolio</a>
+  </footer>
+</body>
+</html>
