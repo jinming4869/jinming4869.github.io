@@ -4,13 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#050505">
-  <meta name="description" content="JinMing He’s research, shared data infrastructure, and reading guide to the craft of discovery.">
+  <meta name="description" content="JinMing He’s new project, A Constitution for Three AIs, plus research, shared data infrastructure, and a reading guide to the craft of discovery.">
   <title>JinMing He</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <script src="./theme.js"></script>
   <link rel="stylesheet" href="./site.css">
   <link rel="stylesheet" href="./exhibition.css">
   <link rel="stylesheet" href="./about/papers.css">
+  <link rel="stylesheet" href="./flagship.css">
 </head>
 <body>
   <a class="skip-link" href="#about">Skip to profile</a>
@@ -23,9 +24,22 @@
     <section class="welcome" id="home" aria-labelledby="welcome-name">
       <div class="welcome-inner">
         <h1 id="welcome-name">JinMing He</h1>
+        <div class="welcome-flagship" lang="zh-CN">
+          <div class="flagship-label">
+            <span class="kicker">New project · 新项目</span>
+          </div>
+          <figure class="film">
+            <video id="flagship-film" src="./flagship/flagship.mp4" poster="./flagship/poster.jpg" autoplay muted playsinline controls preload="auto" aria-label="约 1 分钟的宣传片（有配乐）：开场两问——使用 AI，没有最强的模型？使用 AI，是一个管理学问题？随后讲三层问题——AI 单独用都不顺手（Claude 漏细节、GPT 难交流、Gemini 有幻觉），于是组成组织；在几个 AI 之间复制粘贴麻烦易错、难追溯；人和 AI 该构成什么政体，既管得住又让 AI 有事权。答案是君主立宪：人是君主，Claude 首相，Codex 白厅，Gemini 忠诚反对党；五类保留事项由君主拍板；大事六步；被纠正过的错写成自动检查。"></video>
+          </figure>
+          <div class="flagship-title">
+            <h2 lang="en">A Constitution for Three AIs</h2>
+            <p>让 Claude、Codex、Gemini 按英国君主立宪分工协作做研究：人只做判断，AI 分工、制衡、留痕，同样的错不犯第二次。</p>
+          </div>
+        </div>
+        <p class="tiles-heading">More</p>
         <nav aria-label="Welcome">
           <ul class="tiles">
-            <li><a class="tile" href="#about"><span class="art art-about" aria-hidden="true"></span><span>about me</span></a></li>
+            <li><a class="tile" href="#about-title"><span class="art art-about" aria-hidden="true"></span><span>about me</span></a></li>
             <li><a class="tile" href="https://postwar-politics.jinming4869.chatgpt.site/"><span class="art art-postwar" aria-hidden="true"></span><span>postwar politics <span class="arrow" aria-hidden="true">↗</span></span></a></li>
             <li><a class="tile" href="https://rebel-recruitment-research.jinming4869.chatgpt.site/"><span class="art art-recruitment" aria-hidden="true"></span><span>rebel recruitment <span class="arrow" aria-hidden="true">↗</span></span></a></li>
             <li><a class="tile" href="./reading/"><span class="art art-reading" aria-hidden="true"></span><span>reading notes</span></a></li>
@@ -45,9 +59,9 @@
           <a class="brand" href="#home">JinMing He</a>
           <nav aria-label="Profile">
             <ul class="profile-nav">
-              <li><a href="#about">About</a></li>
+              <li><a href="#flagship">New Project</a></li>
+              <li><a href="#about-title">About</a></li>
               <li><a href="#research">Data Infrastructure</a></li>
-              <li><a href="#constitution">AI Constitution</a></li>
               <li><a href="./methods/">Discovery</a></li>
               <li><a href="./reading/">Reading Notes</a></li>
               <li><a href="https://github.com/jinming4869">GitHub <span aria-hidden="true">↗</span></a></li>
@@ -55,6 +69,77 @@
           </nav>
         </div>
       </header>
+
+      <section class="flagship" id="flagship" aria-labelledby="flagship-title">
+        <span id="constitution"></span>
+        <div class="wrap">
+          <header class="cinema-heading statute-heading">
+            <h2 id="flagship-title">A Constitution for Three AIs</h2>
+            <p lang="zh-CN">朱利安宪制与治权法（2026）· 新项目</p>
+          </header>
+          <p class="flagship-lede" lang="zh-CN">我做研究时同时使用三个 AI：Claude Code、Codex 和 Gemini（Antigravity）。它们各有长处，也各有盲区。这个项目借用英国君主立宪的职位，把三者的权责写成一部可以执行的“宪法”，并配上派工、质询和自检的工具，让我只做判断，其余的分工、制衡和核对由制度完成。</p>
+          <figure class="flagship-figure">
+            <img src="./constitution/cover.webp" width="1280" height="640" alt="《朱利安宪制与治权法（2026）》封面与组织图：君主（Julian）之下是首相（Claude），首相指挥白厅文官（Codex）；忠诚反对党（Gemini）可以直接与君主对话。">
+          </figure>
+
+          <div class="flagship-block" lang="zh-CN">
+            <h3>目的<small>Why</small></h3>
+            <div class="flagship-body">
+              <p>这个项目要回答三层问题，一层接一层：</p>
+              <ul class="pain">
+                <li><b>第一层：能力</b>现有的 AI 单独用哪一个都不够顺手：Claude 容易漏细节，GPT 难交流，Gemini 会有幻觉。于是想到扬长避短，让它们构成一个组织。</li>
+                <li><b>第二层：工程组织</b>如果只是把内容在几个 AI 之间复制来复制去，既麻烦又容易出错，流程难追溯，版本难管理。分工需要固定的渠道、留痕和版本规则。</li>
+                <li><b>第三层：委托代理</b>人作为决策者，和三个 AI 构成什么样的政体才恰当？既不能被 AI 牵着走、要管得住，又要让 AI 有足够的事权，把派出去的任务真正办完。</li>
+                <li><b>答案：君主立宪</b>人保留少数事项的拍板权，其余事权交给内阁；首相对结果负责，白厅执行与审计，反对党独立挑错，被纠正过的错写成自动检查。</li>
+              </ul>
+</div>
+          </div>
+
+          <div class="flagship-block" lang="zh-CN">
+            <h3>实现<small>How it works</small></h3>
+            <div class="flagship-body">
+              <figure class="flagship-figure">
+                <img src="./constitution/roles.webp" width="1280" height="640" loading="lazy" alt="四个职位的分工表：君主定问题，首相对结果负责，白厅执行与审计，反对党提出备选方案但不掌行政权。">
+                <figcaption>分权：君主定方向，只在保留事项上拍板（改已定决定、覆盖权威数据、改研究问题或样本、对外发布、花钱和密钥）。</figcaption>
+              </figure>
+              <p>小事由首相自己做完。大事（新的检验设计、改写假设、重构框架、成稿文字）走完整程序：</p>
+              <ol class="flow">
+                <li><strong>摸底</strong>：查已定决定、数据索引和以往结果。</li>
+                <li><strong>质询</strong>：首相自己出方案，同时给反对党一份只有事实、没有首相方案的底稿，让它独立思考。</li>
+                <li><strong>辩论</strong>：君主直接和反对党讨论，结束后反对党写一份五行以内的修正案摘要。</li>
+                <li><strong>吸纳</strong>：首相对照数据逐条核实，列出采纳、不采纳和理由，定不下的交君主拍板。</li>
+                <li><strong>执行</strong>：首相写书面执行令派给白厅；白厅交回后，首相自己复跑、对数。</li>
+                <li><strong>定稿</strong>：成稿文字由首相和反对党各写一版再合成；头条数字交白厅审计复算。</li>
+              </ol>
+              <p>制度靠三个小工具落地：</p>
+              <ul class="tools">
+                <li><code>codex-worker</code><p>首相向白厅派活和派审计。每道执行令必须写明事由，成为 Codex 软件里一场有标题的会话，统一归入“白厅”分组。</p></li>
+                <li><code>agy-ask</code><p>首相向反对党开质询、追加问题、读回回复和修正案摘要，并核对实际答话的模型。</p></li>
+                <li><code>constitution-check</code><p>三家各有一份规程，总纲必须逐字相同；每次改动后自动核对，不一致就报错。</p></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="flagship-block" lang="zh-CN">
+            <h3>迭代<small>How it evolved</small></h3>
+            <div class="flagship-body">
+              <p>这部宪法不是一次写成的。它的核心规则叫“判例法”：君主纠正一次，就在同一次修改里把这一类错拦住。能机械判断的写进检查脚本，能改结构的改结构，两样都做不到才写成文字规则。</p>
+              <ol class="timeline">
+                <li><time datetime="2026-11-27">2026.11.27</time><div><h4>立宪</h4><p>确定四个职位、保留事项和大事程序；三家的规程分开写、总纲逐字相同，由检查脚本核对。</p></div></li>
+                <li><time datetime="2026-11-27">2026.11.27</time><div><h4>第一条判例</h4><p>首相在君主还没和反对党讨论完时，就采纳了反对党的初稿意见。修正写进了工具：君主发言之前，质询工具拒绝读回修正案摘要；开场底稿不许预先索要摘要；君主的发言自动标注。</p></div></li>
+                <li><time datetime="2026-11-27">2026.11.27</time><div><h4>《过程透明修正法（2026）》</h4><p>白厅的工作原本看不见。修正后每道执行令都是一场有标题、可随时查看的会话；白厅也不再读写使用者的个人记忆，避免把私人偏好带进工作。</p><figure class="flagship-figure inline"><img src="./constitution/act-text.webp" width="1280" height="640" loading="lazy" alt="宪法第 3 条，带有编号 F1 的修订注记，引用《过程透明修正法（2026）》。"><figcaption>第 3 条经修订后的文本，方括号与 F1 注记标出修正法加入的内容。</figcaption></figure></div></li>
+                <li><time datetime="2026-11-28">2026.11.28</time><div><h4>公开颁布</h4><p>发布网页版正文、附表、修订注记和判例册，工具以 MIT 协议开源，文本以 CC BY 4.0 授权。发布脚本自动删节私人信息，发现禁用词就停止构建。</p></div></li>
+                <li><time datetime="2026-11">持续</time><div><h4>在真实研究中运转</h4><p>在一项比较政治研究里，86 个叛军建政事件的逐案编码本有四百多页；每次重建，都用一千四百多项自动检查核对数据表与成书是否一致，头条数字交白厅独立复算。</p></div></li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="statute-links">
+            <a class="gallery-enter" href="https://jinming4869.github.io/julian-constitution/">Read the Act · 阅读全文 <span aria-hidden="true">↗</span></a>
+            <a class="gallery-enter" href="https://github.com/jinming4869/julian-constitution">Tools on GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </section>
 
       <section class="intro" aria-labelledby="about-title">
         <div class="wrap">
@@ -197,25 +282,6 @@
         </div>
       </section>
 
-      <section class="statute" id="constitution" aria-labelledby="constitution-title">
-        <div class="wrap">
-          <header class="cinema-heading statute-heading">
-            <h2 id="constitution-title">A Constitution for Three AIs</h2>
-            <p>How I run research with Claude, Codex and Gemini, written as a Westminster-style act: Claude as Prime Minister, Codex as the civil service, Gemini as the loyal opposition, and every corrected mistake turned into an automatic check.</p>
-          </header>
-          <a class="statute-feature" href="https://jinming4869.github.io/julian-constitution/" lang="zh-CN">
-            <img src="./constitution/cover.webp" width="1280" height="640" alt="Cover of the Julian Constitutional and Governance Act 2026, with an organisation chart: the Crown (Julian) above the Prime Minister (Claude), who directs the civil service (Codex); the loyal opposition (Gemini) can speak to the Crown directly.">
-          </a>
-          <ul class="statute-plates">
-            <li><figure><img src="./constitution/roles.webp" width="1280" height="640" loading="lazy" alt="Table of the four offices: the Crown sets the question, the Prime Minister answers for the result, the civil service executes and audits, the opposition proposes alternatives without executive power."><figcaption>Division of powers</figcaption></figure></li>
-            <li><figure><img src="./constitution/act-text.webp" width="1280" height="640" loading="lazy" alt="Section 3 of the act, with a bracketed amendment marked F1 and its note citing the Process Transparency (Amendment) Act 2026."><figcaption>Section 3, as amended</figcaption></figure></li>
-          </ul>
-          <div class="statute-links">
-            <a class="gallery-enter" href="https://jinming4869.github.io/julian-constitution/">Read the Act <span aria-hidden="true">↗</span></a>
-            <a class="gallery-enter" href="https://github.com/jinming4869/julian-constitution">Tools on GitHub <span aria-hidden="true">↗</span></a>
-          </div>
-        </div>
-      </section>
 
       <section class="gallery-entry wrap" id="methods" aria-labelledby="gallery-entry-title">
         <div class="gallery-ticket">

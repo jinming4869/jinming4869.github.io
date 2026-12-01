@@ -1,0 +1,56 @@
+/* Flagship: A Constitution for Three AIs */
+.welcome-flagship { width: min(100%, 64rem); margin: 0 auto clamp(2.4rem, 5vw, 3.6rem); }
+.flagship-label { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .4rem 1.5rem; margin-bottom: .9rem; }
+.flagship-label .kicker { font: .74rem/1 var(--reading); letter-spacing: .28em; text-transform: uppercase; color: var(--accent); }
+.flagship-label a { color: var(--muted); font-size: .88rem; border-bottom: 1px solid var(--line); }
+.flagship-label a:hover { color: var(--text); border-color: var(--text); }
+.film { position: relative; margin: 0; border: 1px solid var(--line); background: #060606; aspect-ratio: 16 / 9; overflow: hidden; }
+.film video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.film figcaption { margin-top: .7rem; color: var(--muted); font-size: .85rem; }
+.welcome .flagship-title { margin-top: 1.1rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: .8rem 2rem; }
+.welcome .flagship-title h2 { font: 400 clamp(2rem, 4.6vw, 3.4rem)/1 var(--display); letter-spacing: -.02em; }
+.welcome .flagship-title p { color: var(--muted); max-width: 30rem; font-size: .95rem; }
+.welcome .tiles-heading { text-align: center; margin-bottom: 1.2rem; color: var(--muted); font: .74rem/1 var(--reading); letter-spacing: .28em; text-transform: uppercase; }
+
+.flagship { padding-block: clamp(3.5rem, 7vw, 6.15rem); border-bottom: 1px solid var(--line); scroll-margin-top: 1.5rem; }
+.flagship-lede { max-width: 44rem; margin-top: 1.2rem; font: 1.06rem/1.85 var(--serif); }
+.flagship-block { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: 1rem 3rem; padding-block: clamp(2.2rem, 5vw, 3.4rem); border-top: 1px solid var(--line); margin-top: clamp(2.2rem, 5vw, 3.4rem); }
+.flagship-block > h3 { font: 400 clamp(1.6rem, 3vw, 2.2rem)/1.05 var(--display); }
+.flagship-block > h3 small { display: block; margin-top: .45rem; font: .9rem/1.4 var(--serif); color: var(--muted); }
+.flagship-body p { margin-bottom: 1rem; font: 1rem/1.85 var(--serif); }
+.flagship-body p:last-child { margin-bottom: 0; }
+.flagship-body strong { font-weight: 600; }
+.pain { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem 2rem; margin: 1.2rem 0 1.4rem; counter-reset: pain; }
+.pain li { border-top: 1px solid var(--line); padding-top: .7rem; font: .98rem/1.7 var(--serif); }
+.pain li b { display: block; font-weight: 600; }
+.roles { width: 100%; border-collapse: collapse; margin: .4rem 0 1.4rem; font: .95rem/1.6 var(--serif); }
+.roles th, .roles td { text-align: left; vertical-align: top; padding: .7rem .9rem .7rem 0; border-top: 1px solid var(--line); }
+.roles th { font-weight: 600; white-space: nowrap; }
+.roles td:nth-child(2) { color: var(--accent); white-space: nowrap; }
+.flow, .timeline { list-style: none; padding: 0; }
+.flow { counter-reset: step; margin: .4rem 0 1.4rem; }
+.flow li { position: relative; padding: .55rem 0 .55rem 2.6rem; border-top: 1px solid var(--line); font: .98rem/1.75 var(--serif); }
+.flow li::before { counter-increment: step; content: counter(step, lower-roman); position: absolute; left: 0; top: .45rem; font: 1.3rem/1.4 var(--display); color: var(--accent); }
+.tools { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: .4rem 0 1.4rem; }
+.tools li { border: 1px solid var(--line); padding: 1rem 1.1rem; background: var(--panel); }
+.tools code { font: .9rem/1.3 ui-monospace, Menlo, monospace; color: var(--accent); }
+.tools p { margin: .5rem 0 0; font: .92rem/1.7 var(--serif); color: var(--muted); }
+.timeline li { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 1.2rem; padding: .9rem 0; border-top: 1px solid var(--line); }
+.timeline time { color: var(--accent); font: 1rem/1.7 var(--display); }
+.timeline h4 { margin: 0 0 .25rem; font: 600 1rem/1.6 var(--serif); }
+.timeline p { margin: 0; font: .96rem/1.8 var(--serif); color: var(--muted); }
+.flagship .statute-plates { margin-top: clamp(2rem, 4vw, 3rem); }
+.flagship .statute-links { margin-top: clamp(1.4rem, 3.5vw, 2.4rem); }
+
+@media (max-width: 760px) {
+  .flagship-block { grid-template-columns: 1fr; }
+  .pain, .tools { grid-template-columns: 1fr; }
+  .timeline li { grid-template-columns: 1fr; gap: .2rem; }
+  .roles td:nth-child(2) { white-space: normal; }
+}
+.flagship-figure { margin: clamp(1.6rem, 4vw, 2.6rem) 0 0; }
+.flagship-figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); background: #0e0e0e; }
+.flagship-figure figcaption { margin-top: .6rem; color: var(--muted); font: .9rem/1.7 var(--serif); }
+.flagship-body > .flagship-figure:first-child { margin-top: 0; margin-bottom: 1.4rem; }
+.flagship-figure.inline { margin-top: 1rem; }
+.flagship-label .film-note { color: var(--muted); font-size: .82rem; }
