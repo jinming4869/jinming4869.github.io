@@ -19,7 +19,7 @@
 
 .folio-header figure { margin: 0; }
 .folio-header img { display: block; width: 100%; height: auto; background: var(--panel); }
-.folio-header figcaption { margin-top: .5rem; color: var(--muted); font: .83rem/1.5 var(--folio-serif); }
+.folio-header figcaption { margin-top: .5rem; color: var(--muted); font: italic .83rem/1.5 var(--serif); }
 
 .folio-readings { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
 .folio-readings li {
@@ -43,9 +43,21 @@
 }
 .folio-index span { padding-top: .18rem; }
 .folio-index img { display: block; width: 100%; height: auto; background: var(--panel); }
-.folio-citation h4 { max-width: 33em; margin: 0; font: 600 1.27rem/1.45 var(--folio-serif); }
+.folio-citation h4 { max-width: 42ch; margin: 0; font: 1.27rem/1.22 var(--serif); }
 .folio-citation p { margin-top: .3rem; color: var(--muted); font-size: .75rem; }
-.folio-note > p { max-width: 40em; color: var(--muted); font: 1rem/1.88 var(--folio-serif); }
+.folio-preview, .folio-continuation { max-width: 40em; color: var(--muted); font: 1rem/1.88 var(--folio-serif); }
+.folio-disclosure { margin-top: .25rem; }
+.folio-disclosure summary {
+  width: fit-content;
+  padding: .28rem .25rem .28rem 0;
+  color: var(--accent);
+  cursor: pointer;
+  font-size: .875rem;
+}
+.folio-disclosure summary:hover { text-decoration: underline; text-underline-offset: .22em; }
+.folio-less, .folio-disclosure[open] .folio-more { display: none; }
+.folio-disclosure[open] .folio-less { display: inline; }
+.folio-continuation { margin-top: .25rem; }
 .folio-links { display: flex; flex-wrap: wrap; gap: .36rem 1rem; margin-top: .7rem; }
 .folio-links a {
   color: var(--accent);

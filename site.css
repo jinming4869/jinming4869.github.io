@@ -102,6 +102,7 @@ button { font: inherit; }
 .welcome-meta p {
   font: italic .82rem/1.2 var(--serif);
 }
+.welcome-links { display: flex; flex-wrap: wrap; column-gap: 1.25rem; }
 .welcome-meta a { display: inline-flex; align-items: center; gap: .4rem; min-height: 2.75rem; font-size: .8rem; }
 .welcome-meta a:hover { color: var(--text); text-decoration: underline; text-underline-offset: .24em; }
 
@@ -145,6 +146,13 @@ button { font: inherit; }
 .intro { padding: 5.4rem 0 5.8rem; background: var(--panel); text-align: center; }
 .intro h2 { font-size: clamp(2rem, 4.5vw, 3.35rem); line-height: 1.16; letter-spacing: -.045em; font-weight: 650; }
 .intro p { max-width: 37rem; margin: 1.15rem auto 0; color: var(--muted); font-size: clamp(1.06rem, 2vw, 1.27rem); }
+.profile-contact { margin-top: 1.5rem; scroll-margin-top: 5rem; }
+.profile-contact h3 { color: var(--muted); font-size: .9rem; font-weight: 600; }
+.profile-contact address { margin-top: .15rem; font-style: normal; }
+.profile-contact a { color: var(--accent); overflow-wrap: anywhere; text-decoration: underline; text-underline-offset: .22em; }
+.profile-cv { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: .25rem .9rem; margin-top: .7rem; font-size: .9rem; }
+.profile-cv-language { color: var(--muted); }
+[data-theme="dark"] .profile-cv { justify-content: flex-start; }
 .footer { display: flex; justify-content: space-between; gap: 1rem; padding-block: 1.2rem 1.8rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
 
 [data-theme="dark"] .profile-header .brand { text-transform: uppercase; letter-spacing: .15em; }

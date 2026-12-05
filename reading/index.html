@@ -4,12 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#050505">
-  <meta name="description" content="JinMing He’s reading notes on political economy, comparative politics, and quantitative research methods.">
+  <meta name="description" content="JinMing He’s collection of reading notes and annotated research papers in comparative politics, political economy, and quantitative methods.">
   <title>Reading Notes · JinMing He</title>
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <script src="../theme.js"></script>
   <link rel="stylesheet" href="../site.css">
   <link rel="stylesheet" href="./reading.css">
+  <link rel="stylesheet" href="./library.css">
+  <script src="./library.js" defer></script>
 </head>
 <body class="reading-page">
   <a class="skip-link" href="#notes">Skip to reading notes</a>
@@ -27,22 +29,41 @@
       </nav>
     </div>
   </header>
-  <main class="reading-wrap notes-index" id="notes">
+  <main class="reading-wrap notes-index library-index" id="notes">
     <header class="notes-heading">
       <h1>Reading Notes</h1>
-      <p>Notes on papers in political economy, comparative politics, and quantitative research methods.</p>
+      <p>A collection of reading notes and papers in comparative politics, political economy, and quantitative methods. The original files retain their annotations where present.</p>
     </header>
-    <ul class="note-list">
-      <li>
-        <a class="note-row" href="./urban-autonomy/">
-          <div>
-            <h2>Property Rights, Barriers to Entry, and Economic Development in Autonomous Cities, 1000–1800</h2>
-            <p>On David Stasavage, <i>American Political Science Review</i>, 2014</p>
-          </div>
-          <span aria-hidden="true">→</span>
-        </a>
-      </li>
-    </ul>
+    <div class="library-tools" id="library-tools" hidden>
+      <form class="library-search" id="library-search" role="search">
+        <label for="library-query">Search the collection</label>
+        <input id="library-query" type="search" name="q" placeholder="Title, author, or keyword" aria-controls="library-results" autocomplete="off">
+      </form>
+      <div class="library-filters" role="group" aria-label="Filter by reading material">
+        <button type="button" data-filter="all" aria-pressed="true" aria-controls="library-results">All</button>
+        <button type="button" data-filter="notes" aria-pressed="false" aria-controls="library-results">With notes</button>
+        <button type="button" data-filter="papers" aria-pressed="false" aria-controls="library-results">Papers only</button>
+      </div>
+    </div>
+    <p class="library-status" id="library-status" role="status" hidden></p>
+    <div class="library-results" id="library-results">
+      <section class="library-group" id="library-with-notes" aria-labelledby="library-notes-heading" hidden>
+        <h2 id="library-notes-heading">Reading notes</h2>
+        <ul class="library-list" role="list"></ul>
+      </section>
+      <section class="library-group" id="library-paper-only" aria-labelledby="library-papers-heading" hidden>
+        <h2 id="library-papers-heading">Papers without a note</h2>
+        <ul class="library-list" role="list"></ul>
+      </section>
+      <button type="button" class="library-reset" id="library-reset" hidden>Clear the search and filters</button>
+    </div>
+    <div class="library-fallback" id="library-fallback" hidden>
+      <a href="./urban-autonomy/">Read the web note on David Stasavage <span aria-hidden="true">→</span></a>
+      <button type="button" id="library-retry">Try again</button>
+    </div>
+    <noscript>
+      <p>The collection index requires JavaScript. <a class="library-plain-link" href="./urban-autonomy/">Read the web note on David Stasavage.</a></p>
+    </noscript>
   </main>
   <footer class="reading-wrap footer">
     <span>JinMing He</span>
