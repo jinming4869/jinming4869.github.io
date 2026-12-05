@@ -69,3 +69,8 @@
   .library-tools { grid-template-columns: minmax(0, 1fr); }
   .library-index .notes-heading { margin-bottom: 1.85rem; }
 }
+
+.library-rights { margin-top: 2.5rem; max-width: 43rem; color: var(--muted); font-size: .875rem; }
+.library-rights h2 { color: var(--muted); font-size: .72rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
+.library-rights p { margin-top: .6rem; }
+.library-rights a { color: var(--accent); overflow-wrap: anywhere; text-underline-offset: .22em; }
