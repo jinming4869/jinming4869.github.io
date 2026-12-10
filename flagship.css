@@ -54,3 +54,11 @@
 .flagship-body > .flagship-figure:first-child { margin-top: 0; margin-bottom: 1.4rem; }
 .flagship-figure.inline { margin-top: 1rem; }
 .flagship-label .film-note { color: var(--muted); font-size: .82rem; }
+/* 2026-12-09: the project block sits under the film as a one-screen introduction. */
+.welcome .flagship-intro { margin-top: 1.1rem; text-align: left; }
+.welcome .flagship-intro .flagship-title p { font-size: .95rem; }
+.flagship-intro-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.2rem, 3vw, 2.4rem); align-items: center; margin-top: 1rem; }
+.flagship-intro-grid .flagship-lede { margin: 0; }
+.flagship-intro-grid .flagship-figure { margin: 0; }
+.welcome .flagship-intro .statute-links { margin-top: 1.1rem; }
+@media (max-width: 760px) { .flagship-intro-grid { grid-template-columns: minmax(0, 1fr); } }
