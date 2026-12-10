@@ -45,19 +45,8 @@
 .folio-index img { display: block; width: 100%; height: auto; background: var(--panel); }
 .folio-citation h4 { max-width: 42ch; margin: 0; font: 1.27rem/1.22 var(--serif); }
 .folio-citation p { margin-top: .3rem; color: var(--muted); font-size: .75rem; }
-.folio-preview, .folio-continuation { max-width: 40em; color: var(--muted); font: 1rem/1.88 var(--folio-serif); }
-.folio-disclosure { margin-top: .25rem; }
-.folio-disclosure summary {
-  width: fit-content;
-  padding: .28rem .25rem .28rem 0;
-  color: var(--accent);
-  cursor: pointer;
-  font-size: .875rem;
-}
-.folio-disclosure summary:hover { text-decoration: underline; text-underline-offset: .22em; }
-.folio-less, .folio-disclosure[open] .folio-more { display: none; }
-.folio-disclosure[open] .folio-less { display: inline; }
-.folio-continuation { margin-top: .25rem; }
+.folio-text { max-width: 40em; color: var(--muted); font: 1rem/1.88 var(--folio-serif); }
+.folio-text + .folio-text { margin-top: .6rem; }
 .folio-links { display: flex; flex-wrap: wrap; gap: .36rem 1rem; margin-top: .7rem; }
 .folio-links a {
   color: var(--accent);
@@ -78,3 +67,13 @@
 @media (max-width: 420px) {
   .folio-citation h4 { font-size: 1.15rem; }
 }
+
+.ack { padding-top: 0; }
+.ack-header { margin-bottom: 1.6rem; }
+.ack-header h3 { font: 400 clamp(1.8rem, 4vw, 2.8rem)/1.2 var(--folio-serif); }
+.ack-source { margin-top: .4rem; color: var(--muted); font: .9rem/1.6 var(--folio-serif); }
+.ack-body { max-width: 40em; }
+.ack-body .folio-text + .folio-text, .ack-body > * + * { margin-top: .9rem; }
+.ack-body .folio-text { text-indent: 2em; }
+.ack-quote { margin-inline: 2em 0; padding-left: 1em; border-left: 2px solid var(--line, rgba(128,128,128,.35)); }
+.ack-quote p { color: var(--muted); font: .95rem/1.85 var(--folio-serif); }
