@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050505">
+  <meta name="robots" content="noindex">
+  <title>Reading Notes · JinMing He</title>
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <script src="../../theme.js"></script>
+  <link rel="stylesheet" href="../../site.css">
+  <link rel="stylesheet" href="../reading.css">
+  <link rel="stylesheet" href="../library.css">
+  <link rel="stylesheet" href="./view.css">
+  <script src="./view.js" defer></script>
+</head>
+<body class="reading-page">
+  <button class="theme-toggle" id="theme-toggle" type="button" hidden><span class="theme-label">Light mode</span></button>
+
+  <header class="profile-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../../">JinMing He</a>
+      <nav aria-label="Main navigation">
+        <ul class="profile-nav">
+          <li><a href="../../">Home</a></li>
+          <li><a href="../../methods/">The Craft of Discovery</a></li>
+          <li><a href="../">Reading Notes</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="reading-wrap pdf-view" id="viewer">
+    <p class="pdf-back"><a href="../">← All reading notes</a></p>
+    <h1 id="pdf-title">Loading…</h1>
+    <nav class="pdf-files" id="pdf-files" aria-label="Files for this work" hidden></nav>
+    <div class="pdf-actions" id="pdf-actions" hidden>
+      <a id="pdf-open" href="../" target="_blank" rel="noopener">Open PDF in a new tab <span aria-hidden="true">↗</span></a>
+      <a id="pdf-download" href="../" download>Download <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="pdf-frame" id="pdf-frame" hidden></div>
+    <p class="pdf-error" id="pdf-error" hidden>This file could not be found. <a href="../">Return to the reading notes.</a></p>
+    <noscript><p class="pdf-error">This viewer needs JavaScript. <a href="../">Return to the reading notes</a> to download the files directly.</p></noscript>
+  </main>
+  <footer class="reading-wrap footer">
+    <span>JinMing He</span>
+    <a href="../">Back to reading notes</a>
+  </footer>
+</body>
+</html>
