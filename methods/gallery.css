@@ -43,7 +43,7 @@
 }
 .gallery-map a { border-bottom: 1px solid var(--line); padding-bottom: .2rem; }
 .gallery-map a:hover { border-color: currentColor; }
-.gallery-map span { margin-inline-start: .27rem; }
+.gallery-map span[aria-hidden="true"] { margin-inline-start: .27rem; }
 
 .gallery-room, .gallery-studies {
   display: grid;
@@ -77,7 +77,7 @@
 }
 .cluster-list li > span { font-weight: 600; }
 .cluster-list p { color: var(--muted); }
-.cluster-list p > span { color: var(--muted); padding-inline: .18rem; }
+.cluster-list p > span[aria-hidden="true"] { color: var(--muted); padding-inline: .18rem; }
 .cluster-list a, .catalogue a {
   color: var(--gallery-quiet);
   text-decoration: underline;
@@ -118,14 +118,14 @@
   font-size: .95rem;
 }
 .study-shelf a:hover { color: var(--gallery-quiet); }
-.study-shelf a > span { color: var(--muted); }
+.study-shelf a > span[aria-hidden="true"] { color: var(--muted); }
 
 .source-shelf { border-top: 1px solid var(--line); padding-block: 2rem 3.5rem; }
 .source-shelf h2 { font-size: .98rem; }
 .source-shelf > p { color: var(--muted); font-size: .82rem; margin-block: .24rem .9rem; }
 .catalogue { border-bottom: 1px solid var(--line); }
 .catalogue summary { display: flex; gap: .7rem; align-items: baseline; padding-block: .62rem; font-size: .87rem; cursor: pointer; }
-.catalogue summary span { margin-left: auto; color: var(--muted); font-size: .75rem; white-space: nowrap; }
+.catalogue summary > .catalogue-count { margin-left: auto; color: var(--muted); font-size: .75rem; white-space: nowrap; }
 .catalogue summary::after { content: "+"; color: var(--muted); }
 .catalogue[open] summary::after { content: "−"; }
 .catalogue summary::-webkit-details-marker { display: none; }
@@ -146,4 +146,22 @@
 }
 @media (max-width: 480px) {
   .cluster-list li, .catalogue ul { grid-template-columns: 1fr; }
+}
+:root[data-lang="zh"] .mast-copy h1 {
+  font-family: "Songti SC", "STSong", "Noto Serif CJK SC", SimSun, serif;
+  font-size: clamp(2.8rem, 7.2vw, 5.2rem);
+  line-height: 1.15;
+  letter-spacing: .02em;
+}
+:root[data-lang="zh"] .gallery-room h2,
+:root[data-lang="zh"] .gallery-studies h2 {
+  font-family: "Songti SC", "STSong", "Noto Serif CJK SC", SimSun, serif;
+  font-size: clamp(1.85rem, 3.8vw, 2.75rem);
+  line-height: 1.22;
+  letter-spacing: .01em;
+}
+:root[data-lang="zh"] .gallery-lab > h3 {
+  font-family: "Songti SC", "STSong", "Noto Serif CJK SC", SimSun, serif;
+  font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+  line-height: 1.25;
 }

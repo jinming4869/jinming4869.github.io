@@ -74,3 +74,14 @@
 .library-rights h2 { color: var(--muted); font-size: .72rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
 .library-rights p { margin-top: .6rem; }
 .library-rights a { color: var(--accent); overflow-wrap: anywhere; text-underline-offset: .22em; }
+:root[data-lang="zh"] .library-index .notes-heading h1 {
+  font-family: "Songti SC", "STSong", "Noto Serif CJK SC", SimSun, serif;
+  font-size: clamp(2.4rem, 6vw, 4.3rem);
+  line-height: 1.16;
+  letter-spacing: .02em;
+}
+:root[data-lang="zh"] .library-group h2,
+:root[data-lang="zh"] .library-rights h2 {
+  text-transform: none;
+  letter-spacing: .08em;
+}

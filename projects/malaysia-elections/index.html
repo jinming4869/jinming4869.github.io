@@ -1,5 +1,9 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="dark" data-lang="en"
+  data-title-en="Malaysia State Elections · JinMing He"
+  data-title-zh="马来西亚州级选举数据 · 何锦明"
+  data-desc-en="A dataset of Malaysian state elections from 2013 to 2025, with traceable results, party and coalition labels, and constituency boundaries."
+  data-desc-zh="将 2013–2025 年的马来西亚州级选举结果、政党与联盟标签、州议会选区边界整理成可追溯的数据成果。">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -16,59 +20,96 @@
   <meta name="twitter:card" content="summary_large_image">
   <title>Malaysia State Elections · JinMing He</title>
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <script src="../../lang.js"></script>
   <script src="../../theme.js"></script>
   <link rel="stylesheet" href="../../site.css">
   <link rel="stylesheet" href="../../reading/reading.css">
   <link rel="stylesheet" href="../data-work.css">
 </head>
 <body class="reading-page">
-  <a class="skip-link" href="#project">Skip to the project</a>
-  <button class="theme-toggle" id="theme-toggle" type="button" hidden><span class="theme-label">Light mode</span></button>
+  <a class="skip-link" href="#project"><span data-l="en">Skip to the project</span><span data-l="zh">跳到项目详情</span></a>
+  <div class="site-controls">
+    <button class="lang-toggle" id="lang-toggle" type="button" hidden><span class="lang-label">中文</span></button>
+    <button class="theme-toggle" id="theme-toggle" type="button" hidden><span class="theme-label">Light mode</span></button>
+  </div>
   <header class="profile-header">
     <div class="wrap header-inner">
-      <a class="brand" href="../../" lang="en">JinMing He</a>
-      <nav aria-label="Site navigation">
+      <a class="brand" href="../../"><span data-l="en">JinMing He</span><span data-l="zh">何锦明</span></a>
+      <nav aria-label="Site navigation" data-aria-en="Site navigation" data-aria-zh="站内导航">
         <ul class="profile-nav">
-          <li><a href="../../">Home</a></li>
-          <li><a href="../../methods/">The Craft of Discovery</a></li>
-          <li><a href="../../reading/">Reading Notes</a></li>
+          <li><a href="../../"><span data-l="en">Home</span><span data-l="zh">首页</span></a></li>
+          <li><a href="../../methods/"><span data-l="en">The Craft of Discovery</span><span data-l="zh">发现的手艺</span></a></li>
+          <li><a href="../../reading/"><span data-l="en">Reading Notes</span><span data-l="zh">阅读笔记</span></a></li>
         </ul>
       </nav>
     </div>
   </header>
   <main class="reading-wrap note-article" id="project">
-    <a class="note-back" href="../../methods/#studies"><span aria-hidden="true">←</span> Studies Portfolio</a>
+    <a class="note-back" href="../../methods/#studies"><span aria-hidden="true">←</span> <span data-l="en">Studies Portfolio</span><span data-l="zh">习作</span></a>
     <header class="article-heading data-heading">
-      <p class="project-kind">Data study · Elections and geography</p>
-      <h1>Malaysia State Elections</h1>
-      <p class="project-intro">A dataset of Malaysian state elections from 2013 to 2025. It brings together election results, party and coalition labels, and state assembly constituency boundaries, with sources that can be traced back to the original records.</p>
+      <p class="project-kind"><span data-l="en">Data study · Elections and geography</span><span data-l="zh">数据习作 · 选举与地理资料</span></p>
+      <h1><span data-l="en">Malaysia State Elections</span><span data-l="zh">马来西亚州级选举数据</span></h1>
+      <p class="project-intro">
+        <span data-l="en">A dataset of Malaysian state elections from 2013 to 2025. It brings together election results, party and coalition labels, and state assembly constituency boundaries, with sources that can be traced back to the original records.</span>
+        <span data-l="zh">将 2013–2025 年的马来西亚州级选举结果、政党与联盟标签、州议会选区边界整理成可追溯的数据成果。</span>
+      </p>
     </header>
-    <dl class="data-stats" aria-label="Dataset coverage">
-      <div><dt>Verified election events</dt><dd>63</dd></div>
-      <div><dt>Source records</dt><dd>164</dd></div>
-      <div><dt>Historical boundary versions</dt><dd>6</dd></div>
+    <dl class="data-stats" aria-label="Dataset coverage" data-aria-en="Dataset coverage" data-aria-zh="项目覆盖概览">
+      <div><dt><span data-l="en">Verified election events</span><span data-l="zh">确认的选举事件</span></dt><dd>63</dd></div>
+      <div><dt><span data-l="en">Source records</span><span data-l="zh">来源登记</span></dt><dd>164</dd></div>
+      <div><dt><span data-l="en">Historical boundary versions</span><span data-l="zh">历史边界版本</span></dt><dd>6</dd></div>
     </dl>
     <section class="data-section" aria-labelledby="malaysia-workflow">
-      <h2 id="malaysia-workflow">How each result can be traced</h2>
+      <h2 id="malaysia-workflow"><span data-l="en">How each result can be traced</span><span data-l="zh">怎样使结果可追溯</span></h2>
       <dl class="data-steps">
-        <div><dt>Source records</dt><dd>The dataset prioritizes published results from the Election Commission of Malaysia (SPR) and official gazettes. Each record keeps a source ID, and each original snapshot has a checksum.</dd></div>
-        <div><dt>Constituency checks</dt><dd>ElectionData.MY / MECo helps verify constituency vote totals, recover constituency names missing from the 2013 records, and identify member parties where official results give only a coalition.</dd></div>
-        <div><dt>Polling dates</dt><dd>SPR results confirm all 63 events. Official sources directly confirm 53 polling dates. Two independent sources corroborate the dates of the other 10, all from earlier elections.</dd></div>
-        <div><dt>Boundary versions</dt><dd>The records distinguish the legal basis for redistricting from the source of the digital geometry. The six historical boundary versions use MECo's secondary digitization.</dd></div>
+        <div>
+          <dt><span data-l="en">Source records</span><span data-l="zh">登记出处</span></dt>
+          <dd>
+            <span data-l="en">The dataset prioritizes published results from the Election Commission of Malaysia (SPR) and official gazettes. Each record keeps a source ID, and each original snapshot has a checksum.</span>
+            <span data-l="zh">优先采用马来西亚选举委员会（SPR）的开放结果和法定公报。给基础记录保留来源编号，原始快照保留校验值。</span>
+          </dd>
+        </div>
+        <div>
+          <dt><span data-l="en">Constituency checks</span><span data-l="zh">逐席校对</span></dt>
+          <dd>
+            <span data-l="en">ElectionData.MY / MECo helps verify constituency vote totals, recover constituency names missing from the 2013 records, and identify member parties where official results give only a coalition.</span>
+            <span data-l="zh">用 ElectionData.MY / MECo 核对选区票数，补齐 2013 年资料中缺失的选区名称，并在官方结果仅列联盟时交叉确认成员党。</span>
+          </dd>
+        </div>
+        <div>
+          <dt><span data-l="en">Polling dates</span><span data-l="zh">复核事件日期</span></dt>
+          <dd>
+            <span data-l="en">SPR results confirm all 63 events. Official sources directly confirm 53 polling dates. Two independent sources corroborate the dates of the other 10, all from earlier elections.</span>
+            <span data-l="zh">63 个事件都能在 SPR 结果中确认。53 个投票日有直接的官方依据，其余 10 个较早事件的投票日用两份独立资料交叉核对。</span>
+          </dd>
+        </div>
+        <div>
+          <dt><span data-l="en">Boundary versions</span><span data-l="zh">统一地理版本</span></dt>
+          <dd>
+            <span data-l="en">The records distinguish the legal basis for redistricting from the source of the digital geometry. The six historical boundary versions use MECo’s secondary digitization.</span>
+            <span data-l="zh">分别记录选区重划的法律依据和可用于计算的几何来源。历史边界的六个版本采用 MECo 的二次数字化成果。</span>
+          </dd>
+        </div>
       </dl>
     </section>
     <section class="data-section" aria-labelledby="malaysia-example">
-      <h2 id="malaysia-example">Resolving a discrepancy</h2>
-      <p>The published results for N.72 Lambir in the 2021 Sarawak state election contained a transcription error. The dataset corrects the entry using the official results gazette and retains its source ID.</p>
+      <h2 id="malaysia-example"><span data-l="en">Resolving a discrepancy</span><span data-l="zh">一处分歧如何处理</span></h2>
+      <p>
+        <span data-l="en">The published results for N.72 Lambir in the 2021 Sarawak state election contained a transcription error. The dataset corrects the entry using the official results gazette and retains its source ID.</span>
+        <span data-l="zh">砂拉越 2021 年州选中，开放结果里的 N.72 兰卑尔（Lambir）选区存在转录错误。整理时用法定结果公报核正，并保留可追溯的来源编号。</span>
+      </p>
     </section>
     <section class="data-section" aria-labelledby="malaysia-delivery">
-      <h2 id="malaysia-delivery">Project materials</h2>
-      <p>The project includes election tables, state assembly (DUN) boundary files, and an interactive dashboard. This page documents the source checks and preparation workflow. The dashboard preview is pending.</p>
+      <h2 id="malaysia-delivery"><span data-l="en">Project materials</span><span data-l="zh">成果</span></h2>
+      <p>
+        <span data-l="en">The project includes election tables, state assembly (DUN) boundary files, and an interactive dashboard. This page documents the source checks and preparation workflow. The dashboard preview is pending.</span>
+        <span data-l="zh">项目交付包括选举数据表、州议会（DUN）选区边界文件和州选交互仪表板。这里先展示来源核验和整理方法，仪表板预览待补。</span>
+      </p>
     </section>
   </main>
   <footer class="reading-wrap footer">
-    <span lang="en">JinMing He</span>
-    <a href="../../methods/#studies">Back to Studies Portfolio</a>
+    <span><span data-l="en">JinMing He</span><span data-l="zh">何锦明</span></span>
+    <a href="../../methods/#studies"><span data-l="en">Back to Studies Portfolio</span><span data-l="zh">返回习作</span></a>
   </footer>
 </body>
 </html>

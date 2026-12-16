@@ -12,16 +12,22 @@
         {
           "href": "./library/postwar-peacebuilding/note.pdf",
           "label": "Reading note",
-          "format": "pdf"
+          "format": "pdf",
+          "labelEn": "Reading note (Chinese PDF)",
+          "labelZh": "阅读笔记"
         }
       ],
       "papers": [
         {
           "href": "./library/postwar-peacebuilding/paper-1.pdf",
           "label": "什么决定了内战后的和平建设成效",
-          "format": "pdf"
+          "format": "pdf",
+          "labelEn": "What Determines Postwar Peacebuilding Outcomes? (Chinese paper)",
+          "labelZh": "什么决定了内战后的和平建设成效"
         }
-      ]
+      ],
+      "titleEn": "What Determines Postwar Peacebuilding Outcomes? International Support, Social Cohesion, and Political Recovery (QCA & Process Tracing)",
+      "titleZh": "什么决定了内战后的和平建设成效：国际支持、社会凝聚、政治复原——基于QCA+过程追踪方法的系统解释"
     },
     {
       "slug": "ballots-or-bullets",
@@ -35,16 +41,22 @@
         {
           "href": "./library/ballots-or-bullets/note.pdf",
           "label": "Reading note",
-          "format": "pdf"
+          "format": "pdf",
+          "labelEn": "Reading note (Chinese PDF)",
+          "labelZh": "阅读笔记"
         }
       ],
       "papers": [
         {
           "href": "./library/ballots-or-bullets/paper-1.pdf",
           "label": "选票抑或子弹：政治吸纳、族群分化与国内冲突",
-          "format": "pdf"
+          "format": "pdf",
+          "labelEn": "Ballots or Bullets: Political Inclusion, Ethnic Cleavages, and Civil Conflict (Chinese paper)",
+          "labelZh": "选票抑或子弹：政治吸纳、族群分化与国内冲突"
         }
-      ]
+      ],
+      "titleEn": "The “Victory” of Appeasement: Institutional and Social Conditions for Power-Sharing and Political Inclusion to Reduce Civil Conflict",
+      "titleZh": "“绥靖”的“胜利”——权力分享和政治吸纳在什么制度、社会条件下能够缓解国内冲突"
     },
     {
       "slug": "congo-power-sharing",
@@ -58,16 +70,22 @@
         {
           "href": "./library/congo-power-sharing/note.pdf",
           "label": "Reading note",
-          "format": "pdf"
+          "format": "pdf",
+          "labelEn": "Reading note (Chinese PDF)",
+          "labelZh": "阅读笔记"
         }
       ],
       "papers": [
         {
           "href": "./library/congo-power-sharing/paper-1.pdf",
           "label": "从权力分享安排到政治暴力化逻辑",
-          "format": "pdf"
+          "format": "pdf",
+          "labelEn": "From Power-Sharing Arrangements to the Logic of Political Violence (Chinese paper)",
+          "labelZh": "从权力分享安排到政治暴力化逻辑"
         }
-      ]
+      ],
+      "titleEn": "The Paradox of Appeasement: Consequences of Power-Sharing During the Democratic Republic of the Congo’s Political Transition",
+      "titleZh": "“绥靖”的悖论——刚果（金）政治过渡时期权力分享的后果"
     },
     {
       "slug": "rebel-governance-and-violence",
@@ -81,16 +99,22 @@
         {
           "href": "./library/rebel-governance-and-violence/note.pdf",
           "label": "Reading note",
-          "format": "pdf"
+          "format": "pdf",
+          "labelEn": "Reading note (Chinese PDF)",
+          "labelZh": "阅读笔记"
         }
       ],
       "papers": [
         {
           "href": "./library/rebel-governance-and-violence/paper-1.pdf",
           "label": "资源禀赋、武装团体动员能力与暴力",
-          "format": "pdf"
+          "format": "pdf",
+          "labelEn": "Resource Endowments, Armed Group Mobilization Capacity, and Violence (Chinese paper)",
+          "labelZh": "资源禀赋、武装团体动员能力与暴力"
         }
-      ]
+      ],
+      "titleEn": "Reducing the Cost of Greed Through Governance: A Panel Regression Analysis of Armed-Group Violence in Civil War",
+      "titleZh": "用治理减少贪婪的代价——一项对武装团体内战暴力的面板回归分析"
     },
     {
       "slug": "tang-exams-and-mobility",
@@ -104,16 +128,22 @@
         {
           "href": "./library/tang-exams-and-mobility/note.pdf",
           "label": "Reading note",
-          "format": "pdf"
+          "format": "pdf",
+          "labelEn": "Reading note (Chinese PDF)",
+          "labelZh": "阅读笔记"
         }
       ],
       "papers": [
         {
           "href": "./library/tang-exams-and-mobility/paper-1.pdf",
           "label": "Social Mobility in the Tang Dynasty",
-          "format": "pdf"
+          "format": "pdf",
+          "labelEn": "Social Mobility in the Tang Dynasty",
+          "labelZh": "唐代的社会流动"
         }
-      ]
+      ],
+      "titleEn": "Twilight of the Medieval Aristocracy: Social Mobility in the Tang Dynasty and New Forms of Inequality",
+      "titleZh": "中古士族的黄昏——通过教育制度塑造新的不平等/社会分裂"
     },
     {
       "slug": "endogenous-colonial-borders",
@@ -127,16 +157,22 @@
         {
           "href": "./library/endogenous-colonial-borders/note.pdf",
           "label": "Reading note",
-          "format": "pdf"
+          "format": "pdf",
+          "labelEn": "Reading note (Chinese PDF)",
+          "labelZh": "阅读笔记"
         }
       ],
       "papers": [
         {
           "href": "./library/endogenous-colonial-borders/paper-1.pdf",
           "label": "Endogenous Colonial Borders",
-          "format": "pdf"
+          "format": "pdf",
+          "labelEn": "Endogenous Colonial Borders",
+          "labelZh": "内生的殖民地边界"
         }
-      ]
+      ],
+      "titleEn": "Not Arbitrary Lines: Endogenous Colonial Borders in Africa and Empirical Political History",
+      "titleZh": "并非随意划分的非洲国界：如何让政治史研究“符合范式”"
     },
     {
       "slug": "holocaust-and-development",
@@ -150,16 +186,22 @@
         {
           "href": "./library/holocaust-and-development/note.pdf",
           "label": "Reading note",
-          "format": "pdf"
+          "format": "pdf",
+          "labelEn": "Reading note (Chinese PDF)",
+          "labelZh": "阅读笔记"
         }
       ],
       "papers": [
         {
           "href": "./library/holocaust-and-development/paper-1.pdf",
           "label": "Social Structure and Development: A Legacy of the Holocaust in Russia",
-          "format": "pdf"
+          "format": "pdf",
+          "labelEn": "Social Structure and Development: A Legacy of the Holocaust in Russia",
+          "labelZh": "社会结构与发展：俄罗斯犹太人大屠杀的遗产"
         }
-      ]
+      ],
+      "titleEn": "The Holocaust, the Middle Class, and Development: Social Structure and Long-Term Legacies in Russia",
+      "titleZh": "大屠杀，中产阶级和国家发展：俄罗斯犹太人大屠杀的历史影响"
     },
     {
       "slug": "peruvian-mining-mita",
@@ -173,16 +215,22 @@
         {
           "href": "./library/peruvian-mining-mita/note.pdf",
           "label": "Reading note",
-          "format": "pdf"
+          "format": "pdf",
+          "labelEn": "Reading note (Chinese PDF)",
+          "labelZh": "阅读笔记"
         }
       ],
       "papers": [
         {
           "href": "./library/peruvian-mining-mita/paper-1.pdf",
           "label": "The Persistent Effects of Peru’s Mining Mita",
-          "format": "pdf"
+          "format": "pdf",
+          "labelEn": "The Persistent Effects of Peru’s Mining Mita",
+          "labelZh": "秘鲁矿业米塔制度的持久影响"
         }
-      ]
+      ],
+      "titleEn": "Forced Labor, Property Rights, and Development: The Persistent Effects of Peru’s Mining Mita (16th–19th Centuries)",
+      "titleZh": "强制徭役制度，土地产权结构和经济发展：16-19世纪秘鲁Mita制度的历史影响"
     },
     {
       "slug": "national-interest-and-distribution",
@@ -196,16 +244,22 @@
         {
           "href": "./library/national-interest-and-distribution/note.pdf",
           "label": "Adapted translation",
-          "format": "pdf"
+          "format": "pdf",
+          "labelEn": "Adapted translation (Chinese PDF)",
+          "labelZh": "编译笔记"
         }
       ],
       "papers": [
         {
           "href": "./library/national-interest-and-distribution/paper-1.pdf",
           "label": "National Interest in International Relations: Domestic Distributional Consequences and Constraints to Conflict",
-          "format": "pdf"
+          "format": "pdf",
+          "labelEn": "National Interest in International Relations: Domestic Distributional Consequences and Constraints to Conflict",
+          "labelZh": "国际关系中的国家利益：国内分配后果与冲突约束"
         }
-      ]
+      ],
+      "titleEn": "National Interest in International Relations: Domestic Distributional Consequences and Constraints on Conflict",
+      "titleZh": "国际关系中的国家利益：国内分配结果作为国际冲突的约束"
     },
     {
       "slug": "new-deal-new-patriots",
@@ -219,16 +273,22 @@
         {
           "href": "./library/new-deal-new-patriots/note.pdf",
           "label": "Reading note",
-          "format": "pdf"
+          "format": "pdf",
+          "labelEn": "Reading note (Chinese PDF)",
+          "labelZh": "阅读笔记"
         }
       ],
       "papers": [
         {
           "href": "./library/new-deal-new-patriots/paper-1.pdf",
           "label": "New Deal, New Patriots",
-          "format": "pdf"
+          "format": "pdf",
+          "labelEn": "New Deal, New Patriots",
+          "labelZh": "新政与新爱国者"
         }
-      ]
+      ],
+      "titleEn": "New Deal, New Patriots: Empirical Intellectual History and Theory-Driven Empirical Design",
+      "titleZh": "罗斯福新政与爱国主义：实证思想史以及如何组织“咬定”理论不放松的实证思路"
     },
     {
       "slug": "counterfactuals-for-panel-data",
@@ -242,16 +302,22 @@
         {
           "href": "./library/counterfactuals-for-panel-data/note.pdf",
           "label": "Reading note",
-          "format": "pdf"
+          "format": "pdf",
+          "labelEn": "Reading note (Chinese PDF)",
+          "labelZh": "阅读笔记"
         }
       ],
       "papers": [
         {
           "href": "./library/counterfactuals-for-panel-data/paper-1.pdf",
           "label": "A Practical Guide to Counterfactual Estimators for Causal Inference with Time-Series Cross-Sectional Data",
-          "format": "pdf"
+          "format": "pdf",
+          "labelEn": "A Practical Guide to Counterfactual Estimators for Causal Inference with Time-Series Cross-Sectional Data",
+          "labelZh": "时间序列截面数据因果推断的反事实估计实用指南"
         }
-      ]
+      ],
+      "titleEn": "Counterfactual Estimators for Time-Series Cross-Sectional Panel Data: Two Applications in Political Economy",
+      "titleZh": "对在PANEL DATA (TSCS: time-series cross-sectional)上使用反事实估计方法的讨论：以两个政治经济学研究为例子"
     },
     {
       "slug": "selecting-out-of-politics",
@@ -265,16 +331,22 @@
         {
           "href": "./library/selecting-out-of-politics/note.pdf",
           "label": "Reading note",
-          "format": "pdf"
+          "format": "pdf",
+          "labelEn": "Reading note (Chinese PDF)",
+          "labelZh": "阅读笔记"
         }
       ],
       "papers": [
         {
           "href": "./library/selecting-out-of-politics/paper-1.pdf",
           "label": "Selecting Out of Politics",
-          "format": "pdf"
+          "format": "pdf",
+          "labelEn": "Selecting Out of Politics",
+          "labelZh": "退出政治"
         }
-      ]
+      ],
+      "titleEn": "Democracy and the Conflict Paradox: Selecting Out of Politics and Self-Fulfilling Expectations",
+      "titleZh": "民主与冲突的矛盾：冲突预期的自我实现"
     },
     {
       "slug": "difference-in-differences-pitfalls",
@@ -288,16 +360,22 @@
         {
           "href": "./library/difference-in-differences-pitfalls/note.pdf",
           "label": "Reading note",
-          "format": "pdf"
+          "format": "pdf",
+          "labelEn": "Reading note (Chinese PDF)",
+          "labelZh": "阅读笔记"
         }
       ],
       "papers": [],
       "sources": [
         {
           "href": "https://doi.org/10.1017/S0003055424000108",
-          "label": "Navigating Potential Pitfalls in Difference-in-Differences Designs"
+          "label": "Navigating Potential Pitfalls in Difference-in-Differences Designs",
+          "labelEn": "Navigating Potential Pitfalls in Difference-in-Differences Designs",
+          "labelZh": "应对双重差分设计中的潜在陷阱"
         }
-      ]
+      ],
+      "titleEn": "Navigating Potential Pitfalls in Difference-in-Differences Designs: Evidence from Mass Shootings and Electoral Politics",
+      "titleZh": "对DID方法的讨论：以对于枪击案选举政治后果的研究为例子"
     },
     {
       "slug": "the-liars-dividend",
@@ -311,16 +389,22 @@
         {
           "href": "./library/the-liars-dividend/note.pdf",
           "label": "Reading note",
-          "format": "pdf"
+          "format": "pdf",
+          "labelEn": "Reading note (Chinese PDF)",
+          "labelZh": "阅读笔记"
         }
       ],
       "papers": [
         {
           "href": "./library/the-liars-dividend/paper-1.pdf",
           "label": "The Liar’s Dividend",
-          "format": "pdf"
+          "format": "pdf",
+          "labelEn": "The Liar’s Dividend",
+          "labelZh": "撒谎者红利"
         }
-      ]
+      ],
+      "titleEn": "The Liar’s Dividend: How Politicians Lie and the Political Psychology of Misinformation",
+      "titleZh": "政治家“最好”如何撒谎：虚假信息的政治心理学"
     },
     {
       "slug": "principal-agent-taxation",
@@ -334,16 +418,22 @@
         {
           "href": "./library/principal-agent-taxation/note.pdf",
           "label": "Reading note",
-          "format": "pdf"
+          "format": "pdf",
+          "labelEn": "Reading note (Chinese PDF)",
+          "labelZh": "阅读笔记"
         }
       ],
       "papers": [
         {
           "href": "./library/principal-agent-taxation/paper-1.pdf",
           "label": "The Paradox of Power",
-          "format": "pdf"
+          "format": "pdf",
+          "labelEn": "The Paradox of Power",
+          "labelZh": "权力的悖论"
         }
-      ]
+      ],
+      "titleEn": "Principal–Agent Problems in Autocracy: A Game-Theoretic Analysis of Qing Fiscal Extraction (The Paradox of Power)",
+      "titleZh": "专制政体中的委托代理问题：以清代财政汲取制度为例的博弈论分析"
     },
     {
       "slug": "urban-autonomy",
@@ -357,17 +447,23 @@
         {
           "href": "./library/urban-autonomy/note.pdf",
           "label": "Reading note",
-          "format": "pdf"
+          "format": "pdf",
+          "labelEn": "Reading note (Chinese PDF)",
+          "labelZh": "阅读笔记"
         }
       ],
       "papers": [
         {
           "href": "./library/urban-autonomy/paper-1.pdf",
           "label": "Was Weber Right? The Role of Urban Autonomy in Europe’s Rise",
-          "format": "pdf"
+          "format": "pdf",
+          "labelEn": "Was Weber Right? The Role of Urban Autonomy in Europe’s Rise",
+          "labelZh": "韦伯说对了吗？城市自治在欧洲崛起中的作用"
         }
       ],
-      "webNote": "./urban-autonomy/"
+      "webNote": "./urban-autonomy/",
+      "titleEn": "Property Rights, Barriers to Entry, and Economic Development in Autonomous Cities, 1000–1800",
+      "titleZh": "产权，壁垒与经济发展：1000-1800年间自治城市的经济解释"
     },
     {
       "slug": "wartime-origins-of-democratization",
@@ -381,16 +477,22 @@
         {
           "href": "./library/wartime-origins-of-democratization/note.pdf",
           "label": "Reading note",
-          "format": "pdf"
+          "format": "pdf",
+          "labelEn": "Reading note (Chinese PDF)",
+          "labelZh": "阅读笔记"
         }
       ],
       "papers": [
         {
           "href": "./library/wartime-origins-of-democratization/paper-1.pdf",
           "label": "The Wartime Origins of Democratization",
-          "format": "pdf"
+          "format": "pdf",
+          "labelEn": "The Wartime Origins of Democratization",
+          "labelZh": "民主化的战时起源"
         }
-      ]
+      ],
+      "titleEn": "The Wartime Origins of Democratization: Civil War, Rebel Governance, and Regime Transition",
+      "titleZh": "民主化的内战起源：内战，叛军治理和政体转型"
     },
     {
       "slug": "long-live-keju",
@@ -404,16 +506,22 @@
         {
           "href": "./library/long-live-keju/note.pdf",
           "label": "Reading note",
-          "format": "pdf"
+          "format": "pdf",
+          "labelEn": "Reading note (Chinese PDF)",
+          "labelZh": "阅读笔记"
         }
       ],
       "papers": [
         {
           "href": "./library/long-live-keju/paper-1.pdf",
           "label": "Long Live Keju!",
-          "format": "pdf"
+          "format": "pdf",
+          "labelEn": "Long Live Keju!",
+          "labelZh": "科举万岁！"
         }
-      ]
+      ],
+      "titleEn": "Long-Term Legacies of Historical Institutions: Long Live Keju!",
+      "titleZh": "历史制度的长期影响：科举“万岁”"
     },
     {
       "slug": "the-state-and-civil-war",
@@ -428,21 +536,29 @@
         {
           "href": "./library/the-state-and-civil-war/note.pdf",
           "label": "Reading note",
-          "format": "pdf"
+          "format": "pdf",
+          "labelEn": "Reading note (Chinese PDF)",
+          "labelZh": "阅读笔记"
         }
       ],
       "papers": [
         {
           "href": "./library/the-state-and-civil-war/paper-1.pdf",
           "label": "Ethnicity, Insurgency, and Civil War",
-          "format": "pdf"
+          "format": "pdf",
+          "labelEn": "Ethnicity, Insurgency, and Civil War",
+          "labelZh": "族群、叛乱与内战"
         },
         {
           "href": "./library/the-state-and-civil-war/paper-2.pdf",
           "label": "How State Presence Leads to Civil Conflict",
-          "format": "pdf"
+          "format": "pdf",
+          "labelEn": "How State Presence Leads to Civil Conflict",
+          "labelZh": "国家存在如何引发国内冲突"
         }
-      ]
+      ],
+      "titleEn": "The State as a Cause of Civil War: Reading Two Papers Together",
+      "titleZh": "作为内战原因的国家：两篇论文的对读"
     },
     {
       "slug": "sectarian-framing",
@@ -456,16 +572,22 @@
         {
           "href": "./library/sectarian-framing/note.pdf",
           "label": "Reading note",
-          "format": "pdf"
+          "format": "pdf",
+          "labelEn": "Reading note (Chinese PDF)",
+          "labelZh": "阅读笔记"
         }
       ],
       "papers": [
         {
           "href": "./library/sectarian-framing/paper-1.pdf",
           "label": "Sectarian Framing in the Syrian Civil War",
-          "format": "pdf"
+          "format": "pdf",
+          "labelEn": "Sectarian Framing in the Syrian Civil War",
+          "labelZh": "叙利亚内战中的教派框架"
         }
-      ]
+      ],
+      "titleEn": "Sectarian Framing in the Syrian Civil War: Can Elites Manipulate What People Fight For?",
+      "titleZh": "内战中的框架效应——精英能否操纵“为何而战”"
     },
     {
       "slug": "military-control-in-medieval-china",
@@ -479,16 +601,22 @@
         {
           "href": "./library/military-control-in-medieval-china/note.pdf",
           "label": "Reading note",
-          "format": "pdf"
+          "format": "pdf",
+          "labelEn": "Reading note (Chinese PDF)",
+          "labelZh": "阅读笔记"
         }
       ],
       "papers": [
         {
           "href": "./library/military-control-in-medieval-china/paper-1.pdf",
           "label": "State-Building or State-Weakening?",
-          "format": "pdf"
+          "format": "pdf",
+          "labelEn": "State-Building or State-Weakening?",
+          "labelZh": "国家建构还是国家削弱？"
         }
-      ]
+      ],
+      "titleEn": "State-Building or State-Weakening? The Paradox of Post–An Lushan Military Centralization in Tang China",
+      "titleZh": "安史危机与宪宗重构——唐帝国内战后军队国家化/军事集权改革的悖论"
     },
     {
       "slug": "generalized-synthetic-control",
@@ -502,16 +630,22 @@
         {
           "href": "./library/generalized-synthetic-control/note.pdf",
           "label": "Reading note",
-          "format": "pdf"
+          "format": "pdf",
+          "labelEn": "Reading note (Chinese PDF)",
+          "labelZh": "阅读笔记"
         }
       ],
       "papers": [
         {
           "href": "./library/generalized-synthetic-control/paper-1.pdf",
           "label": "Generalized Synthetic Control Method",
-          "format": "pdf"
+          "format": "pdf",
+          "labelEn": "Generalized Synthetic Control Method",
+          "labelZh": "广义合成控制法"
         }
-      ]
+      ],
+      "titleEn": "Rethinking Panel Data with the Generalized Synthetic Control Method: An Electoral Politics Application",
+      "titleZh": "基于广义合成控制法的面板数据再反思：以一个选举政治研究为例子"
     },
     {
       "slug": "natural-disaster-exposure",
@@ -525,16 +659,22 @@
         {
           "href": "./library/natural-disaster-exposure/note.pdf",
           "label": "Reading note",
-          "format": "pdf"
+          "format": "pdf",
+          "labelEn": "Reading note (Chinese PDF)",
+          "labelZh": "阅读笔记"
         }
       ],
       "papers": [
         {
           "href": "./library/natural-disaster-exposure/paper-1.pdf",
           "label": "The Economic Impacts of Direct Natural Disaster Exposure",
-          "format": "pdf"
+          "format": "pdf",
+          "labelEn": "The Economic Impacts of Direct Natural Disaster Exposure",
+          "labelZh": "直接自然灾害暴露的经济影响"
         }
-      ]
+      ],
+      "titleEn": "The Economic Impacts of Direct Natural Disaster Exposure: Isolating Direct Effects",
+      "titleZh": "如何评估自然灾害的后果：如何研究“直接影响”"
     },
     {
       "slug": "elite-cleavage-and-capitalism",
@@ -548,16 +688,22 @@
         {
           "href": "./library/elite-cleavage-and-capitalism/note.pdf",
           "label": "Reading note",
-          "format": "pdf"
+          "format": "pdf",
+          "labelEn": "Reading note (Chinese PDF)",
+          "labelZh": "阅读笔记"
         }
       ],
       "papers": [
         {
           "href": "./library/elite-cleavage-and-capitalism/paper-1.pdf",
           "label": "Elite Cleavage and the Rise of Capitalism under Authoritarianism",
-          "format": "pdf"
+          "format": "pdf",
+          "labelEn": "Elite Cleavage and the Rise of Capitalism under Authoritarianism",
+          "labelZh": "精英分裂与威权体制下资本主义的兴起"
         }
-      ]
+      ],
+      "titleEn": "Binding the Grabbing Hand: Elite Cleavage and the Rise of Capitalism under Authoritarianism",
+      "titleZh": "掠夺之手的自缚——精英分裂，边缘精英生存与政治社会联盟再平衡"
     },
     {
       "slug": "rebel-on-the-canal",
@@ -571,16 +717,22 @@
         {
           "href": "./library/rebel-on-the-canal/note.pdf",
           "label": "Reading note",
-          "format": "pdf"
+          "format": "pdf",
+          "labelEn": "Reading note (Chinese PDF)",
+          "labelZh": "阅读笔记"
         }
       ],
       "papers": [
         {
           "href": "./library/rebel-on-the-canal/paper-1.pdf",
           "label": "Rebel on the Canal",
-          "format": "pdf"
+          "format": "pdf",
+          "labelEn": "Rebel on the Canal",
+          "labelZh": "运河上的叛乱"
         }
-      ]
+      ],
+      "titleEn": "Rebel on the Canal: Disrupted Grand Canal Trade and Long-Term Unrest, 1650–1911",
+      "titleZh": "木龙断，天下乱——1650-1911年大运河贸易的中断与沿岸长期动乱"
     },
     {
       "slug": "parties-and-inequality",
@@ -594,16 +746,22 @@
         {
           "href": "./library/parties-and-inequality/note.pdf",
           "label": "Reading note",
-          "format": "pdf"
+          "format": "pdf",
+          "labelEn": "Reading note (Chinese PDF)",
+          "labelZh": "阅读笔记"
         }
       ],
       "papers": [
         {
           "href": "./library/parties-and-inequality/paper-1.pdf",
           "label": "Why Inequalities Persist",
-          "format": "pdf"
+          "format": "pdf",
+          "labelEn": "Why Inequalities Persist",
+          "labelZh": "不平等为何持续存在"
         }
-      ]
+      ],
+      "titleEn": "Why Inequalities Persist: Economic Inequality, Party Responsiveness, and Class Cleavages in Democracies",
+      "titleZh": "经济不平等、政党回应和民主社会的阶级分裂"
     },
     {
       "slug": "social-origins-of-militias",
@@ -617,16 +775,22 @@
         {
           "href": "./library/social-origins-of-militias/note.pdf",
           "label": "Reading note",
-          "format": "pdf"
+          "format": "pdf",
+          "labelEn": "Reading note (Chinese PDF)",
+          "labelZh": "阅读笔记"
         }
       ],
       "papers": [
         {
           "href": "./library/social-origins-of-militias/paper-1.pdf",
           "label": "Social Origins of Militias: The Extraordinary Rise of “Outraged Citizens”",
-          "format": "pdf"
+          "format": "pdf",
+          "labelEn": "Social Origins of Militias: The Extraordinary Rise of “Outraged Citizens”",
+          "labelZh": "民兵的社会起源：“愤怒公民”的非凡崛起"
         }
-      ]
+      ],
+      "titleEn": "Social Origins of Militias: Individual Motives and Community Incentives in a Congolese Field Study",
+      "titleZh": "民兵及叛军征募中的个人动机与社区激励——一个刚果的实地调查"
     },
     {
       "slug": "segmentary-lineage-and-conflict",
@@ -640,16 +804,22 @@
         {
           "href": "./library/segmentary-lineage-and-conflict/note.pdf",
           "label": "Reading note",
-          "format": "pdf"
+          "format": "pdf",
+          "labelEn": "Reading note (Chinese PDF)",
+          "labelZh": "阅读笔记"
         }
       ],
       "papers": [
         {
           "href": "./library/segmentary-lineage-and-conflict/paper-1.pdf",
           "label": "Segmentary Lineage Organization and Conflict in Sub-Saharan Africa",
-          "format": "pdf"
+          "format": "pdf",
+          "labelEn": "Segmentary Lineage Organization and Conflict in Sub-Saharan Africa",
+          "labelZh": "撒哈拉以南非洲的片段式亲族组织与冲突"
         }
-      ]
+      ],
+      "titleEn": "Segmentary Lineage Organization and Conflict in Sub-Saharan Africa: Social-Structural Foundations of Conflict",
+      "titleZh": "片段式（亲族）分化与非洲（族群）冲突——反思冲突的社会结构基础"
     },
     {
       "slug": "web-of-power",
@@ -663,16 +833,22 @@
         {
           "href": "./library/web-of-power/note.pdf",
           "label": "Reading note",
-          "format": "pdf"
+          "format": "pdf",
+          "labelEn": "Reading note (Chinese PDF)",
+          "labelZh": "阅读笔记"
         }
       ],
       "papers": [
         {
           "href": "./library/web-of-power/paper-1.pdf",
           "label": "Web of Power: How Elite Networks Shaped War and Politics in China",
-          "format": "pdf"
+          "format": "pdf",
+          "labelEn": "Web of Power: How Elite Networks Shaped War and Politics in China",
+          "labelZh": "权力之网：精英网络如何塑造中国的战争与政治"
         }
-      ]
+      ],
+      "titleEn": "Web of Power: How Elite Networks Shaped War and Politics in China",
+      "titleZh": "精英如何影响宏观政治经济后果"
     },
     {
       "slug": "powerholders-to-stakeholders",
@@ -686,16 +862,22 @@
         {
           "href": "./library/powerholders-to-stakeholders/note.pdf",
           "label": "Reading note",
-          "format": "pdf"
+          "format": "pdf",
+          "labelEn": "Reading note (Chinese PDF)",
+          "labelZh": "阅读笔记"
         }
       ],
       "papers": [
         {
           "href": "./library/powerholders-to-stakeholders/paper-1.pdf",
           "label": "From Powerholders to Stakeholders",
-          "format": "pdf"
+          "format": "pdf",
+          "labelEn": "From Powerholders to Stakeholders",
+          "labelZh": "从掌权者到利益相关者"
         }
-      ]
+      ],
+      "titleEn": "From Powerholders to Stakeholders: Wartime Local Elite Recruitment and State Centralization",
+      "titleZh": "用名利换权力——战争时刻的地方精英招募（recruitment > 吸纳co-optation）与国家建构/集权改革"
     },
     {
       "slug": "administrative-capacity-in-medieval-japan",
@@ -709,16 +891,22 @@
         {
           "href": "./library/administrative-capacity-in-medieval-japan/note.pdf",
           "label": "Reading note",
-          "format": "pdf"
+          "format": "pdf",
+          "labelEn": "Reading note (Chinese PDF)",
+          "labelZh": "阅读笔记"
         }
       ],
       "papers": [
         {
           "href": "./library/administrative-capacity-in-medieval-japan/paper-1.pdf",
           "label": "Too Much But Never Enough",
-          "format": "pdf"
+          "format": "pdf",
+          "labelEn": "Too Much But Never Enough",
+          "labelZh": "贪多嚼不烂：中世日本的领土触及与行政能力"
         }
-      ]
+      ],
+      "titleEn": "Too Much But Never Enough: Territorial Reach and the Sequencing of Administrative Capacity in Medieval Japan",
+      "titleZh": "过度扩张的困境——领土触及（territorial reach/penetration）与行政能力建设的时序问题"
     },
     {
       "slug": "populism-research",
@@ -732,16 +920,22 @@
         {
           "href": "./library/populism-research/note.pdf",
           "label": "Reading note",
-          "format": "pdf"
+          "format": "pdf",
+          "labelEn": "Reading note (Chinese PDF)",
+          "labelZh": "阅读笔记"
         }
       ],
       "papers": [
         {
           "href": "./library/populism-research/paper-1.pdf",
           "label": "What’s in a Buzzword? A Systematic Review of Populism Research",
-          "format": "pdf"
+          "format": "pdf",
+          "labelEn": "What’s in a Buzzword? A Systematic Review of Populism Research",
+          "labelZh": "热词之中有什么？民粹主义研究的系统综述"
         }
-      ]
+      ],
+      "titleEn": "What’s in a Buzzword? A Bibliometric Systematic Review of Populism Research",
+      "titleZh": "通过文献计量研究民粹主义"
     },
     {
       "slug": "reconstruction-and-democratic-backsliding",
@@ -755,16 +949,22 @@
         {
           "href": "./library/reconstruction-and-democratic-backsliding/note.pdf",
           "label": "Reading note",
-          "format": "pdf"
+          "format": "pdf",
+          "labelEn": "Reading note (Chinese PDF)",
+          "labelZh": "阅读笔记"
         }
       ],
       "papers": [
         {
           "href": "./library/reconstruction-and-democratic-backsliding/paper-1.pdf",
           "label": "“Restoration” and Representation",
-          "format": "pdf"
+          "format": "pdf",
+          "labelEn": "“Restoration” and Representation",
+          "labelZh": "“复辟”与代表权"
         }
-      ]
+      ],
+      "titleEn": "“Restoration” and Representation: Southern Politics During Reconstruction and Democratic Backsliding",
+      "titleZh": "“重建”中的美国南方政治——一个民主倒退的例子"
     },
     {
       "slug": "civil-service-adoption",
@@ -778,16 +978,22 @@
         {
           "href": "./library/civil-service-adoption/note.pdf",
           "label": "Reading note",
-          "format": "pdf"
+          "format": "pdf",
+          "labelEn": "Reading note (Chinese PDF)",
+          "labelZh": "阅读笔记"
         }
       ],
       "papers": [
         {
           "href": "./library/civil-service-adoption/paper-1.pdf",
           "label": "Civil Service Adoption in America",
-          "format": "pdf"
+          "format": "pdf",
+          "labelEn": "Civil Service Adoption in America",
+          "labelZh": "美国文官制度的采纳"
         }
-      ]
+      ],
+      "titleEn": "Civil Service Adoption in America: Employee Political Agency and Institutional Reform",
+      "titleZh": "雇员政治能动性（employee agency）与文官制度采纳（civil service adoption）"
     },
     {
       "slug": "the-credibility-revolution",
@@ -802,9 +1008,13 @@
         {
           "href": "./library/the-credibility-revolution/paper-1.pdf",
           "label": "Paper PDF",
-          "format": "pdf"
+          "format": "pdf",
+          "labelEn": "The Credibility Revolution in Empirical Economics",
+          "labelZh": "实证经济学中的可信度革命"
         }
-      ]
+      ],
+      "titleEn": "The Credibility Revolution in Empirical Economics",
+      "titleZh": "实证经济学中的可信度革命"
     }
   ]
 }

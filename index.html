@@ -1,5 +1,9 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="dark" data-lang="en"
+  data-title-en="JinMing He"
+  data-title-zh="何锦明"
+  data-desc-en="JinMing He’s new project, A Constitution for Three AIs, plus research, shared data infrastructure, and a reading guide to the craft of discovery."
+  data-desc-zh="何锦明的个人网站：新项目《朱利安宪制与治权法（2026）》、个人研究简介、共享数据基础设施、阅读笔记与《发现的手艺》。">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -16,65 +20,77 @@
   <meta name="twitter:card" content="summary_large_image">
   <title>JinMing He</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <script src="./lang.js"></script>
   <script src="./theme.js"></script>
   <link rel="stylesheet" href="./site.css">
   <link rel="stylesheet" href="./exhibition.css">
-  <link rel="stylesheet" href="./about/papers.css?v=4">
+  <link rel="stylesheet" href="./about/papers.css?v=5">
   <link rel="stylesheet" href="./flagship.css">
 </head>
 <body>
-  <a class="skip-link" href="#about">Skip to profile</a>
-  <button class="theme-toggle" id="theme-toggle" type="button" hidden>
-    <svg class="sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></svg>
-    <svg class="moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.4 15A8.6 8.6 0 0 1 9 3.6 8.7 8.7 0 1 0 20.4 15Z"/></svg>
-    <span class="theme-label">Light mode</span>
-  </button>
+  <a class="skip-link" href="#about"><span data-l="en">Skip to profile</span><span data-l="zh">跳到个人简介</span></a>
+  <div class="site-controls">
+    <button class="lang-toggle" id="lang-toggle" type="button" hidden><span class="lang-label">中文</span></button>
+    <button class="theme-toggle" id="theme-toggle" type="button" hidden>
+      <svg class="sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></svg>
+      <svg class="moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.4 15A8.6 8.6 0 0 1 9 3.6 8.7 8.7 0 1 0 20.4 15Z"/></svg>
+      <span class="theme-label">Light mode</span>
+    </button>
+  </div>
   <main>
     <section class="welcome" id="home" aria-labelledby="welcome-name">
       <div class="welcome-inner">
-        <h1 id="welcome-name">JinMing He</h1>
-        <div class="welcome-flagship" lang="zh-CN">
+        <h1 id="welcome-name"><span data-l="en">JinMing He</span><span data-l="zh">何锦明</span></h1>
+        <div class="welcome-flagship">
           <div class="flagship-label">
-            <span class="kicker">New project · 新项目</span>
+            <span class="kicker"><span data-l="en">New project</span><span data-l="zh">新项目</span></span>
           </div>
           <figure class="film">
-            <video id="flagship-film" src="./flagship/flagship.mp4" poster="./flagship/poster.jpg" autoplay muted playsinline controls preload="auto" aria-label="约 1 分钟的动画短片（有配乐）：开场两问——使用 AI，没有最强的模型？使用 AI，是一个管理学问题？三个角色各演一次长处和短处：Claude 审美高却漏了报名时间，GPT 严谨却说话像天书，Gemini 有人味儿却编出一篇不存在的文献；人在它们之间来回复制粘贴，版本乱成一团；放得太开会被 AI 牵着走，管得太死事事请示。答案是君主立宪：人是君主，Claude 首相，Codex 白厅，Gemini 反对党；一件大事由首相拿方案、反对党质询、白厅复算，人只拍板；被纠正过的错写成自动检查。"></video>
+            <video id="flagship-film" src="./flagship/flagship.mp4" poster="./flagship/poster.jpg" autoplay muted playsinline controls preload="auto"
+              aria-label="A 62-second animated film (with music, on-screen text in Chinese): opens with two questions—is there no single strongest AI model, and is working with AI a management problem? Three AIs each display a strength and a weakness while the researcher copies and pastes between them until versions tangle; loosening control lets AIs take over, while micromanaging forces constant sign-off. The answer is a constitutional monarchy: human as Monarch, Claude as Prime Minister, Codex as Whitehall, and Gemini as Loyal Opposition, with every corrected mistake turned into an automated check."
+              data-aria-en="A 62-second animated film (with music, on-screen text in Chinese): opens with two questions—is there no single strongest AI model, and is working with AI a management problem? Three AIs each display a strength and a weakness while the researcher copies and pastes between them until versions tangle; loosening control lets AIs take over, while micromanaging forces constant sign-off. The answer is a constitutional monarchy: human as Monarch, Claude as Prime Minister, Codex as Whitehall, and Gemini as Loyal Opposition, with every corrected mistake turned into an automated check."
+              data-aria-zh="约 1 分钟的动画短片（有配乐）：开场两问——使用 AI，没有最强的模型？使用 AI，是一个管理学问题？三个角色各演一次长处和短处：Claude 审美高却漏了报名时间，GPT 严谨却说话像天书，Gemini 有人味儿却编出一篇不存在的文献；人在它们之间来回复制粘贴，版本乱成一团；放得太开会被 AI 牵着走，管得太死事事请示。答案是君主立宪：人是君主，Claude 首相，Codex 白厅，Gemini 反对党；一件大事由首相拿方案、反对党质询、白厅复算，人只拍板；被纠正过的错写成自动检查。"></video>
           </figure>
+          <p class="film-note-en" data-l="en">Animated film (62 s; on-screen text is in Chinese).</p>
           <div class="flagship-intro" id="flagship">
             <span id="constitution"></span>
             <div class="flagship-title">
-              <h2 lang="en">A Constitution for Three AIs</h2>
-              <p>朱利安宪制与治权法（2026）· 新项目</p>
+              <h2><span data-l="en">A Constitution for Three AIs</span><span data-l="zh">朱利安宪制与治权法（2026）</span></h2>
+              <p><span data-l="en">Julian Constitutional and Governance Act 2026</span><span data-l="zh">给三个 AI 立一部“宪法”</span></p>
             </div>
             <div class="flagship-intro-grid">
-              <p class="flagship-lede">我做研究时同时使用三个 AI：Claude Code、Codex 和 Gemini（Antigravity）。它们各有长处，也各有盲区。这个项目借用英国君主立宪的职位，把三者的权责写成一部可以执行的“宪法”，并配上派工、质询和自检的工具，让我只做判断，其余的分工、制衡和核对由制度完成。</p>
+              <p class="flagship-lede">
+                <span data-l="en">I work with three AIs in my research: Claude Code, Codex, and Gemini (Antigravity). Each has distinct strengths and blind spots. Borrowing the offices of a British constitutional monarchy, this project codifies their powers and limits into an executable “constitution,” paired with tools for delegation, cross-examination, and automated checks—leaving judgment to me while institutional rules handle division of labor, checks and balances, and verification.</span>
+                <span data-l="zh">我做研究时同时使用三个 AI：Claude Code、Codex 和 Gemini（Antigravity）。它们各有长处，也各有盲区。这个项目借用英国君主立宪的职位，把三者的权责写成一部可以执行的“宪法”，并配上派工、质询和自检的工具，让我只做判断，其余的分工、制衡和核对由制度完成。</span>
+              </p>
               <figure class="flagship-figure">
-                <img src="./constitution/cover.webp" width="1280" height="640" loading="lazy" alt="《朱利安宪制与治权法（2026）》封面与组织图：君主（Julian）之下是首相（Claude），首相指挥白厅文官（Codex）；忠诚反对党（Gemini）可以直接与君主对话。">
+                <img data-l="en" src="./constitution/cover-en.webp" width="1280" height="640" loading="lazy" alt="Cover and organizational diagram of the Julian Constitutional and Governance Act (2026): beneath the Monarch (Julian) sits the Prime Minister (Claude), who directs Whitehall (Codex), while the Loyal Opposition (Gemini) may speak directly with the Monarch.">
+                <img data-l="zh" src="./constitution/cover.webp" width="1280" height="640" loading="lazy" alt="《朱利安宪制与治权法（2026）》封面与组织图：君主（Julian）之下是首相（Claude），首相指挥白厅文官（Codex）；忠诚反对党（Gemini）可以直接与君主对话。">
               </figure>
             </div>
             <div class="statute-links">
-              <a class="gallery-enter" href="https://jinming4869.github.io/julian-constitution/#project">目的、实现与迭代 · Project notes <span aria-hidden="true">↗</span></a>
-              <a class="gallery-enter" href="https://jinming4869.github.io/julian-constitution/">Read the Act · 阅读全文 <span aria-hidden="true">↗</span></a>
-              <a class="gallery-enter" href="https://github.com/jinming4869/julian-constitution">Tools on GitHub <span aria-hidden="true">↗</span></a>
+              <a class="gallery-enter" href="https://jinming4869.github.io/julian-constitution/#project"><span data-l="en">Project notes</span><span data-l="zh">目的、实现与迭代</span> <span aria-hidden="true">↗</span></a>
+              <a class="gallery-enter" href="https://jinming4869.github.io/julian-constitution/"><span data-l="en">Read the Act</span><span data-l="zh">阅读宪法全文</span> <span aria-hidden="true">↗</span></a>
+              <a class="gallery-enter" href="https://github.com/jinming4869/julian-constitution"><span data-l="en">Tools on GitHub</span><span data-l="zh">GitHub 配套工具</span> <span aria-hidden="true">↗</span></a>
             </div>
           </div>
         </div>
-        <p class="tiles-heading">More</p>
-        <nav aria-label="Welcome">
+        <p class="tiles-heading"><span data-l="en">More</span><span data-l="zh">更多内容</span></p>
+        <nav aria-label="Welcome" data-aria-en="Welcome" data-aria-zh="快速导航">
           <ul class="tiles">
-            <li><a class="tile" href="#about-title"><span class="art art-about" aria-hidden="true"></span><span>about me</span></a></li>
-            <li><a class="tile" href="https://postwar-politics.jinming4869.chatgpt.site/"><span class="art art-postwar" aria-hidden="true"></span><span>postwar politics <span class="arrow" aria-hidden="true">↗</span></span></a></li>
-            <li><a class="tile" href="https://rebel-recruitment-research.jinming4869.chatgpt.site/"><span class="art art-recruitment" aria-hidden="true"></span><span>rebel recruitment <span class="arrow" aria-hidden="true">↗</span></span></a></li>
-            <li><a class="tile" href="./reading/"><span class="art art-reading" aria-hidden="true"></span><span>reading notes</span></a></li>
+            <li><a class="tile" href="#about-title"><span class="art art-about" aria-hidden="true"></span><span><span data-l="en">about me</span><span data-l="zh">关于我</span></span></a></li>
+            <li><a class="tile" href="https://postwar-politics.jinming4869.chatgpt.site/"><span class="art art-postwar" aria-hidden="true"></span><span><span data-l="en">postwar politics</span><span data-l="zh">战后政治</span> <span class="arrow" aria-hidden="true">↗</span></span></a></li>
+            <li><a class="tile" href="https://rebel-recruitment-research.jinming4869.chatgpt.site/"><span class="art art-recruitment" aria-hidden="true"></span><span><span data-l="en">rebel recruitment</span><span data-l="zh">叛军征募</span> <span class="arrow" aria-hidden="true">↗</span></span></a></li>
+            <li><a class="tile" href="./reading/"><span class="art art-reading" aria-hidden="true"></span><span><span data-l="en">reading notes</span><span data-l="zh">阅读笔记</span></span></a></li>
             <li><a class="tile" href="https://github.com/jinming4869"><span class="art art-github" aria-hidden="true"></span><span>GitHub <span class="arrow" aria-hidden="true">↗</span></span></a></li>
           </ul>
         </nav>
       </div>
       <div class="welcome-meta">
-        <p>Comparative · Historical · Quantitative</p>
+        <p><span data-l="en">Comparative · Historical · Quantitative</span><span data-l="zh">比较 · 历史 · 定量</span></p>
         <div class="welcome-links">
-          <a href="#contact">Contact</a>
-          <a href="./methods/">The Craft of Discovery <span aria-hidden="true">↗</span></a>
+          <a href="#contact"><span data-l="en">Contact</span><span data-l="zh">联系方式</span></a>
+          <a href="./methods/"><span data-l="en">The Craft of Discovery</span><span data-l="zh">发现的手艺</span> <span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </section>
@@ -82,14 +98,14 @@
     <div class="profile">
       <header class="profile-header" id="about" tabindex="-1">
         <div class="wrap header-inner">
-          <a class="brand" href="#home">JinMing He</a>
-          <nav aria-label="Profile">
+          <a class="brand" href="#home"><span data-l="en">JinMing He</span><span data-l="zh">何锦明</span></a>
+          <nav aria-label="Profile" data-aria-en="Profile" data-aria-zh="站内导航">
             <ul class="profile-nav">
-              <li><a href="#flagship">New Project</a></li>
-              <li><a href="#about-title">About</a></li>
-              <li><a href="#research">Data Infrastructure</a></li>
-              <li><a href="./methods/">Discovery</a></li>
-              <li><a href="./reading/">Reading Notes</a></li>
+              <li><a href="#flagship"><span data-l="en">New Project</span><span data-l="zh">新项目</span></a></li>
+              <li><a href="#about-title"><span data-l="en">About</span><span data-l="zh">关于我</span></a></li>
+              <li><a href="#research"><span data-l="en">Data Infrastructure</span><span data-l="zh">数据共享</span></a></li>
+              <li><a href="./methods/"><span data-l="en">Discovery</span><span data-l="zh">发现的手艺</span></a></li>
+              <li><a href="./reading/"><span data-l="en">Reading Notes</span><span data-l="zh">阅读笔记</span></a></li>
               <li><a href="https://github.com/jinming4869">GitHub <span aria-hidden="true">↗</span></a></li>
             </ul>
           </nav>
@@ -98,37 +114,56 @@
 
       <section class="intro" aria-labelledby="about-title">
         <div class="wrap">
-          <img class="profile-photo" src="./about/portrait.webp?v=2" width="960" height="1200" alt="Jinming He outside the C. V. Starr East Asian Library, Berkeley." decoding="async">
-          <h2 id="about-title">About me</h2>
+          <img class="profile-photo" src="./about/portrait.webp?v=2" width="960" height="1200"
+            alt="Jinming He outside the C. V. Starr East Asian Library, Berkeley."
+            data-alt-en="Jinming He outside the C. V. Starr East Asian Library, Berkeley."
+            data-alt-zh="何锦明摄于加州大学伯克利分校东亚图书馆外。"
+            decoding="async">
+          <h2 id="about-title"><span data-l="en">About me</span><span data-l="zh">关于我</span></h2>
           <div class="about-body">
-            <p>I study how political authority is built, bargained over, and exercised at its margins: between center and periphery, between rulers and the agents who govern in their name, and between those who win a war and the people they must then govern.</p>
-            <p>My current work concerns the politics of distribution after civil war. If war is the continuation of politics, postwar politics is also the continuation of war: the coalitions, promises, and grievances formed in fighting shape who is rewarded, who is excluded, and whether violence returns. In <em>The Price of Loyalty</em>, I follow 86 rebel accessions to power since 1900 to ask how wartime governance and commitment problems shape the challenges a new regime faces, both from its former enemies and from its own allies.</p>
-            <p>A second line of work takes the study of bureaucratic incentives to the bottom of the state. Chinese political economy has long asked how officials are selected, promoted, and motivated; I carry these questions down to neighborhood committees and township cadres, the nerve endings of the bureaucracy, and use fieldwork to examine how their incentives hold under pandemic and natural disaster.</p>
-            <p>A third, historical line asks how formal and informal institutions work together. My undergraduate thesis on the Qing fiscal state treated tax collection as a principal–agent problem: how rulers constrained their agents, and how the commitment of tying one’s own hands became entangled with the problem of information. I remain interested in why such fiscal and administrative arrangements outlast the regimes that created them.</p>
-            <p>I also work on East Asian intellectual history: the transmission of Zhu Xi learning between China and Japan, its passage from scholars to a wider public in Japan, and the points where the history of ideas, the history of philosophy, and the history of schools meet and part.</p>
-            <p>Across these subjects I rely on three habits of mind, quantitative, historical, and comparative, which I hold less as methods than as a way of seeing the world.</p>
-            <p>The scientists I return to most are Marie Curie, Richard Feynman, Hideki Yukawa, and Albert Einstein: for, in turn, clarity of mind, a spirit of play and humor, humanist compassion, and a Spinozan sense of the religious.</p>
+            <div data-l="en">
+              <p>I study how political authority is built, bargained over, and exercised at its margins: between center and periphery, between rulers and the agents who govern in their name, and between those who win a war and the people they must then govern.</p>
+              <p>My current work concerns the politics of distribution after civil war. If war is the continuation of politics, postwar politics is also the continuation of war: the coalitions, promises, and grievances formed in fighting shape who is rewarded, who is excluded, and whether violence returns. In <em>The Price of Loyalty</em>, I follow 86 rebel accessions to power since 1900 to ask how wartime governance and commitment problems shape the challenges a new regime faces, both from its former enemies and from its own allies.</p>
+              <p>A second line of work takes the study of bureaucratic incentives to the bottom of the state. Chinese political economy has long asked how officials are selected, promoted, and motivated; I carry these questions down to neighborhood committees and township cadres, the nerve endings of the bureaucracy, and use fieldwork to examine how their incentives hold under pandemic and natural disaster.</p>
+              <p>A third, historical line asks how formal and informal institutions work together. My undergraduate thesis on the Qing fiscal state treated tax collection as a principal–agent problem: how rulers constrained their agents, and how the commitment of tying one’s own hands became entangled with the problem of information. I remain interested in why such fiscal and administrative arrangements outlast the regimes that created them.</p>
+              <p>I also work on East Asian intellectual history: the transmission of Zhu Xi learning between China and Japan, its passage from scholars to a wider public in Japan, and the points where the history of ideas, the history of philosophy, and the history of schools meet and part.</p>
+              <p>Across these subjects I rely on three habits of mind, quantitative, historical, and comparative, which I hold less as methods than as a way of seeing the world.</p>
+              <p>The scientists I return to most are Marie Curie, Richard Feynman, Hideki Yukawa, and Albert Einstein: for, in turn, clarity of mind, a spirit of play and humor, humanist compassion, and a Spinozan sense of the religious.</p>
+            </div>
+            <div data-l="zh">
+              <p>我研究政治权威如何在边缘地带被建立、讨价还价并行使：在中央与地方之间，在统治者与代其施政的代理人之间，也在赢得战争的胜利者与战后必须治理的民众之间。</p>
+              <p>目前的主要研究关注内战之后的分配政治。如果说战争是政治的延续，战后政治同样是战争的延续：战斗中结成的联盟、许下的承诺与积累的怨恨，塑造着战后谁获得回报、谁遭到排斥，以及暴力是否重燃。在《忠诚的代价》一文中，我追踪 1900 年以来的 86 次叛军建政事件，考察战时治理与可信承诺问题如何影响新政权面对旧敌反扑与自身盟友叛离时的挑战。</p>
+              <p>第二条研究线索将官僚激励问题延伸至国家的最基层。中国政治经济学长期关注官员如何被选拔、晋升与激励；我将这些问题带到居委会与乡镇干部——官僚体系的神经末梢——并借助田野调查，考察他们的激励机制在疫情与自然灾害冲击下如何运转。</p>
+              <p>第三条历史线索探讨正式制度与非正式制度如何相互配合。我的本科毕业论文以清代财政国家为题，把赋税征收视为委托—代理问题：统治者如何约束代理人，以及“自缚双手”的承诺如何与信息难题交织在一起。我至今仍关心，为何这类财政与行政安排往往比缔造它们的政权更为持久。</p>
+              <p>我也涉足东亚思想史，关注朱子学在中日之间的传播、其在日本从学者向更广泛公众的扩散，以及观念史、哲学史与学派史交汇又分叉的节点。</p>
+              <p>贯穿这些主题的是三种思维习惯：定量的、历史的和比较的。与其说它们是研究方法，不如说是一种观察世界的方式。</p>
+              <p>我最常回望的四位科学家是玛丽·居里、理查德·费曼、汤川秀树和阿尔伯特·爱因斯坦——分别因为头脑的澄明、游戏与幽默的精神、人文关怀，以及斯宾诺莎式的宗教感。</p>
+            </div>
           </div>
           <section class="profile-contact" id="contact" aria-labelledby="contact-title">
-            <h3 id="contact-title">Contact</h3>
+            <h3 id="contact-title"><span data-l="en">Contact</span><span data-l="zh">联系方式</span></h3>
             <address><a href="mailto:24210170012@m.fudan.edu.cn">24210170012@m.fudan.edu.cn</a></address>
-            <nav class="profile-cv" aria-label="Academic CV">
-              <span>Academic CV <span class="profile-cv-language">(Chinese and English)</span></span>
-              <a href="./files/jinming-he-academic-cv.pdf" aria-label="Open academic CV PDF">Open PDF</a>
-              <a href="./files/jinming-he-academic-cv.pdf" download="Jinming-He-Academic-CV.pdf" aria-label="Download academic CV PDF">Download PDF</a>
+            <nav class="profile-cv" aria-label="Academic CV" data-aria-en="Academic CV" data-aria-zh="学术简历">
+              <span><span data-l="en">Academic CV <span class="profile-cv-language">(Chinese and English)</span></span><span data-l="zh">学术简历 <span class="profile-cv-language">（中英文）</span></span></span>
+              <a href="./files/jinming-he-academic-cv.pdf" aria-label="Open academic CV PDF" data-aria-en="Open academic CV PDF" data-aria-zh="在线查看学术简历 PDF"><span data-l="en">Open PDF</span><span data-l="zh">在线查看 PDF</span></a>
+              <a href="./files/jinming-he-academic-cv.pdf" download="Jinming-He-Academic-CV.pdf" aria-label="Download academic CV PDF" data-aria-en="Download academic CV PDF" data-aria-zh="下载学术简历 PDF"><span data-l="en">Download PDF</span><span data-l="zh">下载 PDF</span></a>
             </nav>
           </section>
         </div>
       </section>
 
-      <section class="paper-folio wrap" id="seven-texts" lang="zh-CN" aria-labelledby="folio-title">
+      <section class="paper-folio wrap" id="seven-texts" aria-labelledby="folio-title">
         <header class="folio-header">
           <div class="folio-heading">
-            <h3 id="folio-title">七块护身符</h3>
+            <h3 id="folio-title"><span data-l="en">Seven Talismans</span><span data-l="zh">七块护身符</span></h3>
           </div>
-          <figure lang="en">
-            <img src="./about/berkeley.webp" width="880" height="550" alt="A reprinted copy of Two Dogmas of Empiricism held up in a Berkeley courtyard." loading="lazy" decoding="async">
-            <figcaption>Reprints, Berkeley.</figcaption>
+          <figure>
+            <img src="./about/berkeley.webp" width="880" height="550"
+              alt="A reprinted copy of Two Dogmas of Empiricism held up in a Berkeley courtyard."
+              data-alt-en="A reprinted copy of Two Dogmas of Empiricism held up in a Berkeley courtyard."
+              data-alt-zh="在伯克利一处庭院中手持《经验论的两个教条》重印本。"
+              loading="lazy" decoding="async">
+            <figcaption><span data-l="en">Reprints, Berkeley.</span><span data-l="zh">重印本，伯克利。</span></figcaption>
           </figure>
         </header>
         <ol class="folio-readings" role="list">
@@ -138,14 +173,15 @@
               <img src="./about/bail.webp" width="168" height="168" alt="" loading="lazy" decoding="async">
             </div>
             <div class="folio-citation">
-              <h4 lang="en">Exposure to opposing views on social media can increase political polarization</h4>
-              <p lang="en">Christopher A. Bail et al. · 2018</p>
+              <h4><span data-l="en">Exposure to opposing views on social media can increase political polarization</span><span data-l="zh">在社交媒体上接触对立观点可能加剧政治极化</span></h4>
+              <p><span data-l="en">Christopher A. Bail et al. · 2018</span><span data-l="zh">克里斯托弗·贝尔等 · 2018</span></p>
             </div>
             <div class="folio-note">
-              <p class="folio-text">这篇发表在美国科学院院刊上的政治传播学研究，通过一个让民主和共和党选民分别在推特上关注对方党派“媒体集散机器人”的实验。发现不同于实体接触，虚拟接触“信息茧房之外的世界”只会让情况更糟：虽然民主党人仅仅在自由的倾向上有小幅并不算显著的增长，但共和党人则急剧地倒向了更加保守和激烈的立场。</p>
-              <div class="folio-links" lang="en">
-                <a href="https://doi.org/10.1073/pnas.1804840115">Read the PNAS paper <span aria-hidden="true">↗</span></a>
-                <a href="./methods/#twitter-replication">Play the replication <span aria-hidden="true">→</span></a>
+              <p class="folio-text" data-l="en">This political communication study published in PNAS conducted an experiment in which Democratic and Republican voters were paid to follow Twitter bots aggregating media from the opposing party. Unlike offline contact, virtual exposure to the world outside one’s echo chamber made matters worse: Democrats showed only a small, statistically insignificant shift in a more liberal direction, whereas Republicans moved sharply toward more conservative and polarized positions.</p>
+              <p class="folio-text" data-l="zh">这篇发表在美国科学院院刊上的政治传播学研究，通过一个让民主和共和党选民分别在推特上关注对方党派“媒体集散机器人”的实验。发现不同于实体接触，虚拟接触“信息茧房之外的世界”只会让情况更糟：虽然民主党人仅仅在自由的倾向上有小幅并不算显著的增长，但共和党人则急剧地倒向了更加保守和激烈的立场。</p>
+              <div class="folio-links">
+                <a href="https://doi.org/10.1073/pnas.1804840115"><span data-l="en">Read the PNAS paper</span><span data-l="zh">阅读 PNAS 原文</span> <span aria-hidden="true">↗</span></a>
+                <a href="./methods/#twitter-replication"><span data-l="en">Play the replication</span><span data-l="zh">体验复现实验</span> <span aria-hidden="true">→</span></a>
               </div>
             </div>
           </li>
@@ -155,12 +191,13 @@
               <img src="./about/strauss.webp" width="168" height="168" alt="" loading="lazy" decoding="async">
             </div>
             <div class="folio-citation">
-              <h4 lang="en">What Is Liberal Education?</h4>
-              <p lang="en">Leo Strauss · 1959</p>
+              <h4><span data-l="en">What Is Liberal Education?</span><span data-l="zh">什么是自由教育？</span></h4>
+              <p><span data-l="en">Leo Strauss · 1959</span><span data-l="zh">列奥·施特劳斯 · 1959</span></p>
             </div>
             <div class="folio-note">
-              <p class="folio-text">施特劳斯1959年在芝大毕业典礼上的演讲。通识教育，一言以蔽之，即听伟大的心灵吵架，如此才有可能变得通达和有心。真正的知识是面对生活的能力，是如何更好地生活；（因此学习知识实际上也离不开生活。）</p>
-              <div class="folio-links" lang="en"><a href="https://ditext.com/strauss/liberal.html">Read Strauss’s address <span aria-hidden="true">↗</span></a></div>
+              <p class="folio-text" data-l="en">Leo Strauss’s 1959 graduation address at the University of Chicago. Liberal education, in a word, is listening to great minds argue—only in this way can one become discerning and attentive. Genuine knowledge is the capacity to meet life and to know how to live well; hence learning can never be separated from living.</p>
+              <p class="folio-text" data-l="zh">施特劳斯1959年在芝大毕业典礼上的演讲。通识教育，一言以蔽之，即听伟大的心灵吵架，如此才有可能变得通达和有心。真正的知识是面对生活的能力，是如何更好地生活；（因此学习知识实际上也离不开生活。）</p>
+              <div class="folio-links"><a href="https://ditext.com/strauss/liberal.html"><span data-l="en">Read Strauss’s address</span><span data-l="zh">阅读施特劳斯演讲</span> <span aria-hidden="true">↗</span></a></div>
             </div>
           </li>
           <li>
@@ -169,12 +206,13 @@
               <img src="./about/abbott.webp" width="168" height="168" alt="" loading="lazy" decoding="async">
             </div>
             <div class="folio-citation">
-              <h4 lang="en">The Aims of Education Address</h4>
-              <p lang="en">Andrew Abbott · 2002</p>
+              <h4><span data-l="en">The Aims of Education Address</span><span data-l="zh">教育的目的</span></h4>
+              <p><span data-l="en">Andrew Abbott · 2002</span><span data-l="zh">安德鲁·阿伯特 · 2002</span></p>
             </div>
             <div class="folio-note">
-              <p class="folio-text">阿伯特2002年在芝大开学典礼上的演讲。教育与收入没有因果关系，因为社会所需要的技能永远在迅速地变化；教育也不是培养综合认知能力最有效率的选择。教育不是你有什么，而是你是什么。教育是对感官的增强，是赋予事物以新的意义，是审美把握力：教育是使人在“每一个当下”意义上都比别人经历到更多的生活。同时，在大学里待着不意味着就受到了教育；透过无数训练经历的投射，我们最终才能抵达教育的状态。</p>
-              <div class="folio-links" lang="en"><a href="https://college.uchicago.edu/student-life/aims-education-address-2002-andrew-abbott">Read Abbott’s address <span aria-hidden="true">↗</span></a></div>
+              <p class="folio-text" data-l="en">Andrew Abbott’s 2002 Aims of Education address at the University of Chicago. Education has no causal link to income, because the skills society demands are always changing rapidly; nor is it the most efficient way to build general cognitive skills. Education is not something you have, but something you are. It is a heightening of the senses, the capacity to confer new meaning on experience, an aesthetic grasp—making it possible to live more life in every present moment. Yet simply spending time at a university does not mean one has been educated; we arrive at education only through the projection of countless moments of disciplined practice.</p>
+              <p class="folio-text" data-l="zh">阿伯特2002年在芝大开学典礼上的演讲。教育与收入没有因果关系，因为社会所需要的技能永远在迅速地变化；教育也不是培养综合认知能力最有效率的选择。教育不是你有什么，而是你是什么。教育是对感官的增强，是赋予事物以新的意义，是审美把握力：教育是使人在“每一个当下”意义上都比别人经历到更多的生活。同时，在大学里待着不意味着就受到了教育；透过无数训练经历的投射，我们最终才能抵达教育的状态。</p>
+              <div class="folio-links"><a href="https://college.uchicago.edu/student-life/aims-education-address-2002-andrew-abbott"><span data-l="en">Read Abbott’s address</span><span data-l="zh">阅读阿伯特演讲</span> <span aria-hidden="true">↗</span></a></div>
             </div>
           </li>
           <li>
@@ -183,12 +221,13 @@
               <img src="./about/lyons.webp" width="168" height="168" alt="" loading="lazy" decoding="async">
             </div>
             <div class="folio-citation">
-              <h4 lang="en">When Math Hurts: Math Anxiety Predicts Pain Network Activation in Anticipation of Doing Math</h4>
-              <p lang="en">Ian M. Lyons and Sian L. Beilock · 2012</p>
+              <h4><span data-l="en">When Math Hurts: Math Anxiety Predicts Pain Network Activation in Anticipation of Doing Math</span><span data-l="zh">当数学令人疼痛：数学焦虑预测做数学前的痛觉神经网络激活</span></h4>
+              <p><span data-l="en">Ian M. Lyons and Sian L. Beilock · 2012</span><span data-l="zh">伊恩·莱昂斯、希安·贝洛克 · 2012</span></p>
             </div>
             <div class="folio-note">
-              <p class="folio-text">神经科学家用fMRI证实了数学焦虑症的神经基础，即当预期到要面临数学问题时，数学焦虑程度越高的人，双侧背部岛叶的痛感神经活跃度越高。然而，这一联系只出现在做数学前，在做数学中则消失了。</p>
-              <div class="folio-links" lang="en"><a href="https://doi.org/10.1371/journal.pone.0048076">Read the PLOS ONE paper <span aria-hidden="true">↗</span></a></div>
+              <p class="folio-text" data-l="en">Using fMRI, neuroscientists established a neural basis for math anxiety: when anticipating an upcoming math task, people with higher math anxiety show stronger activation in pain-processing regions of the bilateral dorso-posterior insula. Crucially, this link appears only before doing math—once the person actually begins working on the problem, it disappears.</p>
+              <p class="folio-text" data-l="zh">神经科学家用fMRI证实了数学焦虑症的神经基础，即当预期到要面临数学问题时，数学焦虑程度越高的人，双侧背部岛叶的痛感神经活跃度越高。然而，这一联系只出现在做数学前，在做数学中则消失了。</p>
+              <div class="folio-links"><a href="https://doi.org/10.1371/journal.pone.0048076"><span data-l="en">Read the PLOS ONE paper</span><span data-l="zh">阅读 PLOS ONE 原文</span> <span aria-hidden="true">↗</span></a></div>
             </div>
           </li>
           <li>
@@ -197,12 +236,13 @@
               <img src="./about/quine.webp" width="168" height="168" alt="" loading="lazy" decoding="async">
             </div>
             <div class="folio-citation">
-              <h4 lang="en">Two Dogmas of Empiricism</h4>
-              <p lang="en">W. V. O. Quine · 1951</p>
+              <h4><span data-l="en">Two Dogmas of Empiricism</span><span data-l="zh">经验论的两个教条</span></h4>
+              <p><span data-l="en">W. V. O. Quine · 1951</span><span data-l="zh">威拉德·范·奥曼·奎因 · 1951</span></p>
             </div>
             <div class="folio-note">
-              <p class="folio-text">不知道是否理解准确，奎因这篇1951年的名著大概是在说，分析命题与综合命题之间没有根本的区别，不存在所谓完全脱离经验的纯粹的分析命题。句子与句子之间逻辑关联性的强度，归根结底还是没有句子和人之间关联性的强度大。不存在一个客观的逻辑世界，人类的心智本身还是有值得考察的神秘性和重要性。这样，逻辑实证主义的“意义的可证实性原则”就还是有缺陷的，形而上学和规范伦理学还是有希望的。</p>
-              <div class="folio-links" lang="en"><a href="https://www.jstor.org/stable/2181906">Read Quine’s essay <span aria-hidden="true">↗</span></a></div>
+              <p class="folio-text" data-l="en">I am not certain I have understood this accurately, but Quine’s landmark 1951 essay essentially argues that there is no fundamental boundary between analytic and synthetic truths—no purely analytic statement completely detached from experience. Ultimately, the strength of logical ties between sentences is weaker than the ties between sentences and human beings. There is no self-standing, objective realm of pure logic; the human mind retains a mystery and significance worth examining. Logical positivism’s verification principle of meaning is therefore flawed, leaving room and hope for metaphysics and normative ethics.</p>
+              <p class="folio-text" data-l="zh">不知道是否理解准确，奎因这篇1951年的名著大概是在说，分析命题与综合命题之间没有根本的区别，不存在所谓完全脱离经验的纯粹的分析命题。句子与句子之间逻辑关联性的强度，归根结底还是没有句子和人之间关联性的强度大。不存在一个客观的逻辑世界，人类的心智本身还是有值得考察的神秘性和重要性。这样，逻辑实证主义的“意义的可证实性原则”就还是有缺陷的，形而上学和规范伦理学还是有希望的。</p>
+              <div class="folio-links"><a href="https://www.jstor.org/stable/2181906"><span data-l="en">Read Quine’s essay</span><span data-l="zh">阅读奎因原文</span> <span aria-hidden="true">↗</span></a></div>
             </div>
           </li>
           <li>
@@ -211,12 +251,13 @@
               <img src="./about/calvino.webp" width="168" height="168" alt="" loading="lazy" decoding="async">
             </div>
             <div class="folio-citation">
-              <h4 lang="en">Why Read the Classics?</h4>
-              <p lang="en">Italo Calvino</p>
+              <h4><span data-l="en">Why Read the Classics?</span><span data-l="zh">为什么读经典</span></h4>
+              <p><span data-l="en">Italo Calvino</span><span data-l="zh">伊塔洛·卡尔维诺</span></p>
             </div>
             <div class="folio-note">
-              <p class="folio-text">卡尔维诺这样说：“经典”意味着这样的一个概念，它可以用来形容任何一本能够代表着宇宙的书，它是一种能和古代的护身符所相提并论的概念；属于你的“经典”是这样一本书，它让你不能对它无动于衷，帮你在一种构建与它的关系或是在反对它的过程中定义自我。 “经典”是一部将当下的喧嚣归于背景轻噪音的作品，然而经典也离不开这种背景音；“经典”亦是一种背景音，即使在与之完全不相容的当下也仍然存在着。</p>
-              <div class="folio-links" lang="en"><a href="https://www.penguin.co.uk/discover/articles/why-we-read-classics-italo-calvino">Read Calvino’s essay <span aria-hidden="true">↗</span></a></div>
+              <p class="folio-text" data-l="en">Calvino writes that a “classic” is a term equivalent to an ancient talisman, applicable to any book that comes to represent the whole universe. Your classic is a book to which you cannot remain indifferent, and which helps you define yourself in relation—or even in opposition—to it. A classic is a work that relegates the noise of the present to a background hum, which at the same time it cannot do without; it is also a work that persists as background noise even when a present wholly incompatible with it holds sway.</p>
+              <p class="folio-text" data-l="zh">卡尔维诺这样说：“经典”意味着这样的一个概念，它可以用来形容任何一本能够代表着宇宙的书，它是一种能和古代的护身符所相提并论的概念；属于你的“经典”是这样一本书，它让你不能对它无动于衷，帮你在一种构建与它的关系或是在反对它的过程中定义自我。 “经典”是一部将当下的喧嚣归于背景轻噪音的作品，然而经典也离不开这种背景音；“经典”亦是一种背景音，即使在与之完全不相容的当下也仍然存在着。</p>
+              <div class="folio-links"><a href="https://www.penguin.co.uk/discover/articles/why-we-read-classics-italo-calvino"><span data-l="en">Read Calvino’s essay</span><span data-l="zh">阅读卡尔维诺文章</span> <span aria-hidden="true">↗</span></a></div>
             </div>
           </li>
           <li>
@@ -225,29 +266,31 @@
               <img src="./about/eliot.webp" width="168" height="168" alt="" loading="lazy" decoding="async">
             </div>
             <div class="folio-citation">
-              <h4 lang="en">Tradition and the Individual Talent</h4>
-              <p lang="en">T. S. Eliot · 1919</p>
+              <h4><span data-l="en">Tradition and the Individual Talent</span><span data-l="zh">传统与个人才能</span></h4>
+              <p><span data-l="en">T. S. Eliot · 1919</span><span data-l="zh">T. S. 艾略特 · 1919</span></p>
             </div>
             <div class="folio-note">
-              <p class="folio-text">有许多地方是要自觉的（conscious），要思考的（deliberate）。实际上，下乘的诗人往往在应当自觉的地方不自觉，在不应当自觉的地方反而自觉。两重错误倾向于使他成为“个人的”。诗不是放纵感情，而是逃避感情，不是表现个性，而是逃避个性。自然，只有有个性和感情的人才会知道“要逃避这种东西”是什么意义。大多数人只在诗里鉴赏真挚的感情的表现，一部分人能鉴赏技巧的卓越。但很少有人知道什么时候有意义重大（significant）的感情的表现，这种感情的生命是在诗中，不是在诗人的历史中。艺术的感情是非个人的。诗人若不整个地把自己交付给他所从事的工作，就不能达到非个人的地步。他也不会知道应当做什么工作，除非他所生活于其中的不但是现在而且是过去的现刻，除非他所意识到的不是死的，而是早已活着的东西。</p>
-              <div class="folio-links" lang="en"><a href="https://tseliot.com/essays/tradition-and-the-individual-talent">Read Eliot’s essay <span aria-hidden="true">↗</span></a></div>
+              <p class="folio-text" data-l="en">There is a great deal, in the writing of poetry, which must be conscious and deliberate. In fact, the bad poet is usually unconscious where he ought to be conscious, and conscious where he ought to be unconscious. Both errors tend to make him “personal.” Poetry is not a turning loose of emotion, but an escape from emotion; it is not the expression of personality, but an escape from personality. But, of course, only those who have personality and emotions know what it means to want to escape from these things. There are many people who appreciate the expression of sincere emotion in verse, and there is a smaller number of people who can appreciate technical excellence. But very few know when there is an expression of significant emotion, emotion which has its life in the poem and not in the history of the poet. The emotion of art is impersonal. And the poet cannot reach this impersonality without surrendering himself wholly to the work to be done. And he is not likely to know what is to be done unless he lives in what is not merely the present, but the present moment of the past, unless he is conscious, not of what is dead, but of what is already living.</p>
+              <p class="folio-text" data-l="zh">有许多地方是要自觉的（conscious），要思考的（deliberate）。实际上，下乘的诗人往往在应当自觉的地方不自觉，在不应当自觉的地方反而自觉。两重错误倾向于使他成为“个人的”。诗不是放纵感情，而是逃避感情，不是表现个性，而是逃避个性。自然，只有有个性和感情的人才会知道“要逃避这种东西”是什么意义。大多数人只在诗里鉴赏真挚的感情的表现，一部分人能鉴赏技巧的卓越。但很少有人知道什么时候有意义重大（significant）的感情的表现，这种感情的生命是在诗中，不是在诗人的历史中。艺术的感情是非个人的。诗人若不整个地把自己交付给他所从事的工作，就不能达到非个人的地步。他也不会知道应当做什么工作，除非他所生活于其中的不但是现在而且是过去的现刻，除非他所意识到的不是死的，而是早已活着的东西。</p>
+              <div class="folio-links"><a href="https://tseliot.com/essays/tradition-and-the-individual-talent"><span data-l="en">Read Eliot’s essay</span><span data-l="zh">阅读艾略特原文</span> <span aria-hidden="true">↗</span></a></div>
             </div>
           </li>
         </ol>
       </section>
 
-      <section class="ack" id="acknowledgements" lang="zh-CN" aria-labelledby="ack-title">
+      <section class="ack" id="acknowledgements" aria-labelledby="ack-title">
         <header class="ack-header wrap">
-          <h3 id="ack-title">时间与命运</h3>
+          <h3 id="ack-title"><span data-l="en">Time and Fate</span><span data-l="zh">时间与命运</span></h3>
+          <p class="ack-note-en" data-l="en">Original Chinese pages from my 2024 undergraduate thesis acknowledgements. Click any page to open the PDF.</p>
         </header>
-        <div class="reel" aria-label="致谢原页，横向滚动">
+        <div class="reel" aria-label="Acknowledgements pages, scrolling horizontally" data-aria-en="Acknowledgements pages, scrolling horizontally" data-aria-zh="致谢原页，横向滚动">
           <div class="reel-track">
-            <a class="reel-frame" href="./files/acknowledgements-2024.pdf#page=1" target="_blank" rel="noopener"><img src="./about/ack/ack-1.webp" width="572" height="900" alt="致谢第 1 页" loading="lazy" decoding="async"></a>
-            <a class="reel-frame" href="./files/acknowledgements-2024.pdf#page=2" target="_blank" rel="noopener"><img src="./about/ack/ack-2.webp" width="572" height="900" alt="致谢第 2 页" loading="lazy" decoding="async"></a>
-            <a class="reel-frame" href="./files/acknowledgements-2024.pdf#page=3" target="_blank" rel="noopener"><img src="./about/ack/ack-3.webp" width="572" height="900" alt="致谢第 3 页" loading="lazy" decoding="async"></a>
-            <a class="reel-frame" href="./files/acknowledgements-2024.pdf#page=4" target="_blank" rel="noopener"><img src="./about/ack/ack-4.webp" width="572" height="900" alt="致谢第 4 页" loading="lazy" decoding="async"></a>
-            <a class="reel-frame" href="./files/acknowledgements-2024.pdf#page=5" target="_blank" rel="noopener"><img src="./about/ack/ack-5.webp" width="572" height="900" alt="致谢第 5 页" loading="lazy" decoding="async"></a>
-            <a class="reel-frame" href="./files/acknowledgements-2024.pdf#page=6" target="_blank" rel="noopener"><img src="./about/ack/ack-6.webp" width="572" height="900" alt="致谢第 6 页" loading="lazy" decoding="async"></a>
+            <a class="reel-frame" href="./files/acknowledgements-2024.pdf#page=1" target="_blank" rel="noopener"><img src="./about/ack/ack-1.webp" width="572" height="900" alt="Acknowledgements page 1" data-alt-en="Acknowledgements page 1" data-alt-zh="致谢第 1 页" loading="lazy" decoding="async"></a>
+            <a class="reel-frame" href="./files/acknowledgements-2024.pdf#page=2" target="_blank" rel="noopener"><img src="./about/ack/ack-2.webp" width="572" height="900" alt="Acknowledgements page 2" data-alt-en="Acknowledgements page 2" data-alt-zh="致谢第 2 页" loading="lazy" decoding="async"></a>
+            <a class="reel-frame" href="./files/acknowledgements-2024.pdf#page=3" target="_blank" rel="noopener"><img src="./about/ack/ack-3.webp" width="572" height="900" alt="Acknowledgements page 3" data-alt-en="Acknowledgements page 3" data-alt-zh="致谢第 3 页" loading="lazy" decoding="async"></a>
+            <a class="reel-frame" href="./files/acknowledgements-2024.pdf#page=4" target="_blank" rel="noopener"><img src="./about/ack/ack-4.webp" width="572" height="900" alt="Acknowledgements page 4" data-alt-en="Acknowledgements page 4" data-alt-zh="致谢第 4 页" loading="lazy" decoding="async"></a>
+            <a class="reel-frame" href="./files/acknowledgements-2024.pdf#page=5" target="_blank" rel="noopener"><img src="./about/ack/ack-5.webp" width="572" height="900" alt="Acknowledgements page 5" data-alt-en="Acknowledgements page 5" data-alt-zh="致谢第 5 页" loading="lazy" decoding="async"></a>
+            <a class="reel-frame" href="./files/acknowledgements-2024.pdf#page=6" target="_blank" rel="noopener"><img src="./about/ack/ack-6.webp" width="572" height="900" alt="Acknowledgements page 6" data-alt-en="Acknowledgements page 6" data-alt-zh="致谢第 6 页" loading="lazy" decoding="async"></a>
             <a class="reel-frame" href="./files/acknowledgements-2024.pdf#page=1" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><img src="./about/ack/ack-1.webp" width="572" height="900" alt="" loading="lazy" decoding="async"></a>
             <a class="reel-frame" href="./files/acknowledgements-2024.pdf#page=2" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><img src="./about/ack/ack-2.webp" width="572" height="900" alt="" loading="lazy" decoding="async"></a>
             <a class="reel-frame" href="./files/acknowledgements-2024.pdf#page=3" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><img src="./about/ack/ack-3.webp" width="572" height="900" alt="" loading="lazy" decoding="async"></a>
@@ -261,30 +304,35 @@
       <section class="cinema" id="research" aria-labelledby="research-title">
         <div class="wrap">
           <header class="cinema-heading">
-            <h2 id="research-title">Shared Data Infrastructure</h2>
-            <p>Research data, documentation, and sources.</p>
+            <h2 id="research-title"><span data-l="en">Shared Data Infrastructure</span><span data-l="zh">共享数据基础设施</span></h2>
+            <p><span data-l="en">Research data, documentation, and sources.</span><span data-l="zh">研究数据、说明文档与原始出处。</span></p>
           </header>
           <ul class="cinema-grid">
             <li><a class="screen screen-postwar" href="https://postwar-politics.jinming4869.chatgpt.site/">
               <span class="poster-window" aria-hidden="true"><span class="poster"></span></span>
-              <div class="screen-label"><h3>Postwar Politics <span aria-hidden="true">↗</span></h3><p>Political order, institutional change, and long-term legacies after civil war.</p></div>
+              <div class="screen-label">
+                <h3><span data-l="en">Postwar Politics</span><span data-l="zh">战后政治</span> <span aria-hidden="true">↗</span></h3>
+                <p><span data-l="en">Political order, institutional change, and long-term legacies after civil war.</span><span data-l="zh">内战后的政治秩序、制度变迁与长期遗产。</span></p>
+              </div>
             </a></li>
             <li><a class="screen screen-rebel" href="https://rebel-recruitment-research.jinming4869.chatgpt.site/">
               <span class="poster-window" aria-hidden="true"><span class="poster"></span></span>
-              <div class="screen-label"><h3>Rebel Recruitment Research <span aria-hidden="true">↗</span></h3><p>A research database on rebel recruitment, with sources and regional cases.</p></div>
+              <div class="screen-label">
+                <h3><span data-l="en">Rebel Recruitment Research</span><span data-l="zh">叛军征募研究</span> <span aria-hidden="true">↗</span></h3>
+                <p><span data-l="en">A research database on rebel recruitment, with sources and regional cases.</span><span data-l="zh">关于叛军征募的研究数据库，收录原始来源与地区案例。</span></p>
+              </div>
             </a></li>
           </ul>
         </div>
       </section>
 
-
       <section class="gallery-entry wrap" id="methods" aria-labelledby="gallery-entry-title">
         <div class="gallery-ticket">
           <div>
-            <h2 id="gallery-entry-title">The Craft of Discovery</h2>
-            <p>A reading guide to how social scientists build explanations and test them against evidence.</p>
+            <h2 id="gallery-entry-title"><span data-l="en">The Craft of Discovery</span><span data-l="zh">发现的手艺</span></h2>
+            <p><span data-l="en">A reading guide to how social scientists build explanations and test them against evidence.</span><span data-l="zh">一份关于社会科学家如何构建解释并用证据加以检验的阅读指南。</span></p>
           </div>
-          <a class="gallery-enter" href="./methods/">Explore the collection <span aria-hidden="true">→</span></a>
+          <a class="gallery-enter" href="./methods/"><span data-l="en">Explore the collection</span><span data-l="zh">进入合集</span> <span aria-hidden="true">→</span></a>
         </div>
       </section>
 
@@ -292,8 +340,8 @@
   </main>
 
   <footer class="wrap footer">
-    <span>JinMing He</span>
-    <a href="#home">Back to top <span aria-hidden="true">↑</span></a>
+    <span><span data-l="en">JinMing He</span><span data-l="zh">何锦明</span></span>
+    <a href="#home"><span data-l="en">Back to top</span><span data-l="zh">回到顶部</span> <span aria-hidden="true">↑</span></a>
   </footer>
 </body>
 </html>

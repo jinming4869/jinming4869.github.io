@@ -10,7 +10,7 @@
 .model-parameters { margin: 0; }
 .model-parameters > div { padding-block: .95rem; border-bottom: 1px solid var(--line); }
 .model-parameters dt { font-weight: 600; }
-.model-parameters dt span { margin-inline-start: .4rem; color: var(--muted); font-size: .81rem; font-weight: 400; }
+.model-parameters dt span:not([data-l]) { margin-inline-start: .4rem; color: var(--muted); font-size: .81rem; font-weight: 400; }
 .model-parameters dd { margin: .25rem 0 0; color: var(--muted); }
 .model-guide p { margin-top: .8rem; color: var(--muted); line-height: 1.85; }
 .model-guide kbd { padding: .08rem .26rem; border: 1px solid var(--line); border-radius: .2em; color: var(--text); }

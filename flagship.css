@@ -61,4 +61,13 @@
 .flagship-intro-grid .flagship-lede { margin: 0; }
 .flagship-intro-grid .flagship-figure { margin: 0; }
 .welcome .flagship-intro .statute-links { margin-top: 1.1rem; }
+.film-note-en { margin-top: .55rem; color: var(--muted); font-size: .8rem; line-height: 1.45; }
+:root[data-lang="zh"] .flagship-label .kicker,
+:root[data-lang="zh"] .welcome .tiles-heading { letter-spacing: .2em; text-transform: none; }
+:root[data-lang="zh"] .welcome .flagship-title h2 {
+  font-family: "Songti SC", "STSong", "Noto Serif CJK SC", SimSun, serif;
+  font-size: clamp(1.75rem, 3.8vw, 2.75rem);
+  line-height: 1.22;
+  letter-spacing: .01em;
+}
 @media (max-width: 760px) { .flagship-intro-grid { grid-template-columns: minmax(0, 1fr); } }

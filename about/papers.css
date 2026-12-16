@@ -96,3 +96,29 @@
   .reel { overflow-x: auto; } .reel-track { animation: none; }
   .reel-frame[aria-hidden="true"] { display: none; }
 }
+:root[data-lang="en"] .paper-folio,
+:root[data-lang="en"] .ack {
+  --folio-serif: var(--serif);
+}
+:root[data-lang="en"] .folio-heading h3,
+:root[data-lang="en"] .ack-header h3 {
+  font-family: var(--display);
+  letter-spacing: -.02em;
+  line-height: 1.02;
+}
+:root[data-lang="en"] .folio-text {
+  font: .97rem/1.76 var(--serif);
+}
+:root[data-lang="zh"] .folio-header figcaption {
+  font-style: normal;
+}
+:root[data-lang="zh"] .folio-citation h4 {
+  font-family: "Songti SC", "STSong", "Noto Serif CJK SC", SimSun, serif;
+  line-height: 1.38;
+}
+.ack-note-en {
+  margin-top: .45rem;
+  color: var(--muted);
+  font-size: .88rem;
+  line-height: 1.55;
+}

@@ -1,5 +1,9 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="dark" data-lang="en"
+  data-title-en="An Agent-Based Model of Party Polarization · JinMing He"
+  data-title-zh="政党极化的主体模拟 · 何锦明"
+  data-desc-en="A NetLogo simulation of how primary pressure and voter socialization can shape partisan blocs."
+  data-desc-zh="何锦明的 NetLogo 主体模拟，探索初选压力与选民社会化如何塑造党派阵营。">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -16,59 +20,91 @@
   <meta name="twitter:card" content="summary_large_image">
   <title>An Agent-Based Model of Party Polarization · JinMing He</title>
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <script src="../../lang.js"></script>
   <script src="../../theme.js"></script>
   <link rel="stylesheet" href="../../site.css">
   <link rel="stylesheet" href="../../reading/reading.css">
   <link rel="stylesheet" href="./model.css">
 </head>
 <body class="reading-page">
-  <a class="skip-link" href="#model">Skip to the model</a>
-  <button class="theme-toggle" id="theme-toggle" type="button" hidden><span class="theme-label">Light mode</span></button>
+  <a class="skip-link" href="#model"><span data-l="en">Skip to the model</span><span data-l="zh">跳到模型介绍</span></a>
+  <div class="site-controls">
+    <button class="lang-toggle" id="lang-toggle" type="button" hidden><span class="lang-label">中文</span></button>
+    <button class="theme-toggle" id="theme-toggle" type="button" hidden><span class="theme-label">Light mode</span></button>
+  </div>
   <header class="profile-header">
     <div class="wrap header-inner">
-      <a class="brand" href="../../" lang="en">JinMing He</a>
-      <nav aria-label="Site navigation">
+      <a class="brand" href="../../"><span data-l="en">JinMing He</span><span data-l="zh">何锦明</span></a>
+      <nav aria-label="Site navigation" data-aria-en="Site navigation" data-aria-zh="站内导航">
         <ul class="profile-nav">
-          <li><a href="../../">Home</a></li>
-          <li><a href="../../methods/">The Craft of Discovery</a></li>
-          <li><a href="../../reading/">Reading Notes</a></li>
+          <li><a href="../../"><span data-l="en">Home</span><span data-l="zh">首页</span></a></li>
+          <li><a href="../../methods/"><span data-l="en">The Craft of Discovery</span><span data-l="zh">发现的手艺</span></a></li>
+          <li><a href="../../reading/"><span data-l="en">Reading Notes</span><span data-l="zh">阅读笔记</span></a></li>
         </ul>
       </nav>
     </div>
   </header>
 
   <main class="reading-wrap note-article model-page" id="model">
-    <a class="note-back" href="../../methods/#studies"><span aria-hidden="true">←</span> Studies Portfolio</a>
+    <a class="note-back" href="../../methods/#studies"><span aria-hidden="true">←</span> <span data-l="en">Studies Portfolio</span><span data-l="zh">习作</span></a>
     <header class="article-heading">
-      <p class="model-type">Modeling study <span aria-hidden="true">·</span> NetLogo 7.0.3</p>
-      <h1>An Agent-Based Model of Party Polarization</h1>
-      <p class="model-intro">Party leaders seek support from ordinary voters while responding to activists within their parties. Voters who consistently support a party gradually move closer to its leader's positions. This model simulates 2,000 voters in a two-dimensional ideological space to explore how these mechanisms shape party competition and the formation of partisan blocs.</p>
+      <p class="model-type"><span data-l="en">Modeling study</span><span data-l="zh">建模习作</span> <span aria-hidden="true">·</span> NetLogo 7.0.3</p>
+      <h1><span data-l="en">An Agent-Based Model of Party Polarization</span><span data-l="zh">政党极化的主体模拟</span></h1>
+      <p class="model-intro">
+        <span data-l="en">Party leaders seek support from ordinary voters while responding to activists within their parties. Voters who consistently support a party gradually move closer to its leader’s positions. This model simulates 2,000 voters in a two-dimensional ideological space to explore how these mechanisms shape party competition and the formation of partisan blocs.</span>
+        <span data-l="zh">政党领袖既要争取普通选民，也要回应党内积极分子。长期支持某一政党的选民又会逐渐向该党领袖的立场靠近。这个模型用二维意识形态空间里的 2,000 名选民，探索这两种机制如何共同塑造政党竞争与阵营分化。</span>
+      </p>
       <div class="model-actions">
-        <a class="model-download" href="./party-polarization.nlogox" download>Download the NetLogo model <span aria-hidden="true">↓</span></a>
-        <a href="./model-brief.pdf" type="application/pdf">Read the model brief <span aria-hidden="true">↗</span></a>
-        <a href="https://netlogoweb.org/launch">Open NetLogo Web <span aria-hidden="true">↗</span></a>
+        <a class="model-download" href="./party-polarization.nlogox" download><span data-l="en">Download the NetLogo model</span><span data-l="zh">下载 NetLogo 模型</span> <span aria-hidden="true">↓</span></a>
+        <a href="./model-brief.pdf" type="application/pdf"><span data-l="en">Read the model brief</span><span data-l="zh">阅读模型说明</span> <span aria-hidden="true">↗</span></a>
+        <a href="https://netlogoweb.org/launch"><span data-l="en">Open NetLogo Web</span><span data-l="zh">打开 NetLogo Web</span> <span aria-hidden="true">↗</span></a>
       </div>
     </header>
 
     <section class="model-section" aria-labelledby="parameters">
-      <h2 id="parameters">Parameters you can adjust</h2>
+      <h2 id="parameters"><span data-l="en">Parameters you can adjust</span><span data-l="zh">可以调整的参数</span></h2>
       <dl class="model-parameters">
-        <div><dt>Primary pressure</dt><dd>Changes how much weight party leaders give activists when updating their positions. The default is 0.3.</dd></div>
-        <div><dt>Voter socialization</dt><dd>Changes how quickly long-term supporters move toward their party leader's position. The default is 0.3.</dd></div>
-        <div><dt>Parties and activist share</dt><dd>The model can run with two to five parties. It defaults to three parties and a 10% activist share.</dd></div>
+        <div>
+          <dt><span data-l="en">Primary pressure</span><span data-l="zh">初选压力</span></dt>
+          <dd>
+            <span data-l="en">Changes how much weight party leaders give activists when updating their positions. The default is 0.3.</span>
+            <span data-l="zh">改变党内积极分子在政党领袖调整立场时的权重。默认 0.3。</span>
+          </dd>
+        </div>
+        <div>
+          <dt><span data-l="en">Voter socialization</span><span data-l="zh">选民社会化</span></dt>
+          <dd>
+            <span data-l="en">Changes how quickly long-term supporters move toward their party leader’s position. The default is 0.3.</span>
+            <span data-l="zh">改变长期支持者向党领袖立场靠近的速度。默认 0.3。</span>
+          </dd>
+        </div>
+        <div>
+          <dt><span data-l="en">Parties and activist share</span><span data-l="zh">政党数量与积极分子比例</span></dt>
+          <dd>
+            <span data-l="en">The model can run with two to five parties. It defaults to three parties and a 10% activist share.</span>
+            <span data-l="zh">政党数可在 2 至 5 之间调整。默认 3 个党，积极分子比例为 10%。</span>
+          </dd>
+        </div>
       </dl>
     </section>
 
     <section class="model-section model-guide" aria-labelledby="run-model">
-      <h2 id="run-model">Run the model</h2>
-      <p>Download the file and open it in NetLogo Web using <kbd>Upload a Model</kbd>, or use NetLogo 7.0.3 on desktop. Select <kbd>setup</kbd> to initialize the model, then <kbd>go</kbd> to run it.</p>
-      <p>Change a parameter and initialize the model again to compare the distance between party leaders, variation within parties, and separation between partisan blocs.</p>
-      <p>This is a theoretical demonstration. The brief documents the mechanism and preliminary observations. A systematic parameter sweep remains to be done.</p>
+      <h2 id="run-model"><span data-l="en">Run the model</span><span data-l="zh">如何运行</span></h2>
+      <div data-l="en">
+        <p>Download the file and open it in NetLogo Web using <kbd>Upload a Model</kbd>, or use NetLogo 7.0.3 on desktop. Select <kbd>setup</kbd> to initialize the model, then <kbd>go</kbd> to run it.</p>
+        <p>Change a parameter and initialize the model again to compare the distance between party leaders, variation within parties, and separation between partisan blocs.</p>
+        <p>This is a theoretical demonstration. The brief documents the mechanism and preliminary observations. A systematic parameter sweep remains to be done.</p>
+      </div>
+      <div data-l="zh">
+        <p>下载模型后，可在 NetLogo Web 中选择 <kbd>Upload a Model</kbd> 打开文件，也可以用 NetLogo 7.0.3 桌面版。点击 <kbd>setup</kbd> 初始化，再点击 <kbd>go</kbd> 开始运行。</p>
+        <p>改变参数后重新初始化，可以比较政党领袖距离、党内离散度与阵营分离的变化。</p>
+        <p>这是一个理论演示。随附说明记录了机制和初步观察，系统性的参数扫描尚未完成。</p>
+      </div>
     </section>
   </main>
   <footer class="reading-wrap footer">
-    <span lang="en">JinMing He</span>
-    <a href="../../methods/#studies">Back to Studies Portfolio</a>
+    <span><span data-l="en">JinMing He</span><span data-l="zh">何锦明</span></span>
+    <a href="../../methods/#studies"><span data-l="en">Back to Studies Portfolio</span><span data-l="zh">返回习作</span></a>
   </footer>
 </body>
 </html>

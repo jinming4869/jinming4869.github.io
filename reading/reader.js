@@ -11,9 +11,11 @@
   const speedValue = document.getElementById('reader-speed-value');
   const article = document.getElementById('note-article');
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const isZh = () => document.documentElement.dataset.lang === 'zh';
   let frame = 0;
   let previousTime;
   let targetTop;
+  let playing = false;
 
   function readingBounds() {
     const pageTop = window.scrollY;
@@ -39,12 +41,19 @@
   function syncSpeed() {
     const value = String(speed.valueAsNumber) + ' px/s';
     if (speedValue) speedValue.value = value;
-    speed.setAttribute('aria-valuetext', speed.value + ' pixels per second');
+    speed.setAttribute(
+      'aria-valuetext',
+      isZh() ? `每秒 ${speed.value} 像素` : `${speed.value} pixels per second`
+    );
   }
 
   function setPlaying(active) {
+    playing = active;
     play.setAttribute('aria-pressed', String(active));
-    play.setAttribute('aria-label', active ? 'Pause auto-scroll' : 'Start auto-scroll');
+    play.setAttribute(
+      'aria-label',
+      isZh() ? (active ? '暂停自动滚动' : '开始自动滚动') : (active ? 'Pause auto-scroll' : 'Start auto-scroll')
+    );
   }
 
   function pause() {
@@ -120,6 +129,11 @@
   });
   window.addEventListener('pagehide', pause);
   window.addEventListener('hashchange', pause);
+  window.addEventListener('site:langchange', () => {
+    setPlaying(playing);
+    syncSpeed();
+    showProgress();
+  });
 
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) pause();

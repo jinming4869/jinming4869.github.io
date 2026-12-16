@@ -1,5 +1,9 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="dark" data-lang="en"
+  data-title-en="McDonald’s China in Chinese Online Media · JinMing He"
+  data-title-zh="麦当劳中国的中文网络形象 · 何锦明"
+  data-desc-en="A pilot text corpus on McDonald’s China, with a manual review of automated coding."
+  data-desc-zh="从人工筛选的网址出发，把中文新闻、机构发布和公开社交内容整理成一份可编码的文本语料，再用人工标注检查自动编码在哪些维度容易出错。">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -16,81 +20,124 @@
   <meta name="twitter:card" content="summary_large_image">
   <title>McDonald’s China in Chinese Online Media · JinMing He</title>
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <script src="../../lang.js"></script>
   <script src="../../theme.js"></script>
   <link rel="stylesheet" href="../../site.css">
   <link rel="stylesheet" href="../../reading/reading.css">
   <link rel="stylesheet" href="../data-work.css">
 </head>
 <body class="reading-page">
-  <a class="skip-link" href="#project">Skip to the project</a>
-  <button class="theme-toggle" id="theme-toggle" type="button" hidden><span class="theme-label">Light mode</span></button>
+  <a class="skip-link" href="#project"><span data-l="en">Skip to the project</span><span data-l="zh">跳到项目详情</span></a>
+  <div class="site-controls">
+    <button class="lang-toggle" id="lang-toggle" type="button" hidden><span class="lang-label">中文</span></button>
+    <button class="theme-toggle" id="theme-toggle" type="button" hidden><span class="theme-label">Light mode</span></button>
+  </div>
   <header class="profile-header">
     <div class="wrap header-inner">
-      <a class="brand" href="../../" lang="en">JinMing He</a>
-      <nav aria-label="Site navigation">
+      <a class="brand" href="../../"><span data-l="en">JinMing He</span><span data-l="zh">何锦明</span></a>
+      <nav aria-label="Site navigation" data-aria-en="Site navigation" data-aria-zh="站内导航">
         <ul class="profile-nav">
-          <li><a href="../../">Home</a></li>
-          <li><a href="../../methods/">The Craft of Discovery</a></li>
-          <li><a href="../../reading/">Reading Notes</a></li>
+          <li><a href="../../"><span data-l="en">Home</span><span data-l="zh">首页</span></a></li>
+          <li><a href="../../methods/"><span data-l="en">The Craft of Discovery</span><span data-l="zh">发现的手艺</span></a></li>
+          <li><a href="../../reading/"><span data-l="en">Reading Notes</span><span data-l="zh">阅读笔记</span></a></li>
         </ul>
       </nav>
     </div>
   </header>
   <main class="reading-wrap note-article" id="project">
-    <a class="note-back" href="../../methods/#studies"><span aria-hidden="true">←</span> Studies Portfolio</a>
+    <a class="note-back" href="../../methods/#studies"><span aria-hidden="true">←</span> <span data-l="en">Studies Portfolio</span><span data-l="zh">习作</span></a>
     <header class="article-heading data-heading">
-      <p class="project-kind">Data study · Text analysis</p>
-      <h1>McDonald’s China in Chinese Online Media</h1>
-      <p class="project-intro">A pilot corpus built from a hand-picked set of Chinese news articles, institutional and brand releases, and public social media posts. A manual review identifies which categories the automated coding handles well and which need clearer rules.</p>
+      <p class="project-kind"><span data-l="en">Data study · Text analysis</span><span data-l="zh">数据习作 · 文本分析</span></p>
+      <h1><span data-l="en">McDonald’s China in Chinese Online Media</span><span data-l="zh">麦当劳中国的中文网络形象</span></h1>
+      <p class="project-intro">
+        <span data-l="en">A pilot corpus built from a hand-picked set of Chinese news articles, institutional and brand releases, and public social media posts. A manual review identifies which categories the automated coding handles well and which need clearer rules.</span>
+        <span data-l="zh">从人工筛选的网址出发，把中文新闻、机构发布和公开社交内容整理成一份可编码的文本语料，再用人工标注检查自动编码在哪些维度容易出错。</span>
+      </p>
       <div class="data-actions">
-        <a href="./project-brief.pdf">Read the project brief (PDF)</a>
-        <a href="./public-aggregates.csv" download>Download topic totals (CSV)</a>
-        <a href="./human-review.csv" download>Download the manual review (CSV)</a>
+        <a href="./project-brief.pdf"><span data-l="en">Read the project brief (PDF)</span><span data-l="zh">阅读项目简报（PDF）</span></a>
+        <a href="./public-aggregates.csv" download><span data-l="en">Download topic totals (CSV)</span><span data-l="zh">下载议题汇总（CSV）</span></a>
+        <a href="./human-review.csv" download><span data-l="en">Download the manual review (CSV)</span><span data-l="zh">下载人工复核汇总（CSV）</span></a>
       </div>
     </header>
-    <dl class="data-stats" aria-label="Record counts before and after cleaning">
-      <div><dt>Original records</dt><dd>23</dd></div>
-      <div><dt>After deduplication</dt><dd>21</dd></div>
-      <div><dt>Included in analysis</dt><dd>17</dd></div>
+    <dl class="data-stats" aria-label="Record counts before and after cleaning" data-aria-en="Record counts before and after cleaning" data-aria-zh="清洗前后的记录数">
+      <div><dt><span data-l="en">Original records</span><span data-l="zh">原始记录</span></dt><dd>23</dd></div>
+      <div><dt><span data-l="en">After deduplication</span><span data-l="zh">去重后</span></dt><dd>21</dd></div>
+      <div><dt><span data-l="en">Included in analysis</span><span data-l="zh">纳入分析</span></dt><dd>17</dd></div>
     </dl>
     <section class="data-section" aria-labelledby="text-workflow">
-      <h2 id="text-workflow">From web pages to a corpus</h2>
+      <h2 id="text-workflow"><span data-l="en">From web pages to a corpus</span><span data-l="zh">从网页到可分析语料</span></h2>
       <dl class="data-steps">
-        <div><dt>Collection and extraction</dt><dd>Start with a manually curated list of URLs. Use Python to extract the text, source, date, and other fields.</dd></div>
-        <div><dt>Cleaning and deduplication</dt><dd>Identify duplicates by URL, title and source, and text hash. Check text length and date fields. The final sample contains 10 news articles, six institutional or brand releases, and one public social media post.</dd></div>
-        <div><dt>Coding and review</dt><dd>Give a language model a fixed set of fields and labels. Compare its output with five manually coded records, and report agreement separately for each dimension.</dd></div>
+        <div>
+          <dt><span data-l="en">Collection and extraction</span><span data-l="zh">搜集与抽取</span></dt>
+          <dd>
+            <span data-l="en">Start with a manually curated list of URLs. Use Python to extract the text, source, date, and other fields.</span>
+            <span data-l="zh">人工整理网址，再用 Python 提取正文、来源和日期等字段。</span>
+          </dd>
+        </div>
+        <div>
+          <dt><span data-l="en">Cleaning and deduplication</span><span data-l="zh">清洗与去重</span></dt>
+          <dd>
+            <span data-l="en">Identify duplicates by URL, title and source, and text hash. Check text length and date fields. The final sample contains 10 news articles, six institutional or brand releases, and one public social media post.</span>
+            <span data-l="zh">按网址、标题与来源的组合及正文哈希识别重复，并检查正文长度和日期字段。最终样本有新闻 10 条、机构或品牌发布 6 条、公开社交内容 1 条。</span>
+          </dd>
+        </div>
+        <div>
+          <dt><span data-l="en">Coding and review</span><span data-l="zh">编码与复核</span></dt>
+          <dd>
+            <span data-l="en">Give a language model a fixed set of fields and labels. Compare its output with five manually coded records, and report agreement separately for each dimension.</span>
+            <span data-l="zh">给语言模型规定输出字段和标签类别，再与 5 条人工编码对照，分开记录每个维度的一致情况。</span>
+          </dd>
+        </div>
       </dl>
     </section>
     <section class="data-section" aria-labelledby="text-review">
-      <h2 id="text-review">What the manual review found</h2>
+      <h2 id="text-review"><span data-l="en">What the manual review found</span><span data-l="zh">人工复核发现</span></h2>
       <div class="table-scroll">
-        <table class="data-table" aria-label="Agreement between manual and automated coding">
-          <thead><tr><th scope="col">Topic</th><th scope="col">Sentiment</th><th scope="col">Boundary type</th><th scope="col">Risk level</th></tr></thead>
+        <table class="data-table" aria-label="Agreement between manual and automated coding" data-aria-en="Agreement between manual and automated coding" data-aria-zh="人工与模型编码一致条数">
+          <thead>
+            <tr>
+              <th scope="col"><span data-l="en">Topic</span><span data-l="zh">议题</span></th>
+              <th scope="col"><span data-l="en">Sentiment</span><span data-l="zh">情绪</span></th>
+              <th scope="col"><span data-l="en">Boundary type</span><span data-l="zh">边界类型</span></th>
+              <th scope="col"><span data-l="en">Risk level</span><span data-l="zh">风险等级</span></th>
+            </tr>
+          </thead>
           <tbody><tr><td>5 / 5</td><td>3 / 5</td><td>1 / 5</td><td>4 / 5</td></tr></tbody>
         </table>
       </div>
-      <p>Agreement was lowest for boundary type. The next round should clarify those labels and expand the manual review. The cleaning step checks whether dates can be parsed. Sampling within a fixed period would also require excluding records outside that period.</p>
+      <p>
+        <span data-l="en">Agreement was lowest for boundary type. The next round should clarify those labels and expand the manual review. The cleaning step checks whether dates can be parsed. Sampling within a fixed period would also require excluding records outside that period.</span>
+        <span data-l="zh">边界类型的一致度最低，提示下一轮应该先明确这类标签的判定规则、补充人工复核。现有清洗检查了日期能否解析，严格按时间窗口抽样还需要另行筛除窗外记录。</span>
+      </p>
     </section>
     <section class="data-section" aria-labelledby="text-charts">
-      <h2 id="text-charts">Topics in the sample</h2>
+      <h2 id="text-charts"><span data-l="en">Topics in the sample</span><span data-l="zh">样本议题分布</span></h2>
       <div class="table-scroll">
         <table class="data-table" aria-labelledby="text-charts">
-          <thead><tr><th scope="col">Topic</th><th scope="col">Records</th></tr></thead>
+          <thead>
+            <tr>
+              <th scope="col"><span data-l="en">Topic</span><span data-l="zh">议题</span></th>
+              <th scope="col"><span data-l="en">Records</span><span data-l="zh">记录数</span></th>
+            </tr>
+          </thead>
           <tbody>
-            <tr><th scope="row">Public welfare and the environment</th><td>5</td></tr>
-            <tr><th scope="row">Food safety</th><td>4</td></tr>
-            <tr><th scope="row">Long-term investment</th><td>4</td></tr>
-            <tr><th scope="row">Employment</th><td>3</td></tr>
-            <tr><th scope="row">Other</th><td>1</td></tr>
+            <tr><th scope="row"><span data-l="en">Public welfare and the environment</span><span data-l="zh">公益与环境</span></th><td>5</td></tr>
+            <tr><th scope="row"><span data-l="en">Food safety</span><span data-l="zh">食品安全</span></th><td>4</td></tr>
+            <tr><th scope="row"><span data-l="en">Long-term investment</span><span data-l="zh">长期投资</span></th><td>4</td></tr>
+            <tr><th scope="row"><span data-l="en">Employment</span><span data-l="zh">就业</span></th><td>3</td></tr>
+            <tr><th scope="row"><span data-l="en">Other</span><span data-l="zh">其他</span></th><td>1</td></tr>
           </tbody>
         </table>
       </div>
-      <p>These 17 records demonstrate the preparation and coding workflow. The sample has limited representativeness.</p>
+      <p>
+        <span data-l="en">These 17 records demonstrate the preparation and coding workflow. The sample has limited representativeness.</span>
+        <span data-l="zh">计数反映这 17 条试验语料的构成。样本用来演示整理与编码流程，代表性有限。</span>
+      </p>
     </section>
   </main>
   <footer class="reading-wrap footer">
-    <span lang="en">JinMing He</span>
-    <a href="../../methods/#studies">Back to Studies Portfolio</a>
+    <span><span data-l="en">JinMing He</span><span data-l="zh">何锦明</span></span>
+    <a href="../../methods/#studies"><span data-l="en">Back to Studies Portfolio</span><span data-l="zh">返回习作</span></a>
   </footer>
 </body>
 </html>

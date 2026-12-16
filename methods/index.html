@@ -1,5 +1,9 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="dark" data-lang="en"
+  data-title-en="The Craft of Discovery · JinMing He"
+  data-title-zh="发现的手艺 · 何锦明"
+  data-desc-en="A reading guide to the philosophy of social science and the credibility revolution, with two playable research replications."
+  data-desc-zh="社会科学哲学与可信度革命阅读指南，附两项可交互体验的实证复现练习。">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -16,6 +20,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <title>The Craft of Discovery · JinMing He</title>
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <script src="../lang.js"></script>
   <script src="../theme.js"></script>
   <link rel="stylesheet" href="../site.css">
   <link rel="stylesheet" href="./gallery.css">
@@ -25,158 +30,164 @@
   <script src="./twitter-replication.js" defer></script>
 </head>
 <body class="gallery">
-  <a class="skip-link" href="#gallery-main">Skip to main content</a>
-  <button class="theme-toggle" id="theme-toggle" type="button" hidden><span class="theme-label">Light mode</span></button>
+  <a class="skip-link" href="#gallery-main"><span data-l="en">Skip to main content</span><span data-l="zh">跳到正文</span></a>
+  <div class="site-controls">
+    <button class="lang-toggle" id="lang-toggle" type="button" hidden><span class="lang-label">中文</span></button>
+    <button class="theme-toggle" id="theme-toggle" type="button" hidden><span class="theme-label">Light mode</span></button>
+  </div>
   <header class="profile-header">
     <div class="wrap header-inner">
-      <a class="brand" href="../">JinMing He</a>
-      <nav aria-label="Site navigation"><ul class="profile-nav">
-        <li><a href="../">Home</a></li>
-        <li><a href="../#research">Data Infrastructure</a></li>
-        <li><a href="./" aria-current="page">Discovery</a></li>
-        <li><a href="../reading/">Reading Notes</a></li>
+      <a class="brand" href="../"><span data-l="en">JinMing He</span><span data-l="zh">何锦明</span></a>
+      <nav aria-label="Site navigation" data-aria-en="Site navigation" data-aria-zh="站内导航"><ul class="profile-nav">
+        <li><a href="../"><span data-l="en">Home</span><span data-l="zh">首页</span></a></li>
+        <li><a href="../#research"><span data-l="en">Data Infrastructure</span><span data-l="zh">数据共享</span></a></li>
+        <li><a href="./" aria-current="page"><span data-l="en">Discovery</span><span data-l="zh">发现的手艺</span></a></li>
+        <li><a href="../reading/"><span data-l="en">Reading Notes</span><span data-l="zh">阅读笔记</span></a></li>
       </ul></nav>
     </div>
   </header>
   <main class="gallery-wrap" id="gallery-main">
     <header class="gallery-mast">
       <div class="mast-copy">
-        <h1>The Craft of<br> Discovery</h1>
-        <p>A reading guide to building explanations and testing them against evidence.</p>
-        <nav class="gallery-map" aria-label="Reading routes">
-          <a href="#philosophy">Philosophy of Social Science <span aria-hidden="true">↓</span></a>
-          <a href="#practice">The Credibility Revolution <span aria-hidden="true">↓</span></a>
+        <h1><span data-l="en">The Craft of<br> Discovery</span><span data-l="zh">发现的手艺</span></h1>
+        <p><span data-l="en">A reading guide to building explanations and testing them against evidence.</span><span data-l="zh">一份关于构建社会科学解释并用证据加以检验的阅读指南。</span></p>
+        <nav class="gallery-map" aria-label="Reading routes" data-aria-en="Reading routes" data-aria-zh="阅读路线">
+          <a href="#philosophy"><span data-l="en">Philosophy of Social Science</span><span data-l="zh">社会科学哲学</span> <span aria-hidden="true">↓</span></a>
+          <a href="#practice"><span data-l="en">The Credibility Revolution</span><span data-l="zh">可信度革命</span> <span aria-hidden="true">↓</span></a>
         </nav>
       </div>
       <img class="mast-image" src="./discovery-still.webp" width="1200" height="800" alt="" fetchpriority="high">
     </header>
 
     <section class="gallery-room" id="philosophy" aria-labelledby="philosophy-title">
-      <header><h2 id="philosophy-title">Philosophy of Social Science</h2></header>
+      <header><h2 id="philosophy-title"><span data-l="en">Philosophy of Social Science</span><span data-l="zh">社会科学哲学</span></h2></header>
       <div class="room-content">
-        <p class="room-intro">Good research starts by asking what would change our minds. Turn an observation into rival explanations, define what each concept would look like in the evidence, and ask whether the cases can be compared on those terms. A causal diagram makes the assumptions explicit. A close look at how the records were made tells us which of those assumptions we can actually assess.</p>
+        <p class="room-intro"><span data-l="en">Good research starts by asking what would change our minds. Turn an observation into rival explanations, define what each concept would look like in the evidence, and ask whether the cases can be compared on those terms. A causal diagram makes the assumptions explicit. A close look at how the records were made tells us which of those assumptions we can actually assess.</span><span data-l="zh">好的研究始于追问：什么证据会改变我们的想法？把一条观察转化成相互竞争的解释，界定每个概念在证据里应呈现什么形态，并检验各案例能否在同一口径下比较。因果图让隐含假设显露出来，而细查原始记录的生成过程，则告诉我们哪些假设真正经得起检验。</span></p>
         <ul class="cluster-list">
-          <li><span>Questions and evidence</span><p><a href="https://book.douban.com/subject/2227952/">Methods of Discovery</a> <span aria-hidden="true">/</span> <a href="https://book.douban.com/subject/36304482/">Laboratory Life</a></p></li>
-          <li><span>Concepts and comparison</span><p><a href="https://book.douban.com/subject/2912510/">Social Science Concepts</a> <span aria-hidden="true">/</span> <a href="https://book.douban.com/subject/3281673/">Logic of Comparative Social Inquiry</a></p></li>
-          <li><span>Causality and models</span><p><a href="https://book.douban.com/subject/3677371/">Causality</a> <span aria-hidden="true">/</span> <a href="https://book.douban.com/subject/30188932/">The Model Thinker</a></p></li>
+          <li><span><span data-l="en">Questions and evidence</span><span data-l="zh">问题与证据</span></span><p><a href="https://book.douban.com/subject/2227952/"><span data-l="en">Methods of Discovery</span><span data-l="zh">发现的方法</span></a> <span aria-hidden="true">/</span> <a href="https://book.douban.com/subject/36304482/"><span data-l="en">Laboratory Life</span><span data-l="zh">实验室生活</span></a></p></li>
+          <li><span><span data-l="en">Concepts and comparison</span><span data-l="zh">概念与比较</span></span><p><a href="https://book.douban.com/subject/2912510/"><span data-l="en">Social Science Concepts</span><span data-l="zh">社会科学概念</span></a> <span aria-hidden="true">/</span> <a href="https://book.douban.com/subject/3281673/"><span data-l="en">Logic of Comparative Social Inquiry</span><span data-l="zh">比较社会研究的逻辑</span></a></p></li>
+          <li><span><span data-l="en">Causality and models</span><span data-l="zh">因果与模型</span></span><p><a href="https://book.douban.com/subject/3677371/"><span data-l="en">Causality</span><span data-l="zh">因果论</span></a> <span aria-hidden="true">/</span> <a href="https://book.douban.com/subject/30188932/"><span data-l="en">The Model Thinker</span><span data-l="zh">模型思维</span></a></p></li>
         </ul>
       </div>
     </section>
 
     <section class="gallery-room" id="practice" aria-labelledby="practice-title">
-      <header><h2 id="practice-title">The Credibility Revolution</h2></header>
+      <header><h2 id="practice-title"><span data-l="en">The Credibility Revolution</span><span data-l="zh">可信度革命</span></h2></header>
       <div class="room-content">
-        <p class="room-intro">What makes an estimate believable? Start with the research design: ask where the comparison comes from and what would make it fail. Reproduce a published result, then change one decision and see what happens to the estimate.</p>
+        <p class="room-intro"><span data-l="en">What makes an estimate believable? Start with the research design: ask where the comparison comes from and what would make it fail. Reproduce a published result, then change one decision and see what happens to the estimate.</span><span data-l="zh">一个估计结果凭什么可信？要从研究设计出发：追问比较对象从何而来，以及什么情况会让这种比较失效。先复现一项已发表的结果，再改变其中一个设定，看看估计值会发生什么变化。</span></p>
         <ul class="cluster-list">
-          <li><span>Identification and robustness</span><p><a href="https://book.douban.com/subject/36480587/">Causal Inference in Python</a> <span aria-hidden="true">/</span> <a href="https://book.douban.com/subject/35182614/">Robustness Tests for Quantitative Research</a></p></li>
-          <li><span>Text and networks</span><p><a href="https://book.douban.com/subject/35456690/">Text as Data</a> <span aria-hidden="true">/</span> <a href="https://book.douban.com/subject/26922575/">Social Network Analysis</a></p></li>
-          <li><span>Formal models and case analysis</span><p><a href="https://openlibrary.org/works/OL25680130W">Formal Models of Domestic Politics</a> <span aria-hidden="true">/</span> <a href="https://book.douban.com/subject/35738229/">Data Analysis in Qualitative Research</a></p></li>
+          <li><span><span data-l="en">Identification and robustness</span><span data-l="zh">识别与稳健性</span></span><p><a href="https://book.douban.com/subject/36480587/"><span data-l="en">Causal Inference in Python</span><span data-l="zh">Python 因果推断</span></a> <span aria-hidden="true">/</span> <a href="https://book.douban.com/subject/35182614/"><span data-l="en">Robustness Tests for Quantitative Research</span><span data-l="zh">定量研究中的稳健性检验</span></a></p></li>
+          <li><span><span data-l="en">Text and networks</span><span data-l="zh">文本与网络</span></span><p><a href="https://book.douban.com/subject/35456690/"><span data-l="en">Text as Data</span><span data-l="zh">文本即数据</span></a> <span aria-hidden="true">/</span> <a href="https://book.douban.com/subject/26922575/"><span data-l="en">Social Network Analysis</span><span data-l="zh">社会网络分析</span></a></p></li>
+          <li><span><span data-l="en">Formal models and case analysis</span><span data-l="zh">形式模型与案例分析</span></span><p><a href="https://openlibrary.org/works/OL25680130W"><span data-l="en">Formal Models of Domestic Politics</span><span data-l="zh">国内政治的形式模型</span></a> <span aria-hidden="true">/</span> <a href="https://book.douban.com/subject/35738229/"><span data-l="en">Data Analysis in Qualitative Research</span><span data-l="zh">质性研究中的数据分析</span></a></p></li>
         </ul>
       </div>
       <section class="gallery-lab" aria-labelledby="learning-title">
-        <h3 id="learning" class="lab-anchor"><span id="learning-title">Start with a replication</span></h3>
-        <nav class="lab-links" aria-label="Replication exercises">
-          <a href="#job-training-replication">Job training and earnings</a>
-          <a href="#twitter-replication">Opposing views on Twitter</a>
+        <h3 id="learning" class="lab-anchor"><span id="learning-title"><span data-l="en">Start with a replication</span><span data-l="zh">从一次复现开始</span></span></h3>
+        <nav class="lab-links" aria-label="Replication exercises" data-aria-en="Replication exercises" data-aria-zh="复现练习">
+          <a href="#job-training-replication"><span data-l="en">Job training and earnings</span><span data-l="zh">就业培训与收入</span></a>
+          <a href="#twitter-replication"><span data-l="en">Opposing views on Twitter</span><span data-l="zh">推特上的对立观点</span></a>
         </nav>
-        <div id="job-training-replication" class="lab-anchor" data-replication-lab><noscript>This interactive exercise requires JavaScript.</noscript></div>
+        <div id="job-training-replication" class="lab-anchor" data-replication-lab><noscript><span data-l="en">This interactive exercise requires JavaScript.</span><span data-l="zh">此交互练习需要启用 JavaScript。</span></noscript></div>
       </section>
       <section class="gallery-lab" id="twitter-replication" aria-labelledby="twitter-replication-title">
-        <h3 id="twitter-replication-title">Opposing views on Twitter</h3>
-        <div data-twitter-replication><noscript>This interactive exercise requires JavaScript.</noscript></div>
+        <h3 id="twitter-replication-title"><span data-l="en">Opposing views on Twitter</span><span data-l="zh">推特上的对立观点</span></h3>
+        <div data-twitter-replication><noscript><span data-l="en">This interactive exercise requires JavaScript.</span><span data-l="zh">此交互练习需要启用 JavaScript。</span></noscript></div>
       </section>
     </section>
 
     <section class="gallery-studies" id="studies" aria-labelledby="studies-title">
-      <header><h2 id="studies-title">Studies Portfolio</h2><p>Four small projects in modeling and data work.</p></header>
+      <header>
+        <h2 id="studies-title"><span data-l="en">Studies Portfolio</span><span data-l="zh">习作</span></h2>
+        <p><span data-l="en">Four small projects in modeling and data work.</span><span data-l="zh">四个建模与数据整理小项目。</span></p>
+      </header>
       <div class="study-shelf">
-        <h3>Modeling Studies</h3>
-        <ul><li><a href="../projects/party-polarization/">An Agent-Based Model of Party Polarization <span aria-hidden="true">→</span></a></li></ul>
+        <h3><span data-l="en">Modeling Studies</span><span data-l="zh">建模习作</span></h3>
+        <ul><li><a href="../projects/party-polarization/"><span><span data-l="en">An Agent-Based Model of Party Polarization</span><span data-l="zh">政党极化的主体模拟</span></span> <span aria-hidden="true">→</span></a></li></ul>
       </div>
       <div class="study-shelf">
-        <h3>Data Studies</h3>
+        <h3><span data-l="en">Data Studies</span><span data-l="zh">数据习作</span></h3>
         <ul>
-          <li><a href="../projects/mcdonalds-text-analysis/">McDonald’s China in Chinese Online Media <span aria-hidden="true">→</span></a></li>
-          <li><a href="../projects/malaysia-elections/">Malaysia State Elections <span aria-hidden="true">→</span></a></li>
-          <li><a href="../projects/southeast-asian-families/">Southeast Asian Family Research <span aria-hidden="true">→</span></a></li>
+          <li><a href="../projects/mcdonalds-text-analysis/"><span><span data-l="en">McDonald’s China in Chinese Online Media</span><span data-l="zh">麦当劳中国的中文网络形象</span></span> <span aria-hidden="true">→</span></a></li>
+          <li><a href="../projects/malaysia-elections/"><span><span data-l="en">Malaysia State Elections</span><span data-l="zh">马来西亚州级选举数据</span></span> <span aria-hidden="true">→</span></a></li>
+          <li><a href="../projects/southeast-asian-families/"><span><span data-l="en">Southeast Asian Family Research</span><span data-l="zh">东南亚家族研究的资料摸底</span></span> <span aria-hidden="true">→</span></a></li>
         </ul>
       </div>
     </section>
 
     <section class="source-shelf" aria-labelledby="sources-title">
-      <h2 id="sources-title">Sources</h2>
-      <p>Non-English titles are rendered in English.</p>
+      <h2 id="sources-title"><span data-l="en">Sources</span><span data-l="zh">书单来源</span></h2>
+      <p><span data-l="en">Non-English titles are rendered in English.</span><span data-l="zh">外文书目与篇名均已统一译为中文。</span></p>
       <details class="catalogue">
-        <summary>Philosophy of Science: In Defense of Social Science <span>15 entries</span></summary>
-        <p><a href="https://www.douban.com/doulist/160087758/">Original collection on Douban</a></p>
+        <summary><span data-l="en">Philosophy of Science: In Defense of Social Science</span><span data-l="zh">科学哲学：为社科辩护</span> <span class="catalogue-count"><span data-l="en">15 entries</span><span data-l="zh">15 条目</span></span></summary>
+        <p><a href="https://www.douban.com/doulist/160087758/"><span data-l="en">Original collection on Douban</span><span data-l="zh">豆瓣原豆列</span></a></p>
         <ul>
-          <li><a href="https://book.douban.com/subject/35436451/">An R Companion for the Third Edition of The Fundamentals of Political Science Research</a> <small>Paul M. Kellstedt / Guy D. Whitten</small></li>
-          <li><a href="https://book.douban.com/subject/30466004/">The Fundamentals of Political Science Research, 3rd Edition</a> <small>Paul M. Kellstedt / Guy D. Whitten</small></li>
-          <li><a href="https://book.douban.com/subject/36990930/">An Explanation of Constrained Optimization for Economists</a> <small>Peter B. Morgan</small></li>
-          <li><a href="https://book.douban.com/subject/30188932/">The Model Thinker</a> <small>Scott E. Page</small></li>
-          <li><a href="https://book.douban.com/subject/3677371/">Causality</a> <small>Judea Pearl</small></li>
-          <li><a href="https://book.douban.com/subject/3281673/">Logic of Comparative Social Inquiry</a> <small>Adam Przeworski / Henry Teune</small></li>
-          <li><a href="https://book.douban.com/subject/36780601/">I Do Not Want to Be Right</a> <small>Michel Serres / Bruno Latour</small></li>
-          <li><a href="https://book.douban.com/subject/36304482/">Laboratory Life</a> <small>Bruno Latour / Steve Woolgar</small></li>
-          <li><a href="https://book.douban.com/subject/2227952/">Methods of Discovery</a> <small>Andrew Abbott</small></li>
-          <li><a href="https://book.douban.com/subject/37026815/">Centers of Learning</a> <small>Joseph Ben-David</small></li>
-          <li><a href="https://book.douban.com/subject/4596767/">An Introduction to Science and Technology Studies</a> <small>Sergio Sismondo</small></li>
-          <li><a href="https://book.douban.com/subject/2912510/">Social Science Concepts</a> <small>Gary Goertz</small></li>
-          <li><a href="https://book.douban.com/subject/1851667/">The New History: Confessions and Conversations</a> <small>Maria Lúcia Garcia Pallares-Burke</small></li>
-          <li><a href="https://book.douban.com/subject/36048456/">A History of Political Science</a> <small>Mark Bevir</small></li>
-          <li><a href="https://book.douban.com/subject/2902652/">The Logic of Social Research</a> <small>Arthur L Stinchcombe</small></li>
+          <li><a href="https://book.douban.com/subject/35436451/"><span data-l="en">An R Companion for the Third Edition of The Fundamentals of Political Science Research</span><span data-l="zh">政治科学研究基础（第三版）R 语言配套指南</span></a> <small><span data-l="en">Paul M. Kellstedt / Guy D. Whitten</span><span data-l="zh">保罗·凯尔斯特德 / 盖伊·惠滕</span></small></li>
+          <li><a href="https://book.douban.com/subject/30466004/"><span data-l="en">The Fundamentals of Political Science Research, 3rd Edition</span><span data-l="zh">政治科学研究基础（第三版）</span></a> <small><span data-l="en">Paul M. Kellstedt / Guy D. Whitten</span><span data-l="zh">保罗·凯尔斯特德 / 盖伊·惠滕</span></small></li>
+          <li><a href="https://book.douban.com/subject/36990930/"><span data-l="en">An Explanation of Constrained Optimization for Economists</span><span data-l="zh">经济学中有约束的最优化问题解析</span></a> <small><span data-l="en">Peter B. Morgan</span><span data-l="zh">彼得·B. 摩根</span></small></li>
+          <li><a href="https://book.douban.com/subject/30188932/"><span data-l="en">The Model Thinker</span><span data-l="zh">模型思维</span></a> <small><span data-l="en">Scott E. Page</span><span data-l="zh">斯科特·佩奇</span></small></li>
+          <li><a href="https://book.douban.com/subject/3677371/"><span data-l="en">Causality</span><span data-l="zh">因果论</span></a> <small><span data-l="en">Judea Pearl</span><span data-l="zh">朱迪亚·珀尔</span></small></li>
+          <li><a href="https://book.douban.com/subject/3281673/"><span data-l="en">Logic of Comparative Social Inquiry</span><span data-l="zh">比较社会研究的逻辑</span></a> <small><span data-l="en">Adam Przeworski / Henry Teune</span><span data-l="zh">亚当·普沃斯基 / 亨利·图恩</span></small></li>
+          <li><a href="https://book.douban.com/subject/36780601/"><span data-l="en">I Do Not Want to Be Right</span><span data-l="zh">我不想保持正确</span></a> <small><span data-l="en">Michel Serres / Bruno Latour</span><span data-l="zh">米歇尔·塞尔 / 布鲁诺·拉图尔</span></small></li>
+          <li><a href="https://book.douban.com/subject/36304482/"><span data-l="en">Laboratory Life</span><span data-l="zh">实验室生活</span></a> <small><span data-l="en">Bruno Latour / Steve Woolgar</span><span data-l="zh">布鲁诺·拉图尔 / 史蒂夫·伍尔加</span></small></li>
+          <li><a href="https://book.douban.com/subject/2227952/"><span data-l="en">Methods of Discovery</span><span data-l="zh">发现的方法</span></a> <small><span data-l="en">Andrew Abbott</span><span data-l="zh">安德鲁·阿伯特</span></small></li>
+          <li><a href="https://book.douban.com/subject/37026815/"><span data-l="en">Centers of Learning</span><span data-l="zh">学术的中心</span></a> <small><span data-l="en">Joseph Ben-David</span><span data-l="zh">约瑟夫·本-戴维</span></small></li>
+          <li><a href="https://book.douban.com/subject/4596767/"><span data-l="en">An Introduction to Science and Technology Studies</span><span data-l="zh">科学技术学导论</span></a> <small><span data-l="en">Sergio Sismondo</span><span data-l="zh">塞尔吉奥·西斯蒙多</span></small></li>
+          <li><a href="https://book.douban.com/subject/2912510/"><span data-l="en">Social Science Concepts</span><span data-l="zh">社会科学概念</span></a> <small><span data-l="en">Gary Goertz</span><span data-l="zh">加里·戈尔茨</span></small></li>
+          <li><a href="https://book.douban.com/subject/1851667/"><span data-l="en">The New History: Confessions and Conversations</span><span data-l="zh">新史学：自白与对话</span></a> <small><span data-l="en">Maria Lúcia Garcia Pallares-Burke</span><span data-l="zh">玛丽亚·露西娅·帕拉蕾丝-伯克</span></small></li>
+          <li><a href="https://book.douban.com/subject/36048456/"><span data-l="en">A History of Political Science</span><span data-l="zh">政治学史</span></a> <small><span data-l="en">Mark Bevir</span><span data-l="zh">马克·贝维尔</span></small></li>
+          <li><a href="https://book.douban.com/subject/2902652/"><span data-l="en">The Logic of Social Research</span><span data-l="zh">社会研究的逻辑</span></a> <small><span data-l="en">Arthur L Stinchcombe</span><span data-l="zh">阿瑟·斯汀奇库姆</span></small></li>
         </ul>
       </details>
       <details class="catalogue">
-        <summary>Mathematics for Political Science and the Social Sciences Beyond Economics <span>29 entries</span></summary>
-        <p><a href="https://www.douban.com/doulist/159917698/">Original collection on Douban</a></p>
+        <summary><span data-l="en">Mathematics for Political Science and the Social Sciences Beyond Economics</span><span data-l="zh">政治学数学，或曰经济学之外的社会科学数学</span> <span class="catalogue-count"><span data-l="en">29 entries</span><span data-l="zh">29 条目</span></span></summary>
+        <p><a href="https://www.douban.com/doulist/159917698/"><span data-l="en">Original collection on Douban</span><span data-l="zh">豆瓣原豆列</span></a></p>
         <ul>
-          <li><a href="https://www.douban.com/group/topic/179787265/">Qualitative Research Methods: Fudan International Relations, 2017</a> <small>momo</small></li>
-          <li><a href="https://book.douban.com/subject/35182614/">Robustness Tests for Quantitative Research</a> <small>Eric Neumayer / Thomas Plümper</small></li>
-          <li><a href="https://book.douban.com/subject/20172461/">Statistical Methods for Complex Data</a> <small>Xizhi Wu</small></li>
-          <li><a href="https://book.douban.com/subject/36480587/">Causal Inference in Python</a> <small>Matheus Facure</small></li>
-          <li><a href="https://book.douban.com/subject/27125170/">Over the Horizon</a> <small>David M. Edelstein</small></li>
-          <li><a href="https://book.douban.com/subject/1853396/">Public Choice III</a> <small>Dennis C. Mueller</small></li>
-          <li><a href="https://book.douban.com/subject/35738229/">Data Analysis in Qualitative Research</a> <small>Stefan Timmermans / Iddo Tavory</small></li>
-          <li><a href="https://book.douban.com/subject/12014649/">Games, Information and Politics</a> <small>Scott Gates / Brian D. Humes</small></li>
-          <li><a href="https://book.douban.com/subject/3691386/">Looking at the World from a Computational Perspective</a> <small>Quanmin Li</small></li>
-          <li><a href="https://book.douban.com/subject/37049618/">Rationality and War</a> <small>James D. Fearon</small></li>
-          <li><a href="https://www.douban.com/note/62777167/">Advice on Learning Game Theory and Choosing Textbooks (Revised)</a> <small>zwjtqf</small></li>
-          <li><a href="https://book.douban.com/subject/35015745/">Spatiotemporal Social Science: Theory and Methods</a> <small>Jiafeng Gu</small></li>
-          <li><a href="https://book.douban.com/subject/35456690/">Text as Data</a> <small>Justin Grimmer / Margaret E. Roberts / Brandon M. Stewart</small></li>
-          <li><a href="https://book.douban.com/subject/20536852/">Mastering &#x27;Metrics</a> <small>Joshua D. Angrist / Jörn-Steffen Pischke</small></li>
-          <li><a href="https://book.douban.com/subject/3290846/">Microeconometrics Using Stata</a> <small>A. Colin Cameron / Pravin K Trivedi</small></li>
-          <li><a href="https://book.douban.com/subject/6730118/">Advanced Econometrics</a> <small>Yongmiao Hong</small></li>
-          <li><a href="https://book.douban.com/subject/26922575/">Social Network Analysis</a> <small>Song Yang / Franziska Barbara Keller / Lu Zheng</small></li>
-          <li><a href="https://book.douban.com/subject/1875080/">An Introduction to Game Theory</a> <small>Martin J. Osborne</small></li>
-          <li><a href="https://book.douban.com/subject/3248691/">A Practical Guide to Stata</a> <small>Tianfu Wang / Bobo Li</small></li>
-          <li><a href="https://book.douban.com/subject/36362780/">Causal Inference</a> <small>Paul R. Rosenbaum</small></li>
-          <li><a href="https://book.douban.com/subject/26943817/">Political Economy for Public Policy</a> <small>Ethan Bueno de Mesquita</small></li>
-          <li><a href="https://book.douban.com/subject/35094154/">Applied Statistical Causal Inference</a> <small>Anning Hu</small></li>
-          <li><a href="https://book.douban.com/subject/35222498/">Causal Inference: The Mixtape</a> <small>Scott Cunningham</small></li>
-          <li><a href="https://book.douban.com/subject/30381658/">Introductory Econometrics (7th Edition)</a> <small>Jeffrey Wooldridge</small></li>
-          <li><a href="https://book.douban.com/subject/25930690/">Advanced Econometrics and Stata Applications</a> <small>Qiang Chen</small></li>
-          <li><a href="https://book.douban.com/subject/35177003/">Practical Econometric Methods for Causal Inference</a> <small>Jiaping Qiu</small></li>
-          <li><a href="https://book.douban.com/subject/3868520/">Statistical Methods for the Social Sciences</a> <small>Alan Agresti / Barbara Finlay</small></li>
-          <li><a href="https://openlibrary.org/works/OL25680130W">Formal Models of Domestic Politics</a> <small>Scott Gehlbach</small></li>
-          <li><a href="https://book.douban.com/subject/2148387/">Political Game Theory</a> <small>Nolan McCarty / Adam Meirowitz</small></li>
+          <li><a href="https://www.douban.com/group/topic/179787265/"><span data-l="en">Qualitative Research Methods: Fudan International Relations, 2017</span><span data-l="zh">定性研究方法（复旦国际关系 2017）</span></a> <small><span data-l="en">momo</span><span data-l="zh">momo</span></small></li>
+          <li><a href="https://book.douban.com/subject/35182614/"><span data-l="en">Robustness Tests for Quantitative Research</span><span data-l="zh">定量研究中的稳健性检验</span></a> <small><span data-l="en">Eric Neumayer / Thomas Plümper</span><span data-l="zh">埃里克·诺伊迈耶 / 托马斯·普吕佩尔</span></small></li>
+          <li><a href="https://book.douban.com/subject/20172461/"><span data-l="en">Statistical Methods for Complex Data</span><span data-l="zh">复杂数据统计方法</span></a> <small><span data-l="en">Xizhi Wu</span><span data-l="zh">吴喜之</span></small></li>
+          <li><a href="https://book.douban.com/subject/36480587/"><span data-l="en">Causal Inference in Python</span><span data-l="zh">Python 因果推断</span></a> <small><span data-l="en">Matheus Facure</span><span data-l="zh">马修斯·法库尔</span></small></li>
+          <li><a href="https://book.douban.com/subject/27125170/"><span data-l="en">Over the Horizon</span><span data-l="zh">地平线之上</span></a> <small><span data-l="en">David M. Edelstein</span><span data-l="zh">戴维·埃德尔斯坦</span></small></li>
+          <li><a href="https://book.douban.com/subject/1853396/"><span data-l="en">Public Choice III</span><span data-l="zh">公共选择理论（第三版）</span></a> <small><span data-l="en">Dennis C. Mueller</span><span data-l="zh">丹尼斯·缪勒</span></small></li>
+          <li><a href="https://book.douban.com/subject/35738229/"><span data-l="en">Data Analysis in Qualitative Research</span><span data-l="zh">质性研究中的数据分析</span></a> <small><span data-l="en">Stefan Timmermans / Iddo Tavory</span><span data-l="zh">斯特凡·蒂默曼斯 / 伊多·塔沃里</span></small></li>
+          <li><a href="https://book.douban.com/subject/12014649/"><span data-l="en">Games, Information and Politics</span><span data-l="zh">博弈、信息与政治</span></a> <small><span data-l="en">Scott Gates / Brian D. Humes</span><span data-l="zh">斯科特·盖茨 / 布赖恩·休姆斯</span></small></li>
+          <li><a href="https://book.douban.com/subject/3691386/"><span data-l="en">Looking at the World from a Computational Perspective</span><span data-l="zh">用计算的观点看世界</span></a> <small><span data-l="en">Quanmin Li</span><span data-l="zh">郦全民</span></small></li>
+          <li><a href="https://book.douban.com/subject/37049618/"><span data-l="en">Rationality and War</span><span data-l="zh">理性与战争</span></a> <small><span data-l="en">James D. Fearon</span><span data-l="zh">詹姆斯·费伦</span></small></li>
+          <li><a href="https://www.douban.com/note/62777167/"><span data-l="en">Advice on Learning Game Theory and Choosing Textbooks (Revised)</span><span data-l="zh">关于博弈论学习和教材选择的一点建议（修订版）</span></a> <small><span data-l="en">zwjtqf</span><span data-l="zh">zwjtqf</span></small></li>
+          <li><a href="https://book.douban.com/subject/35015745/"><span data-l="en">Spatiotemporal Social Science: Theory and Methods</span><span data-l="zh">时空社会科学：理论与方法</span></a> <small><span data-l="en">Jiafeng Gu</span><span data-l="zh">顾佳峰</span></small></li>
+          <li><a href="https://book.douban.com/subject/35456690/"><span data-l="en">Text as Data</span><span data-l="zh">文本即数据</span></a> <small><span data-l="en">Justin Grimmer / Margaret E. Roberts / Brandon M. Stewart</span><span data-l="zh">贾斯廷·格里默 / 玛格丽特·罗伯茨 / 布兰登·斯图尔特</span></small></li>
+          <li><a href="https://book.douban.com/subject/20536852/"><span data-l="en">Mastering &#x27;Metrics</span><span data-l="zh">精通计量</span></a> <small><span data-l="en">Joshua D. Angrist / Jörn-Steffen Pischke</span><span data-l="zh">乔舒亚·安格里斯特 / 约恩-斯特芬·皮施克</span></small></li>
+          <li><a href="https://book.douban.com/subject/3290846/"><span data-l="en">Microeconometrics Using Stata</span><span data-l="zh">微观计量经济学：Stata 应用</span></a> <small><span data-l="en">A. Colin Cameron / Pravin K Trivedi</span><span data-l="zh">科林·卡梅伦 / 普拉温·特里维迪</span></small></li>
+          <li><a href="https://book.douban.com/subject/6730118/"><span data-l="en">Advanced Econometrics</span><span data-l="zh">高级计量经济学</span></a> <small><span data-l="en">Yongmiao Hong</span><span data-l="zh">洪永淼</span></small></li>
+          <li><a href="https://book.douban.com/subject/26922575/"><span data-l="en">Social Network Analysis</span><span data-l="zh">社会网络分析</span></a> <small><span data-l="en">Song Yang / Franziska Barbara Keller / Lu Zheng</span><span data-l="zh">杨松 / 弗朗齐丝卡·凯勒 / 郑路</span></small></li>
+          <li><a href="https://book.douban.com/subject/1875080/"><span data-l="en">An Introduction to Game Theory</span><span data-l="zh">博弈论导论</span></a> <small><span data-l="en">Martin J. Osborne</span><span data-l="zh">马丁·奥斯本</span></small></li>
+          <li><a href="https://book.douban.com/subject/3248691/"><span data-l="en">A Practical Guide to Stata</span><span data-l="zh">Stata 实用教程</span></a> <small><span data-l="en">Tianfu Wang / Bobo Li</span><span data-l="zh">王天夫 / 李博柏</span></small></li>
+          <li><a href="https://book.douban.com/subject/36362780/"><span data-l="en">Causal Inference</span><span data-l="zh">因果推断</span></a> <small><span data-l="en">Paul R. Rosenbaum</span><span data-l="zh">保罗·罗森鲍姆</span></small></li>
+          <li><a href="https://book.douban.com/subject/26943817/"><span data-l="en">Political Economy for Public Policy</span><span data-l="zh">公共政策的政治经济学</span></a> <small><span data-l="en">Ethan Bueno de Mesquita</span><span data-l="zh">伊桑·布埃诺·德·梅斯基塔</span></small></li>
+          <li><a href="https://book.douban.com/subject/35094154/"><span data-l="en">Applied Statistical Causal Inference</span><span data-l="zh">应用统计因果推论</span></a> <small><span data-l="en">Anning Hu</span><span data-l="zh">胡安宁</span></small></li>
+          <li><a href="https://book.douban.com/subject/35222498/"><span data-l="en">Causal Inference: The Mixtape</span><span data-l="zh">因果推断：混音带</span></a> <small><span data-l="en">Scott Cunningham</span><span data-l="zh">斯科特·坎宁安</span></small></li>
+          <li><a href="https://book.douban.com/subject/30381658/"><span data-l="en">Introductory Econometrics (7th Edition)</span><span data-l="zh">计量经济学导论（第七版）</span></a> <small><span data-l="en">Jeffrey Wooldridge</span><span data-l="zh">杰弗里·伍德里奇</span></small></li>
+          <li><a href="https://book.douban.com/subject/25930690/"><span data-l="en">Advanced Econometrics and Stata Applications</span><span data-l="zh">高级计量经济学及 Stata 应用</span></a> <small><span data-l="en">Qiang Chen</span><span data-l="zh">陈强</span></small></li>
+          <li><a href="https://book.douban.com/subject/35177003/"><span data-l="en">Practical Econometric Methods for Causal Inference</span><span data-l="zh">因果推断实用计量方法</span></a> <small><span data-l="en">Jiaping Qiu</span><span data-l="zh">邱嘉平</span></small></li>
+          <li><a href="https://book.douban.com/subject/3868520/"><span data-l="en">Statistical Methods for the Social Sciences</span><span data-l="zh">社会科学统计方法</span></a> <small><span data-l="en">Alan Agresti / Barbara Finlay</span><span data-l="zh">艾伦·阿格雷斯蒂 / 芭芭拉·芬利</span></small></li>
+          <li><a href="https://openlibrary.org/works/OL25680130W"><span data-l="en">Formal Models of Domestic Politics</span><span data-l="zh">国内政治的形式模型</span></a> <small><span data-l="en">Scott Gehlbach</span><span data-l="zh">斯科特·格尔巴赫</span></small></li>
+          <li><a href="https://book.douban.com/subject/2148387/"><span data-l="en">Political Game Theory</span><span data-l="zh">政治博弈论</span></a> <small><span data-l="en">Nolan McCarty / Adam Meirowitz</span><span data-l="zh">诺兰·麦卡蒂 / 亚当·梅罗维茨</span></small></li>
         </ul>
       </details>
       <details class="catalogue">
-        <summary>Further practice and courses</summary>
-        <p>Use CORE Econ’s income data to reproduce a Lorenz curve and Gini coefficient. Scope a short project with Michigan’s syllabus, use Imai’s notes to see what a causal extension would require, and browse ICPSR for the next technique to learn.</p>
+        <summary><span data-l="en">Further practice and courses</span><span data-l="zh">延伸练习与课程</span></summary>
+        <p><span data-l="en">Use CORE Econ’s income data to reproduce a Lorenz curve and Gini coefficient. Scope a short project with Michigan’s syllabus, use Imai’s notes to see what a causal extension would require, and browse ICPSR for the next technique to learn.</span><span data-l="zh">用 CORE Econ 的收入数据重画洛伦兹曲线并计算基尼系数；参照密歇根大学课程大纲确定一个小项目的边界；借今井耕介的讲义梳理因果拓展所需的假设；再从 ICPSR 课程库中挑选下一项要学的方法。</span></p>
         <ul>
-          <li><a href="https://books.core-econ.org/doing-economics/index.html">CORE Econ</a></li>
-          <li><a href="https://um-css.github.io/pages/syllabus.html">Michigan syllabus</a></li>
-          <li><a href="https://imai.fas.harvard.edu/teaching/cause/">Imai’s course</a></li>
-          <li><a href="https://www.icpsr.umich.edu/sites/icpsr/sumprog/courses/sample-courses-and-workshops">ICPSR workshops</a></li>
+          <li><a href="https://books.core-econ.org/doing-economics/index.html"><span data-l="en">CORE Econ</span><span data-l="zh">CORE Econ 数据项目</span></a></li>
+          <li><a href="https://um-css.github.io/pages/syllabus.html"><span data-l="en">Michigan syllabus</span><span data-l="zh">密歇根大学课程大纲</span></a></li>
+          <li><a href="https://imai.fas.harvard.edu/teaching/cause/"><span data-l="en">Imai’s course</span><span data-l="zh">今井耕介因果推断课程</span></a></li>
+          <li><a href="https://www.icpsr.umich.edu/sites/icpsr/sumprog/courses/sample-courses-and-workshops"><span data-l="en">ICPSR workshops</span><span data-l="zh">ICPSR 方法工作坊</span></a></li>
         </ul>
       </details>
     </section>
   </main>
   <footer class="gallery-wrap footer">
-    <span>JinMing He</span>
-    <a href="../">Back to home</a>
+    <span><span data-l="en">JinMing He</span><span data-l="zh">何锦明</span></span>
+    <a href="../"><span data-l="en">Back to home</span><span data-l="zh">返回首页</span></a>
   </footer>
 </body>
 </html>

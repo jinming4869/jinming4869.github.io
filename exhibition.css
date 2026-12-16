@@ -35,7 +35,7 @@
   align-items: baseline;
   font: 400 clamp(1.65rem, 3.2vw, 2.53rem)/1.08 var(--display);
 }
-.screen-label h3 span { font: .95rem var(--reading); color: var(--muted); }
+.screen-label h3 > span[aria-hidden="true"] { font: .95rem var(--reading); color: var(--muted); }
 .screen-label p { margin-top: .48rem; color: var(--muted); font-size: .88rem; line-height: 1.55; }
 .screen:hover .screen-label h3 { text-decoration: underline; text-underline-offset: .16em; text-decoration-thickness: 1px; }
 
@@ -74,4 +74,16 @@
 @media (prefers-reduced-motion: reduce) {
   .statute-feature img { transition: none; }
   .statute-feature:hover img, .statute-feature:focus-visible img { transform: none; }
+}
+:root[data-lang="zh"] .cinema-heading h2,
+:root[data-lang="zh"] .gallery-ticket h2 {
+  font-family: "Songti SC", "STSong", "Noto Serif CJK SC", SimSun, serif;
+  font-size: clamp(1.9rem, 4.2vw, 3.2rem);
+  line-height: 1.18;
+  letter-spacing: .01em;
+}
+:root[data-lang="zh"] .screen-label h3 {
+  font-family: "Songti SC", "STSong", "Noto Serif CJK SC", SimSun, serif;
+  font-size: clamp(1.35rem, 2.6vw, 1.95rem);
+  line-height: 1.25;
 }

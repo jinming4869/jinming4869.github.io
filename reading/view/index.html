@@ -1,5 +1,7 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="dark" data-lang="en"
+  data-title-en="Reading Notes · JinMing He"
+  data-title-zh="阅读笔记 · 何锦明">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,6 +9,7 @@
   <meta name="robots" content="noindex">
   <title>Reading Notes · JinMing He</title>
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <script src="../../lang.js"></script>
   <script src="../../theme.js"></script>
   <link rel="stylesheet" href="../../site.css">
   <link rel="stylesheet" href="../reading.css">
@@ -15,36 +18,39 @@
   <script src="./view.js" defer></script>
 </head>
 <body class="reading-page">
-  <button class="theme-toggle" id="theme-toggle" type="button" hidden><span class="theme-label">Light mode</span></button>
+  <div class="site-controls">
+    <button class="lang-toggle" id="lang-toggle" type="button" hidden><span class="lang-label">中文</span></button>
+    <button class="theme-toggle" id="theme-toggle" type="button" hidden><span class="theme-label">Light mode</span></button>
+  </div>
 
   <header class="profile-header">
     <div class="wrap header-inner">
-      <a class="brand" href="../../">JinMing He</a>
-      <nav aria-label="Main navigation">
+      <a class="brand" href="../../"><span data-l="en">JinMing He</span><span data-l="zh">何锦明</span></a>
+      <nav aria-label="Main navigation" data-aria-en="Main navigation" data-aria-zh="主导航">
         <ul class="profile-nav">
-          <li><a href="../../">Home</a></li>
-          <li><a href="../../methods/">The Craft of Discovery</a></li>
-          <li><a href="../">Reading Notes</a></li>
+          <li><a href="../../"><span data-l="en">Home</span><span data-l="zh">首页</span></a></li>
+          <li><a href="../../methods/"><span data-l="en">The Craft of Discovery</span><span data-l="zh">发现的手艺</span></a></li>
+          <li><a href="../"><span data-l="en">Reading Notes</span><span data-l="zh">阅读笔记</span></a></li>
         </ul>
       </nav>
     </div>
   </header>
 
   <main class="reading-wrap pdf-view" id="viewer">
-    <p class="pdf-back"><a href="../">← All reading notes</a></p>
-    <h1 id="pdf-title">Loading…</h1>
-    <nav class="pdf-files" id="pdf-files" aria-label="Files for this work" hidden></nav>
+    <p class="pdf-back"><a href="../"><span data-l="en">← All reading notes</span><span data-l="zh">← 全部阅读笔记</span></a></p>
+    <h1 id="pdf-title"><span data-l="en">Loading…</span><span data-l="zh">正在加载…</span></h1>
+    <nav class="pdf-files" id="pdf-files" aria-label="Files for this work" data-aria-en="Files for this work" data-aria-zh="该文献相关文件" hidden></nav>
     <div class="pdf-actions" id="pdf-actions" hidden>
-      <a id="pdf-open" href="../" target="_blank" rel="noopener">Open PDF in a new tab <span aria-hidden="true">↗</span></a>
-      <a id="pdf-download" href="../" download>Download <span aria-hidden="true">↓</span></a>
+      <a id="pdf-open" href="../" target="_blank" rel="noopener"><span data-l="en">Open PDF in a new tab</span><span data-l="zh">在新标签页打开 PDF</span> <span aria-hidden="true">↗</span></a>
+      <a id="pdf-download" href="../" download><span data-l="en">Download</span><span data-l="zh">下载</span> <span aria-hidden="true">↓</span></a>
     </div>
     <div class="pdf-frame" id="pdf-frame" hidden></div>
-    <p class="pdf-error" id="pdf-error" hidden>This file could not be found. <a href="../">Return to the reading notes.</a></p>
-    <noscript><p class="pdf-error">This viewer needs JavaScript. <a href="../">Return to the reading notes</a> to download the files directly.</p></noscript>
+    <p class="pdf-error" id="pdf-error" hidden><span data-l="en">This file could not be found. <a href="../">Return to the reading notes.</a></span><span data-l="zh">未找到该文件。<a href="../">返回阅读笔记目录。</a></span></p>
+    <noscript><p class="pdf-error"><span data-l="en">This viewer needs JavaScript. <a href="../">Return to the reading notes</a> to download the files directly.</span><span data-l="zh">此阅读器需要启用 JavaScript，请<a href="../">返回阅读笔记目录</a>直接下载文件。</span></p></noscript>
   </main>
   <footer class="reading-wrap footer">
-    <span>JinMing He</span>
-    <a href="../">Back to reading notes</a>
+    <span><span data-l="en">JinMing He</span><span data-l="zh">何锦明</span></span>
+    <a href="../"><span data-l="en">Back to reading notes</span><span data-l="zh">返回阅读笔记</span></a>
   </footer>
 </body>
 </html>

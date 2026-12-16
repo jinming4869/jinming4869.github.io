@@ -34,6 +34,18 @@
   --toggle: #fcfaf3;
 }
 
+:root[data-lang="en"] [data-l="zh"],
+:root[data-lang="zh"] [data-l="en"],
+:root:not([data-lang="zh"]) [data-l="zh"] {
+  display: none !important;
+}
+
+:root[data-lang="zh"] {
+  --reading: "Avenir Next", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", system-ui, sans-serif;
+  --serif: "Songti SC", "STSong", "Noto Serif CJK SC", Georgia, serif;
+  --display: "Instrument Serif", "Songti SC", "STSong", "Noto Serif CJK SC", Georgia, serif;
+}
+
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; background: var(--background); color: var(--text); font: 1rem/1.6 var(--reading); }
 ul { margin: 0; padding: 0; list-style: none; }
@@ -106,13 +118,23 @@ button { font: inherit; }
 .welcome-meta a { display: inline-flex; align-items: center; gap: .4rem; min-height: 2.75rem; font-size: .8rem; }
 .welcome-meta a:hover { color: var(--text); text-decoration: underline; text-underline-offset: .24em; }
 
-.theme-toggle {
+.site-controls {
+  position: fixed;
+  z-index: 2;
+  inset: 1.1rem clamp(1rem, 3.6vw, 3.25rem) auto auto;
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+}
+.theme-toggle,
+.lang-toggle {
   position: fixed;
   z-index: 2;
   inset: 1.1rem clamp(1rem, 3.6vw, 3.25rem) auto auto;
   display: inline-flex;
   gap: .43rem;
   align-items: center;
+  justify-content: center;
   min-height: 2.75rem;
   padding: .35rem .72rem;
   border: 1px solid var(--line);
@@ -120,10 +142,20 @@ button { font: inherit; }
   background: var(--toggle);
   color: var(--text);
   font-size: .76rem;
+  line-height: 1;
+  white-space: nowrap;
   cursor: pointer;
 }
-.theme-toggle[hidden] { display: none; }
-.theme-toggle:hover { border-color: var(--muted); }
+.site-controls .theme-toggle,
+.site-controls .lang-toggle {
+  position: static;
+  inset: auto;
+}
+.lang-toggle { min-width: 2.9rem; letter-spacing: .04em; }
+.theme-toggle[hidden],
+.lang-toggle[hidden] { display: none; }
+.theme-toggle:hover,
+.lang-toggle:hover { border-color: var(--muted); }
 .theme-toggle svg { width: .96rem; height: .96rem; }
 [data-theme="dark"] .moon, [data-theme="light"] .sun { display: none; }
 
@@ -138,7 +170,7 @@ button { font: inherit; }
   min-height: 5.6rem;
   width: auto;
   margin-inline-start: max(1.5rem, (100% - 58rem) / 2);
-  margin-inline-end: max(calc(clamp(1rem, 3.6vw, 3.25rem) + 8rem), (100% - 58rem) / 2);
+  margin-inline-end: max(calc(clamp(1rem, 3.6vw, 3.25rem) + 12rem), (100% - 58rem) / 2);
 }
 .brand { font-size: 1.16rem; font-weight: 600; letter-spacing: .025em; white-space: nowrap; }
 .profile-nav { display: flex; align-items: center; gap: clamp(1rem, 4.25vw, 2.4rem); color: var(--muted); font-size: .87rem; }
@@ -162,11 +194,19 @@ button { font: inherit; }
 
 [data-theme="dark"] .profile-header .brand { text-transform: uppercase; letter-spacing: .15em; }
 [data-theme="dark"] .profile-nav { font-size: .75rem; text-transform: uppercase; letter-spacing: .11em; }
+:root[data-lang="zh"] .welcome h1 { letter-spacing: .04em; }
+:root[data-lang="zh"] .welcome-meta p { font-style: normal; }
+:root[data-lang="zh"][data-theme="dark"] .profile-header .brand { text-transform: none; letter-spacing: .12em; }
+:root[data-lang="zh"][data-theme="dark"] .profile-nav { font-size: .82rem; text-transform: none; letter-spacing: .05em; }
+:root[data-lang="zh"] .intro h2 { letter-spacing: 0; }
 [data-theme="dark"] .intro { background: var(--background); text-align: left; padding-block: 4rem 2.4rem; }
 [data-theme="dark"] .intro h2 { font-weight: 500; font-size: 2rem; }
 [data-theme="dark"] .intro p { margin-inline: 0; }
 
 @media (max-width: 680px) {
+  .site-controls { gap: .35rem; }
+  .theme-toggle, .lang-toggle { padding: .3rem .58rem; font-size: .74rem; }
+  .lang-toggle { min-width: 2.55rem; }
   .welcome { padding: 5.1rem 1.65rem 4.4rem; }
   .welcome-inner { max-width: 22rem; }
   .welcome h1 { margin-bottom: 1.7rem; }

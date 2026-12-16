@@ -10,13 +10,23 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     const toggle = document.querySelector('#theme-toggle');
+    if (!toggle) return;
     const label = toggle.querySelector('.theme-label');
     const chrome = document.querySelector('meta[name="theme-color"]');
 
     const update = () => {
       const dark = root.dataset.theme === 'dark';
-      label.textContent = dark ? (toggle.dataset.lightLabel || 'Light mode') : (toggle.dataset.darkLabel || 'Dark mode');
-      chrome.content = dark ? '#050505' : '#f6f3eb';
+      const zh = root.dataset.lang === 'zh';
+      if (label) {
+        label.textContent = dark
+          ? (zh ? '浅色模式' : (toggle.dataset.lightLabel || 'Light mode'))
+          : (zh ? '深色模式' : (toggle.dataset.darkLabel || 'Dark mode'));
+      }
+      toggle.setAttribute(
+        'aria-label',
+        dark ? (zh ? '切换到浅色模式' : 'Switch to light mode') : (zh ? '切换到深色模式' : 'Switch to dark mode')
+      );
+      if (chrome) chrome.content = dark ? '#050505' : '#f6f3eb';
     };
 
     update();
@@ -26,5 +36,6 @@
       update();
       try { localStorage.setItem(key, root.dataset.theme); } catch {}
     });
+    window.addEventListener('site:langchange', update);
   });
 })();
