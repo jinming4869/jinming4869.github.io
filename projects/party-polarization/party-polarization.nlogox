@@ -7,6 +7,7 @@
 ; 1. 二维意识形态空间
 ;    x 轴：经济左 - 右
 ;    y 轴：文化保守 - 自由
+;    空间边界固定：左右两端、上下两端互不相连
 ;
 ; 2. 三类主体
 ;    - voters   : 普通选民
@@ -295,9 +296,10 @@ to socialize-voters
     ]
 
     ; ---- 加一点自然随机波动 ----
+    ; 越过边界的位置停在边界上，不会从另一端出现
     setxy
-      (xcor + random-normal 0 0.1)
-      (ycor + random-normal 0 0.1)
+      (keep-inside (xcor + random-normal 0 0.1) min-pxcor max-pxcor)
+      (keep-inside (ycor + random-normal 0 0.1) min-pycor max-pycor)
   ]
 end
 
@@ -517,9 +519,20 @@ end
 
 to-report party-color [party-id]
   report item (party-id - 1) party-colors
+end
+
+
+; =========================================================
+; 14. 工具：把坐标限制在固定边界之内
+; =========================================================
+; 世界的实际边缘在最外侧格子中心之外 0.5 处，这里留 0.01 的余量
+; =========================================================
+
+to-report keep-inside [value low high]
+  report max (list (low - 0.49) (min (list (high + 0.49) value)))
 end]]></code>
   <widgets>
-    <view x="370" wrappingAllowedX="true" y="15" frameRate="30.0" minPycor="-15" height="469" showTickCounter="true" patchSize="15.0" fontSize="10" wrappingAllowedY="true" width="469" tickCounterLabel="ticks" maxPycor="15" updateMode="1" maxPxcor="15" minPxcor="-15"></view>
+    <view x="370" wrappingAllowedX="false" y="15" frameRate="30.0" minPycor="-15" height="469" showTickCounter="true" patchSize="15.0" fontSize="10" wrappingAllowedY="false" width="469" tickCounterLabel="ticks" maxPycor="15" updateMode="1" maxPxcor="15" minPxcor="-15"></view>
     <slider x="165" step="1" y="15" max="1000" width="185" display="max-ticks" height="50" min="0" direction="Horizontal" default="1000.0" variable="max-ticks"></slider>
     <slider x="70" step="0.1" y="80" max="0.5" width="250" display="activist-share" height="50" min="0" direction="Horizontal" default="0.1" variable="activist-share"></slider>
     <slider x="70" step="1" y="135" max="5" width="250" display="num-parties" height="50" min="2" direction="Horizontal" default="3.0" variable="num-parties"></slider>
@@ -580,6 +593,8 @@ Voters are ordinary citizens located in a two-dimensional ideological space. Eac
     2.    Party leaders
 Party leaders represent political parties. Each party has one leader. Leaders move over time in response to two forces: the average position of all their party’s voters and the average position of their party activists.
    The model also identifies a subset of voters as party activists. Activists are not a separate breed of turtle. They are voters who are selected each round from within each party. A voter is more likely to become an activist if they are far from rival party leaders. In visual terms, activists are shown as larger star-shaped agents.
+
+The ideological space has fixed edges. The two ends of each dimension are not joined, and a voter whose random movement would cross an edge stops at that edge.
 
 Each tick follows this sequence:
     1.    Party leaders move.
