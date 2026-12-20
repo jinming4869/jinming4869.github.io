@@ -24,6 +24,7 @@
   <script src="../../theme.js"></script>
   <link rel="stylesheet" href="../../site.css">
   <link rel="stylesheet" href="../../reading/reading.css">
+  <link rel="stylesheet" href="../data-work.css">
   <link rel="stylesheet" href="./model.css">
 </head>
 <body class="reading-page">
@@ -57,10 +58,65 @@
       <div class="model-actions">
         <a class="model-download" href="./party-polarization.nlogox" download><span data-l="en">Download the NetLogo model</span><span data-l="zh">下载 NetLogo 模型</span> <span aria-hidden="true">↓</span></a>
         <a href="./model-brief.pdf" type="application/pdf"><span data-l="en">Read the model brief</span><span data-l="zh">阅读模型说明</span> <span aria-hidden="true">↗</span></a>
-        <a href="https://netlogoweb.org/launch"><span data-l="en">Open NetLogo Web</span><span data-l="zh">打开 NetLogo Web</span> <span aria-hidden="true">↗</span></a>
+        <a href="https://www.netlogoweb.org/launch#https://jinming4869.github.io/projects/party-polarization/party-polarization.nlogox"><span data-l="en">Run the model in your browser</span><span data-l="zh">在浏览器里直接运行</span> <span aria-hidden="true">↗</span></a>
       </div>
     </header>
 
+    <!-- process:start -->
+    <section class="data-section model-section" aria-labelledby="process-question">
+      <h2 id="process-question"><span data-l="en">Research question</span><span data-l="zh">研究问题</span></h2>
+      <p><span data-l="en">Party leaders can be pulled towards committed activists, and voters can drift towards the leader they keep supporting. When do these two processes together turn a split among leaders into a division among voters?</span><span data-l="zh">政党领袖会受到党内积极分子的牵引，选民也会逐渐靠近自己长期支持的领袖。这两个过程在什么条件下会共同作用，使精英层面的分化转变为选民之间的阵营化？</span></p>
+    </section>
+    <section class="data-section model-section" aria-labelledby="process-rounds">
+      <h2 id="process-rounds"><span data-l="en">How the model was built</span><span data-l="zh">模型怎样搭建</span></h2>
+      <dl class="data-steps">
+        <div>
+          <dt><span data-l="en">1. Separate the concepts</span><span data-l="zh">一、拆开概念</span></dt>
+          <dd><span data-l="en">“Polarization” can mean that leaders move apart, that each party becomes more uniform, or that the parties form separate blocs. The model measures these three separately.</span><span data-l="zh">“极化”既可以指领袖彼此远离，也可以指党内趋于一致，还可以指不同党派形成分离的阵营。模型用三个指标分别测量。</span></dd>
+        </div>
+        <div>
+          <dt><span data-l="en">2. Choose two mechanisms</span><span data-l="zh">二、选定两种机制</span></dt>
+          <dd><span data-l="en">Pressure from primaries and voter socialization each became one adjustable parameter. Crossing high and low values gives four expected types of party competition.</span><span data-l="zh">初选压力和选民社会化各对应一个可以调整的参数。两者的高低组合形成四种预期的政党竞争类型。</span></dd>
+        </div>
+        <div>
+          <dt><span data-l="en">3. Define the activists</span><span data-l="zh">三、界定积极分子</span></dt>
+          <dd><span data-l="en">Activists are the supporters who stand farthest from rival leaders. They are identified again in every round, so the group changes as the parties move.</span><span data-l="zh">积极分子被界定为距离对手领袖最远的本党支持者，并且每一轮都重新识别，因此这一群体会随政党位置变化。</span></dd>
+        </div>
+      </dl>
+    </section>
+    <section class="data-section model-section" aria-labelledby="process-difficulty">
+      <h2 id="process-difficulty"><span data-l="en">The hardest problem</span><span data-l="zh">最大的困难</span></h2>
+      <p><span data-l="en">The difficulty lies in choosing the parameters. Theory can say which variables belong in the model, but it does not supply every number, such as how far a leader moves in each round or how many rounds of support count as loyalty. I had to set these numbers myself, so they involve subjective judgment. If they are adjusted while looking at the results, the model can easily end up confirming what its author expected.</span><span data-l="zh">困难在于参数怎样选择。理论能够说明模型应当包括哪些变量，但是不能给出每一个数值，例如领袖每一轮移动多远，连续支持多少轮才算长期支持。这些数值只能由我设定，因此带有主观性。如果一边观察结果一边调整数值，模型就容易得出作者预先期待的结论。</span></p>
+    </section>
+    <section class="data-section model-section" aria-labelledby="process-solution">
+      <h2 id="process-solution"><span data-l="en">How I dealt with it</span><span data-l="zh">怎样处理这个困难</span></h2>
+      <p><span data-l="en">Subjective settings cannot be removed, but they can be made visible and tested. The two parameters that carry the argument, primary pressure and voter socialization, are left for readers to change. The other values are fixed in the code and listed here:</span><span data-l="zh">主观设定无法消除，但是可以公开并接受检验。承载论证的两个参数是初选压力和选民社会化，读者可以自行调整。其余数值固定在代码中，列在这里：</span></p>
+      <dl class="data-steps">
+        <div>
+          <dt><span data-l="en">Speed of party leaders</span><span data-l="zh">领袖移动速度</span></dt>
+          <dd><span data-l="en">In each round a leader covers 10% of the distance to the target position.</span><span data-l="zh">领袖每一轮向目标位置移动剩余距离的 10%。</span></dd>
+        </div>
+        <div>
+          <dt><span data-l="en">When loyalty begins</span><span data-l="zh">何时算长期支持</span></dt>
+          <dd><span data-l="en">Voters start to move towards a leader after supporting the same party for more than five rounds.</span><span data-l="zh">选民连续支持同一政党超过 5 轮之后，才开始向该党领袖靠近。</span></dd>
+        </div>
+        <div>
+          <dt><span data-l="en">Speed of socialization</span><span data-l="zh">社会化的速度</span></dt>
+          <dd><span data-l="en">The socialization parameter is multiplied by 0.01 in each round. At the default of 0.3, a voter covers 0.3% of the distance.</span><span data-l="zh">社会化参数每一轮乘以 0.01。按默认值 0.3 计算，选民每轮移动剩余距离的 0.3%。</span></dd>
+        </div>
+        <div>
+          <dt><span data-l="en">Random movement</span><span data-l="zh">随机波动</span></dt>
+          <dd><span data-l="en">Each voter also drifts at random, with a standard deviation of 0.1 on each axis.</span><span data-l="zh">每名选民在两个维度上各有标准差为 0.1 的随机移动。</span></dd>
+        </div>
+        <div>
+          <dt><span data-l="en">Edges of the space</span><span data-l="zh">空间的边界</span></dt>
+          <dd><span data-l="en">The space wraps around, so a position that crosses one edge reappears at the opposite edge.</span><span data-l="zh">空间的边缘首尾相连，越过一侧边缘的位置会出现在另一侧。</span></dd>
+        </div>
+      </dl>
+      <p><span data-l="en">The model was then rebuilt in Python, and these values were changed one at a time, with ten runs for each combination of high and low pressure and socialization. The direction of two results did not change in any of the settings: stronger socialization separates the blocs more clearly, and stronger primary pressure moves the leaders further apart. The size of the effects did change. With strong pressure and strong socialization, the bloc index ranged from about 6 to about 93. The model can therefore support statements about direction, but not about magnitude.</span><span data-l="zh">随后用 Python 重写模型，逐一改变这些数值，并在两个参数的高低组合下各运行 10 次。有两个结果的方向在所有设定中都没有改变：社会化越强，阵营分离越清晰；初选压力越大，领袖之间的距离越远。但是，效应的大小会改变。在两个参数都高的情况下，阵营化指标最低约为 6，最高约为 93。因此，这个模型可以支持关于方向的判断，不能支持关于幅度的判断。</span></p>
+      <p><span data-l="en">The test also revealed a weakness. Because the edges are joined, the far left and the far right become neighbours, which makes primary pressure look less important than it does in a space with fixed edges. The next version should use fixed edges.</span><span data-l="zh">检验还发现了一处不足。由于边缘首尾相连，极左和极右的位置变得相邻，初选压力的作用因此小于边界固定时的情形。下一版应当改用固定的边界。</span></p>
+    </section>
+    <!-- process:end -->
     <section class="model-section" aria-labelledby="parameters">
       <h2 id="parameters"><span data-l="en">Parameters you can adjust</span><span data-l="zh">可以调整的参数</span></h2>
       <dl class="model-parameters">
@@ -91,14 +147,14 @@
     <section class="model-section model-guide" aria-labelledby="run-model">
       <h2 id="run-model"><span data-l="en">Run the model</span><span data-l="zh">如何运行</span></h2>
       <div data-l="en">
-        <p>Download the file and open it in NetLogo Web using <kbd>Upload a Model</kbd>, or use NetLogo 7.0.3 on desktop. Select <kbd>setup</kbd> to initialize the model, then <kbd>go</kbd> to run it.</p>
+        <p>Open the model in your browser with the link above, or download the file and use NetLogo 7.0.3 on desktop. Select <kbd>setup</kbd> to initialize the model, then <kbd>go</kbd> to run it.</p>
         <p>Change a parameter and initialize the model again to compare the distance between party leaders, variation within parties, and separation between partisan blocs.</p>
-        <p>This is a theoretical demonstration. The brief documents the mechanism and preliminary observations. A systematic parameter sweep remains to be done.</p>
+        <p>This is a theoretical demonstration. The brief documents the mechanism and preliminary observations.</p>
       </div>
       <div data-l="zh">
-        <p>下载模型后，可在 NetLogo Web 中选择 <kbd>Upload a Model</kbd> 打开文件，也可以用 NetLogo 7.0.3 桌面版。点击 <kbd>setup</kbd> 初始化，再点击 <kbd>go</kbd> 开始运行。</p>
+        <p>可以用上方链接在浏览器里直接打开模型，也可以下载文件后用 NetLogo 7.0.3 桌面版运行。点击 <kbd>setup</kbd> 初始化，再点击 <kbd>go</kbd> 开始运行。</p>
         <p>改变参数后重新初始化，可以比较政党领袖距离、党内离散度与阵营分离的变化。</p>
-        <p>这是一个理论演示。随附说明记录了机制和初步观察，系统性的参数扫描尚未完成。</p>
+        <p>这是一个理论演示。随附说明记录了机制和初步观察。</p>
       </div>
     </section>
   </main>

@@ -29,3 +29,5 @@
   .data-steps > div { grid-template-columns: 1fr; gap: .24rem; }
   .data-table th, .data-table td { padding-inline-end: .4rem; }
 }
+
+.data-section .data-steps + p { margin-top: 1.1rem; }

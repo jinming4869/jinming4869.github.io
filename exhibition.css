@@ -37,6 +37,8 @@
 }
 .screen-label h3 > span[aria-hidden="true"] { font: .95rem var(--reading); color: var(--muted); }
 .screen-label p { margin-top: .48rem; color: var(--muted); font-size: .88rem; line-height: 1.55; }
+.screen-process { margin-top: .55rem; font-size: .88rem; }
+.screen-process a { display: inline-block; padding: .35rem 0; color: var(--text, inherit); text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
 .screen:hover .screen-label h3 { text-decoration: underline; text-underline-offset: .16em; text-decoration-thickness: 1px; }
 
 .gallery-entry { padding-block: clamp(3.5rem, 7vw, 6rem); scroll-margin-top: 1.5rem; }

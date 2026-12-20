@@ -64,6 +64,41 @@
       <div><dt><span data-l="en">After deduplication</span><span data-l="zh">去重后</span></dt><dd>21</dd></div>
       <div><dt><span data-l="en">Included in analysis</span><span data-l="zh">纳入分析</span></dt><dd>17</dd></div>
     </dl>
+    <!-- process:start -->
+    <section class="data-section" aria-labelledby="process-question">
+      <h2 id="process-question"><span data-l="en">Research question</span><span data-l="zh">研究问题</span></h2>
+      <p><span data-l="en">Within the texts that can be collected, in which public issues does McDonald’s China appear most often, and do tone and risk differ between issues? The project was also a test of method: can a language model code these texts reliably enough to replace part of the manual work?</span><span data-l="zh">在能够采集到的中文网络文本中，麦当劳中国最常出现在哪些公共议题中？不同议题的情绪和风险有何差异？这个项目同时也是一次方法测试：语言模型对这类文本的编码，是否可靠到可以替代一部分人工？</span></p>
+    </section>
+    <section class="data-section" aria-labelledby="process-rounds">
+      <h2 id="process-rounds"><span data-l="en">How the project developed</span><span data-l="zh">经过了哪几轮</span></h2>
+      <dl class="data-steps">
+        <div>
+          <dt><span data-l="en">1. Collect</span><span data-l="zh">一、采集</span></dt>
+          <dd><span data-l="en">I listed 25 web addresses by hand. 23 could be opened, and two Zhihu pages refused access. The project did not try to get around such limits.</span><span data-l="zh">人工列出 25 个网址，其中 23 个可以打开，两个知乎页面拒绝访问。项目没有尝试绕过这类限制。</span></dd>
+        </div>
+        <div>
+          <dt><span data-l="en">2. Clean</span><span data-l="zh">二、清洗</span></dt>
+          <dd><span data-l="en">Three Weibo pages returned the same 19 characters instead of the post. They and three other pages with too little text were removed, which left 17 records.</span><span data-l="zh">三个微博页面返回的是同样的 19 个字，没有取到正文。它们和另外三个正文过短的页面被剔除，最后留下 17 条。</span></dd>
+        </div>
+        <div>
+          <dt><span data-l="en">3. Code</span><span data-l="zh">三、编码</span></dt>
+          <dd><span data-l="en">A codebook defined four fields, and the model had to answer in a fixed format. Answers outside the permitted categories were flagged by a local check.</span><span data-l="zh">编码手册界定了四个字段，并要求模型按固定格式作答。超出允许类别的答案由本地校验标出。</span></dd>
+        </div>
+        <div>
+          <dt><span data-l="en">4. Compare</span><span data-l="zh">四、对照</span></dt>
+          <dd><span data-l="en">I coded five records by hand and compared the answers field by field. The model agreed with me on the topic of all five, but on the type of public boundary in only one, so that field still needs a person.</span><span data-l="zh">人工编码 5 条记录，再逐个字段与模型比较。议题 5 条全部一致，边界类型只有 1 条一致，因此这个字段仍然需要人工判断。</span></dd>
+        </div>
+      </dl>
+    </section>
+    <section class="data-section" aria-labelledby="process-difficulty">
+      <h2 id="process-difficulty"><span data-l="en">The hardest problem</span><span data-l="zh">最大的困难</span></h2>
+      <p><span data-l="en">The hardest part was collecting the texts. Weibo, Zhihu, and many other platforms block automated access. Two Zhihu pages could not be opened, and three Weibo pages returned only a short placeholder. What can be collected is therefore a strongly selected part of what people say online, and posts on the most active platforms are the most likely to be missing.</span><span data-l="zh">最大的困难在于爬虫。微博、知乎等许多平台都限制自动访问。两个知乎页面无法打开，三个微博页面只返回了一小段占位文字。因此，能够采集到的只是网络讨论中经过强烈选择的一部分，并且讨论最活跃的平台恰恰最容易缺失。</span></p>
+    </section>
+    <section class="data-section" aria-labelledby="process-solution">
+      <h2 id="process-solution"><span data-l="en">How I dealt with it</span><span data-l="zh">怎样处理这个困难</span></h2>
+      <p><span data-l="en">I limited the scope of the question. The project never set out to estimate what share of all online discussion concerns a given issue, because a selected sample cannot support such a claim. It asks instead which issues appear most often and most prominently within a defined period and set of sources. The aim is to find the issues that a public affairs team cannot afford to ignore.</span><span data-l="zh">处理办法是主动限制研究范围。项目从一开始就没有打算估计某个议题在全部网络讨论中所占的比例，因为有选择偏差的样本无法支持这样的结论。它只考察在限定的时间和来源范围之内，哪些议题出现得最频繁、最显著，目的是找出公共事务团队最不能忽视的那些议题。</span></p>
+    </section>
+    <!-- process:end -->
     <section class="data-section" aria-labelledby="text-workflow">
       <h2 id="text-workflow"><span data-l="en">From web pages to a corpus</span><span data-l="zh">从网页到可分析语料</span></h2>
       <dl class="data-steps">

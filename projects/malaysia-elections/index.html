@@ -53,12 +53,57 @@
         <span data-l="en">A dataset of Malaysian state elections from 2013 to 2025. It brings together election results, party and coalition labels, and state assembly constituency boundaries, with sources that can be traced back to the original records.</span>
         <span data-l="zh">将 2013–2025 年的马来西亚州级选举结果、政党与联盟标签、州议会选区边界整理成可追溯的数据成果。</span>
       </p>
+      <div class="data-actions">
+        <a href="./dashboard.html"><span data-l="en">Open the interactive dashboard (in Chinese)</span><span data-l="zh">打开交互仪表板</span> <span aria-hidden="true">→</span></a>
+      </div>
     </header>
+    <figure class="data-figure">
+      <a href="./dashboard.html"><img src="./dashboard.webp" width="1180" height="845" alt="Dashboard map of Malaysia’s 13 states, coloured by the party holding the most seats after the latest state election." data-alt-en="Dashboard map of Malaysia’s 13 states, coloured by the party holding the most seats after the latest state election." data-alt-zh="仪表板地图：马来西亚十三州按最近一次州选席位领先的政党着色。" decoding="async"></a>
+      <figcaption><span data-l="en">The dashboard opens on the party holding the most seats in each state. Choose a year, a state, a party, or a coalition to change the view.</span><span data-l="zh">仪表板默认显示各州席位领先的政党，可以切换年份、州、政党和选举联盟。</span></figcaption>
+    </figure>
     <dl class="data-stats" aria-label="Dataset coverage" data-aria-en="Dataset coverage" data-aria-zh="项目覆盖概览">
       <div><dt><span data-l="en">Verified election events</span><span data-l="zh">确认的选举事件</span></dt><dd>63</dd></div>
       <div><dt><span data-l="en">Source records</span><span data-l="zh">来源登记</span></dt><dd>164</dd></div>
       <div><dt><span data-l="en">Historical boundary versions</span><span data-l="zh">历史边界版本</span></dt><dd>6</dd></div>
     </dl>
+    <!-- process:start -->
+    <section class="data-section" aria-labelledby="process-question">
+      <h2 id="process-question"><span data-l="en">Research question</span><span data-l="zh">研究问题</span></h2>
+      <p><span data-l="en">How strong is each party in each state, and how does that strength turn into seats and then into a place in government? Answering this requires results for every candidate in every constituency, including those who lost, and not only a list of winners.</span><span data-l="zh">各个政党在每个州的实力有多强？这种实力又怎样转化为席位，进而转化为组阁中的位置？要回答这些问题，需要每个选区全部候选人的结果，包括落选者，仅有一份胜选名单是不够的。</span></p>
+    </section>
+    <section class="data-section" aria-labelledby="process-rounds">
+      <h2 id="process-rounds"><span data-l="en">How the project developed</span><span data-l="zh">经过了哪几轮</span></h2>
+      <dl class="data-steps">
+        <div>
+          <dt><span data-l="en">1. List the elections</span><span data-l="zh">一、清点选举</span></dt>
+          <dd><span data-l="en">I rebuilt the list of elections from three open-data files of the Election Commission (SPR): 39 state elections, 23 by-elections, and one delayed poll. SPR files the Tioman vote of December 2022 with the by-elections. The dataset returns it to the Pahang state election, because it was a seat of that election postponed after a candidate died.</span><span data-l="zh">从选举委员会（SPR）的三份开放数据中重建选举清单，共有 39 次全面州选、23 次补选和 1 次延期投票。SPR 把 2022 年 12 月的刁曼（Tioman）投票归入补选，但它是彭亨州选因候选人去世而延期的一席，因此数据集把它归回该届州选。</span></dd>
+        </div>
+        <div>
+          <dt><span data-l="en">2. Change the unit</span><span data-l="zh">二、更换分析单位</span></dt>
+          <dd><span data-l="en">The first draft of the table on state governments used coalitions as its units and had 86 rows. The later version breaks governments down into member parties wherever the evidence allows, and has 169 rows. Candidates and vote totals follow the same rule.</span><span data-l="zh">州政府构成表的初稿以联盟为单位，共 86 行。后来的版本在证据允许的范围内拆到成员党，共 169 行。候选人和得票汇总也按同一规则处理。</span></dd>
+        </div>
+        <div>
+          <dt><span data-l="en">3. Add the maps</span><span data-l="zh">三、补上选区地图</span></dt>
+          <dd><span data-l="en">Constituency boundaries changed during the period, so the same seat number can refer to different places. An audit of a government map layer covering 600 seats found duplicated and mismatched shapes in Sabah, so that layer was left out. The dataset uses MECo’s six historical versions and links them by overlapping area.</span><span data-l="zh">研究期内选区多次重划，同一个编号在不同年份可能指不同的地方。政府部门的 600 席图层经过审计，发现沙巴有选区重复和错配，因此没有采用。数据集改用 MECo 的六个历史版本，并按重叠面积建立前后对应关系。</span></dd>
+        </div>
+        <div>
+          <dt><span data-l="en">4. Check and display</span><span data-l="zh">四、校验与展示</span></dt>
+          <dd><span data-l="en">All 24 automated checks pass, including one winner per seat and agreement between candidate votes and constituency totals. The dashboard was then built from the checked tables.</span><span data-l="zh">24 项自动检查全部通过，包括每席只有一名胜选者、候选人票数与选区总数一致。仪表板在校验之后的数据表上制作。</span></dd>
+        </div>
+      </dl>
+    </section>
+    <section class="data-section" aria-labelledby="process-difficulty">
+      <h2 id="process-difficulty"><span data-l="en">The hardest problem</span><span data-l="zh">最大的困难</span></h2>
+      <p><span data-l="en">The unit of analysis does not stay still. Many Malaysian parties contest elections through coalitions, and these coalitions form, split, and regroup. PAS, for example, stood with Pakatan Rakyat in 2013, with Gagasan Sejahtera in 2018, and with Perikatan Nasional in 2023. BERSATU was part of Pakatan Harapan in 2018 and later became a founding member of Perikatan Nasional. If coalitions are the unit, the same name covers different members in different years. If parties are the unit, the way they actually competed disappears.</span><span data-l="zh">分析单位不固定。马来西亚的许多政党以联盟的形式参选，而这些联盟不断组合、拆分和重组。例如，伊斯兰党（PAS）2013 年属于人民联盟（Pakatan Rakyat），2018 年属于和谐阵线（Gagasan Sejahtera），2023 年属于国民联盟（Perikatan Nasional）。土著团结党（BERSATU）2018 年属于希望联盟（Pakatan Harapan），后来又成为国民联盟的创始成员。如果以联盟为单位，同一个名称在不同年份包含的成员并不相同。如果只看政党，它们实际上怎样联合竞争又会从数据中消失。</span></p>
+      <p><span data-l="en">The official results add a second layer of difficulty, because the label beside a candidate may be a coalition’s name or another party’s symbol. In Kelantan and Terengganu in 2023, 75 winners are listed under the label PAS, and eleven of them belonged to BERSATU.</span><span data-l="zh">官方结果又增加了一层困难，因为候选人旁边的标签可能是联盟的名称，也可能是借用的其他政党标志。2023 年的吉兰丹和登嘉楼州选中，有 75 名胜选者标为 PAS，其中 11 人实际属于 BERSATU。</span></p>
+    </section>
+    <section class="data-section" aria-labelledby="process-solution">
+      <h2 id="process-solution"><span data-l="en">How I dealt with it</span><span data-l="zh">怎样处理这个困难</span></h2>
+      <p><span data-l="en">The actual party is the main unit, and the electoral coalition is kept as a second, separate unit. Every candidate therefore has one field for each, and the original official label is kept beside them. Membership of each coalition is recorded with start and end dates, so a party can change coalitions without changing its own identity.</span><span data-l="zh">以实际政党为主要分析单位，把选举联盟作为另一个独立的单位保留下来。因此，每名候选人都有两个字段，分别记录政党和联盟，同时保留官方的原始标签。联盟的成员关系都记录起止日期，这样政党更换联盟时，它自身的身份保持不变。</span></p>
+      <p><span data-l="en">The dashboard follows the same design. Its main view shows 58 parties, and a switch changes the map to 11 electoral coalitions as they stood at each election. Governing arrangements formed after an election, such as the one between Barisan Nasional and Pakatan Harapan, are not counted as parties or as electoral coalitions.</span><span data-l="zh">仪表板也采用这一设计。主视角显示 58 个政党，切换之后，地图改为显示 11 个选举联盟在每次选举时的实际组成。选举之后形成的执政组合，例如国民阵线与希望联盟的合作，既不算作政党，也不算作选举联盟。</span></p>
+      <p><span data-l="en">Votes always come from the Election Commission. Where its label does not reveal the party, ElectionData.MY is used and the source is recorded, which was necessary for 2,737 of the 5,944 candidate records. When a state government’s seats could not be assigned to member parties, the field was left blank and logged.</span><span data-l="zh">票数始终以选举委员会为准。官方标签没有显示所属政党时，用 ElectionData.MY 识别并登记来源，5,944 条候选人记录中有 2,737 条需要这样处理。州政府的席位如果无法确认属于哪个成员党，就留空并写入缺失日志。</span></p>
+    </section>
+    <!-- process:end -->
     <section class="data-section" aria-labelledby="malaysia-workflow">
       <h2 id="malaysia-workflow"><span data-l="en">How each result can be traced</span><span data-l="zh">怎样使结果可追溯</span></h2>
       <dl class="data-steps">
@@ -102,8 +147,8 @@
     <section class="data-section" aria-labelledby="malaysia-delivery">
       <h2 id="malaysia-delivery"><span data-l="en">Project materials</span><span data-l="zh">成果</span></h2>
       <p>
-        <span data-l="en">The project includes election tables, state assembly (DUN) boundary files, and an interactive dashboard. This page documents the source checks and preparation workflow. The dashboard preview is pending.</span>
-        <span data-l="zh">项目交付包括选举数据表、州议会（DUN）选区边界文件和州选交互仪表板。这里先展示来源核验和整理方法，仪表板预览待补。</span>
+        <span data-l="en">The project includes election tables, state assembly (DUN) boundary files, and an interactive dashboard. The <a href="./dashboard.html">dashboard</a> is open to use here.</span>
+        <span data-l="zh">项目交付包括选举数据表、州议会（DUN）选区边界文件和州选交互仪表板。其中<a href="./dashboard.html">仪表板</a>可以在这里直接使用。</span>
       </p>
     </section>
   </main>
